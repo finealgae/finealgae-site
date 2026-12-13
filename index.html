@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020806">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fine Algae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<title>Fine Algae | The science of microalgae, from leaf to rhizosphere</title>
+<meta name="description" content="Scroll from the leaf down into the rhizosphere and see what freshwater microalgae biostimulants do at every level of the plant. Book a call with Fine Algae.">
+<style>
+  :root{
+    --bg:#020806; --ink:#eaf7ee; --muted:#9db8a6; --green:#22c55e; --cyan:#6fd3ff; --amber:#ffc46b;
+    --line:rgba(255,255,255,.1); --glass:rgba(4,18,13,.62);
+    --display:"Segoe UI Variable Display","SF Pro Display","Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{overscroll-behavior-y:none}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  #world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.3) 100%)}
+
+  /* Nav */
+  header.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:linear-gradient(rgba(2,8,6,.75),transparent)}
+  .logo{font-weight:700;font-size:1.1rem;letter-spacing:.3px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
+  .logo i{width:24px;height:24px;flex:none;border-radius:62% 38% 54% 46%/44% 60% 40% 56%;transform:rotate(-8deg);background:radial-gradient(ellipse 60% 45% at 62% 68%,rgba(190,255,170,.35),transparent 70%),radial-gradient(ellipse 40% 30% at 30% 30%,rgba(255,255,255,.55),transparent 75%),conic-gradient(from 40deg at 45% 45%,#4ade80,#16a34a,#34d399,#15803d,#22c55e,#4ade80);box-shadow:0 0 12px rgba(34,197,94,.45),inset -2px -3px 6px rgba(5,60,25,.45),inset 1px 1px 2px rgba(255,255,255,.35)}
+  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:650;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:650;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--green);color:#04210f;box-shadow:0 0 28px rgba(34,197,94,.35)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
+  header.nav .btn{padding:9px 18px;font-size:.95rem}
+
+  /* Depth gauge */
+  .depth{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;transition:opacity .4s}
+  .depth ol{list-style:none;margin:0;padding:0;border-right:1px solid var(--line)}
+  .depth li{padding:7px 14px 7px 0;color:rgba(255,255,255,.35);text-align:right;position:relative;transition:color .3s}
+  .depth li::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
+  .depth li.on{color:var(--green)}
+  .depth li.on::after{background:var(--green);box-shadow:0 0 12px var(--green);transform:scale(1.4)}
+  .readout{margin-top:14px;text-align:right;color:var(--muted);padding-right:14px}
+  .readout b{display:block;color:var(--ink);font-size:.95rem;font-weight:500}
+  @media (max-width:820px){.depth{display:none}}
+
+  /* Journey */
+  #journey{position:relative;z-index:5}
+  .scene{position:relative;height:150vh}
+  .scene.hero{height:140vh}
+  .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 6vw;pointer-events:none}
+  .stick.right{justify-content:flex-end;padding-right:max(6vw,210px)}
+  .card{pointer-events:auto;max-width:460px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:30px 32px;will-change:opacity,transform}
+  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;gap:10px;align-items:center}
+  .tag::before{content:"";width:24px;height:1px;background:var(--green)}
+  .card h2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15;margin:12px 0 12px;letter-spacing:-.01em}
+  .card p{margin:0 0 12px;color:#cfe3d5}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chips span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
+  .chips span b{color:var(--ink);font-weight:500}
+  .heroBox{pointer-events:auto;max-width:720px;will-change:opacity,transform}
+  .heroBox h1{font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:1.04;letter-spacing:-.025em;margin:18px 0 20px}
+  .grad{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:1rem;color:#b9d0c0;max-width:30em;margin:0 0 22px}.heroBox .tag{font-size:.66rem;letter-spacing:.12em}@media (max-width:820px){.heroBox h1{font-size:2.05rem;margin:12px 0 14px}.lead{font-size:.95rem}}
+  .ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .geo{font-family:var(--mono);font-size:.82rem;color:var(--amber);border-left:2px solid var(--amber);padding:2px 0 2px 12px;margin:-10px 0 26px;max-width:40em}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}}
+  .chain{list-style:none;margin:14px 0 0;padding:0}
+  .chain li{position:relative;padding:0 0 16px 26px;color:#cfe3d5}
+  .chain li::before{content:"";position:absolute;left:5px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .chain li::after{content:"";position:absolute;left:8px;top:20px;bottom:-6px;width:1px;background:var(--line)}
+  .chain li:last-child::after{display:none}
+  .chain li b{color:var(--ink)}
+  .aminos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .amino{background:#04110c;padding:22px 24px}
+  .amino h3{margin:0 0 4px;font-size:1.05rem}
+  .amino h3 span{font-family:var(--mono);font-size:.7rem;color:var(--green);letter-spacing:.1em;margin-left:8px;text-transform:uppercase}
+  .amino p{margin:0;color:var(--muted);font-size:.93rem}
+  .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .pain{border-left:2px solid var(--amber);padding:4px 0 4px 18px}
+  .pain summary{font-weight:650;font-size:1.08rem;margin:0 0 6px;list-style:none;cursor:pointer}.pain summary::-webkit-details-marker{display:none}
+  @media (max-width:720px){#pains .sub{display:none}.pains{gap:0}.pain{border-left:0;border-bottom:1px solid var(--line);padding:0}.pain summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;margin:0;font-size:1rem;min-height:44px}.pain summary::after{content:'+';color:var(--amber);font-size:1.4rem;line-height:1;flex:none}.pain[open] summary::after{content:'–'}.pain p{padding:0 0 16px}}
+  .pain p{margin:0;color:var(--muted);font-size:.95rem}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .scrollcue::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--green),transparent);animation:cue 1.8s infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media (max-width:720px){
+    .stick,.stick.right{align-items:flex-end;padding:0 14px 18px;justify-content:center}
+    .scene.hero .stick{align-items:center}
+    .card{padding:20px 20px;max-width:none}
+    .card p{font-size:.95rem}
+  }
+
+  /* Solid sections */
+  .solid{position:relative;z-index:6;background:var(--bg)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .solid section{padding:96px 0;border-top:1px solid var(--line)}
+  .solid h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.12;letter-spacing:-.02em;margin:12px 0 10px}
+  .sub{color:var(--muted);max-width:44em;margin:0 0 44px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .stat{background:#04110c;padding:30px 26px}
+  .num{font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
+  .num small{font-size:.45em;color:var(--ink);font-weight:500;margin-left:4px}
+  .stat h3{margin:14px 0 6px;font-size:1.02rem}
+  .stat p{margin:0;color:var(--muted);font-size:.92rem}
+  .note{font-size:.82rem;color:var(--muted);margin-top:18px;max-width:60em}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .tile{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(34,197,94,.05),transparent)}
+  .tile h3{margin:8px 0 8px;font-size:1.15rem}
+  .tile p{margin:0;color:var(--muted)}
+  .k{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+  .sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .sizes span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:var(--muted)}
+  .cta{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(34,197,94,.16),transparent 60%)}
+  .cta .sub{margin:0 auto 32px}
+  .cta .ctas{justify-content:center}
+  footer{position:relative;z-index:6;background:#010504;border-top:1px solid var(--line);color:var(--muted);padding:40px 0;font-size:.85rem}
+  footer p{margin:0 0 10px;max-width:70em}
+  footer a{color:var(--ink)}
+  .todo{background:rgba(255,196,107,.14);border:1px dashed var(--amber);color:var(--amber);border-radius:6px;padding:1px 7px;font-size:.8rem}
+
+  /* Text layer: every card sits fixed and vertically centred, and only fades in and out */
+  .cards{position:fixed;inset:0;z-index:5;pointer-events:none}
+  .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:calc(84px + env(safe-area-inset-top)) 6vw calc(40px + env(safe-area-inset-bottom));opacity:0}
+  .slot.right{justify-content:flex-end;padding-right:max(6vw,210px)}
+  .slot .card,.slot .heroBox{max-height:100%;overflow-y:auto;scrollbar-width:thin}
+  .tail{height:45vh}
+  @media (max-width:820px){.slot,.slot.right{justify-content:center;padding:calc(76px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}}
+  /* Top menu */
+  .navr{display:flex;align-items:center;gap:10px}
+  .menu-btn{width:40px;height:44px;flex:none;border:0;background:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;cursor:pointer;padding:0 4px;opacity:.85}.menu-btn i:nth-child(2){width:12px!important}
+  .menu-btn i{display:block;width:18px;height:1.5px;background:var(--ink);border-radius:2px}
+  .drawer-bg{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.6);display:none}
+  .drawer-bg.open{display:block}
+  .drawer{position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);background:#06140f;border-left:1px solid var(--line);padding:calc(64px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
+  .drawer a:not(.btn){color:var(--ink);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
+  .drawer span{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:22px 0 4px}
+  .drawer .btn{margin-top:24px;text-align:center}
+  .drawer .x{top:calc(14px + env(safe-area-inset-top));right:18px;font-size:30px}
+
+  /* Step buttons on each level */
+  .stepnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
+  .stepnav button{font:inherit;font-weight:650;font-size:.92rem;min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .stepnav button.next{background:var(--green);color:#04210f;border-color:var(--green);flex:1;max-width:260px}
+  /* Phone safe areas (notch, home bar), also used when saved to the home screen */
+  header.nav{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(28px + env(safe-area-inset-left));padding-right:calc(28px + env(safe-area-inset-right))}
+  .chat-btn{bottom:calc(20px + env(safe-area-inset-bottom))}
+  .chat{bottom:calc(82px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .modal-bg{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  @media (max-width:720px){
+    .stick,.stick.right{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    .card{max-height:calc(100vh - 170px - env(safe-area-inset-top));overflow-y:auto}
+    .card h2{font-size:1.35rem;margin:8px 0}
+    .chips{display:none}
+  }
+
+  /* Details tabs: one panel at a time */
+  .solid{display:flex;flex-direction:column}
+  #pains{order:1}#scenarios{order:2}#details{order:3;padding-bottom:0}.tabbed{order:4;display:none;border-top:0!important;padding-top:40px!important}.tabbed.on{display:block}#contact{order:5}
+  .dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .dtabs button{font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+  .dtabs button:hover{color:var(--ink)}
+  .dtabs button.on{color:#04210f;background:var(--green);border-color:var(--green)}
+
+  /* Glossary */
+  .term{font:inherit;font-weight:600;color:#d9ffe0;background:none;border:0;border-bottom:1px dotted var(--green);padding:0;cursor:help}
+  .term:hover,.term:focus-visible{color:var(--green);outline:none}
+  .tip{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 20px);background:#0a1f17;border:1px solid rgba(34,197,94,.5);border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.5;color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6);display:none}
+  .tip b{display:block;color:var(--green);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .hint{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:14px}
+  .hint i{font-style:normal;border-bottom:1px dotted var(--green);color:#d9ffe0}
+  .scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .scen a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(255,196,107,.06),transparent);transition:border-color .2s,transform .2s}
+  .scen a:hover{border-color:var(--green);transform:translateY(-2px)}
+  .scen a span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
+  .scen a h3{margin:6px 0 4px;font-size:1.05rem}
+  .scen a p{margin:0;color:var(--muted);font-size:.88rem}
+
+  /* Lead popup */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal-bg.open{display:flex}
+  .modal{background:#06140f;border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;padding:30px;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .modal h3{margin:0 0 4px;font-size:1.4rem}
+  .m-sub{margin:0 0 18px;color:var(--muted)}
+  .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px;color:var(--muted)}
+  .field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#020a07;color:var(--ink)}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--green);border-color:transparent}
+  .modal .btn{width:100%;text-align:center;font-size:1rem}
+  .fine{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+
+  /* Chat */
+  .chat-btn{position:fixed;right:20px;bottom:20px;z-index:40;background:#06140f;color:var(--ink);border:1px solid rgba(34,197,94,.5);border-radius:999px;padding:13px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 30px rgba(34,197,94,.25)}
+  .chat{position:fixed;right:20px;bottom:82px;z-index:41;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 120px);background:#06140f;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
+  .chat.open{display:flex}
+  .chat-head{padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+  .chat-head small{display:block;font-weight:400;color:var(--muted)}
+  .chat-head button{background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer}
+  .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:.93rem}
+  .msg.bot{background:rgba(255,255,255,.06);align-self:flex-start;border-bottom-left-radius:4px}
+  .msg.me{background:var(--green);color:#04210f;align-self:flex-end;border-bottom-right-radius:4px}
+  .qchips{display:flex;flex-wrap:wrap;gap:6px}
+  .qchips button{border:1px solid rgba(34,197,94,.5);background:none;color:var(--green);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.86rem}
+  .chat form{display:flex;border-top:1px solid var(--line)}
+  .chat input{flex:1;border:0;padding:14px;font:inherit;background:none;color:var(--ink)}
+  .chat input:focus{outline:none}
+  .chat form button{border:0;background:none;color:var(--green);font-weight:700;padding:0 16px;cursor:pointer}
+  .key{position:fixed;z-index:4;right:24px;bottom:24px;display:flex;flex-direction:column;gap:6px;background:rgba(2,10,7,.72);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:var(--mono);font-size:.72rem;color:#cfe3d5;pointer-events:none}
+  .key:empty{display:none}
+  .key span{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .key i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 8px var(--c)}
+  .key i.sq{border-radius:2px}.key i.rod{width:14px;height:6px;border-radius:3px}.key i.ring{background:none;border:1.5px solid var(--c)}
+  @media (max-width:820px){.key{left:10px;right:10px;bottom:auto;top:calc(68px + env(safe-area-inset-top));flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:6px 10px;font-size:.64rem;border-radius:10px}}
+  /* Typography: serif headlines, balanced line breaks, italics for emphasis in place of gradient text */
+  :root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Hoefler Text",Georgia,serif}
+  body{font-kerning:normal;font-feature-settings:"kern","liga"}
+  h1,h2,h3,.pain summary{font-family:var(--serif);font-weight:600;letter-spacing:-.008em;text-wrap:balance}
+  .heroBox h1{font-weight:500;line-height:1.08;letter-spacing:-.015em}
+  .card h2{line-height:1.18}
+  p,li{text-wrap:pretty}
+  .grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--green)!important;font-style:italic}
+  .tag{letter-spacing:.09em}
+  .fact b{letter-spacing:.08em}
+  .logo,header.nav .btn{white-space:nowrap}
+  @media (max-width:380px){header.nav{padding-left:14px!important;padding-right:10px!important}header.nav .btn{padding:8px 13px;font-size:.85rem}.logo{font-size:1rem;gap:7px}}
+  /* colour key: floating beside the picture again, but quiet (no box, no glow) */
+  .key{background:rgba(2,10,7,.5);border:0;border-radius:8px;padding:6px 10px;gap:4px;font-size:.64rem;color:rgba(220,235,225,.85)}
+  .key i{width:7px;height:7px;box-shadow:none;opacity:.9}.key i.rod{width:11px;height:4px}
+  @media (max-width:820px){.key{gap:3px 12px;font-size:.6rem}}
+  /* colour key: one readable bar along the bottom of the screen, same on every step */
+  .key{left:50%;right:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 20px;background:rgba(2,10,7,.88);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:.86rem;color:#fff}
+  .key i{width:11px;height:11px;opacity:1}.key i.rod{width:16px;height:6px}
+  .slot{padding-bottom:calc(74px + env(safe-area-inset-bottom))}  @media (max-width:820px){.key{left:10px;right:10px;transform:none;width:auto;max-width:none;bottom:calc(84px + env(safe-area-inset-bottom));gap:4px 14px;padding:8px 10px;font-size:.76rem}.slot,.slot.right{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body:has(.key:not(:empty)) .slot{padding-bottom:calc(136px + env(safe-area-inset-bottom))}}
+  /* each label gets its own bubble; no bar across the screen */
+  .key,.key:not(:empty){background:none!important;border:0!important;padding:0!important;gap:6px 8px!important}
+  .key span{background:rgba(2,10,7,.88);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  /* ===== De-templating pass ===== */
+  /* 3. One flat green, no halos. Amber is for warnings only. */
+  .btn-primary,.stepnav button.next,.logo i,.key i,.acts li::after,.acts li.on::after,.dtabs button.on,.tabs button.on,.menu-btn{box-shadow:none!important}
+  .fact{border-left:2px solid rgba(234,247,238,.5);background:rgba(255,255,255,.05);color:#dfece3}
+  .fact b{color:var(--ink)}
+  .geo{color:#cfe3d5!important;border-color:var(--green)!important}
+  .cta,.solid section{background:none!important}
+  /* 2. Sections stop mirroring each other: left-aligned, different widths, one runs edge to edge. */
+  .solid section{text-align:left!important}
+  .solid h2{max-width:15em}
+  .solid .sub{margin-left:0!important;margin-right:0!important;max-width:36em}
+  .cta .ctas,.solid .ctas,.solid .more{justify-content:flex-start!important}
+  .solid .tag{justify-content:flex-start!important}
+  @media (min-width:900px){
+    #pains .wrap{max-width:900px;margin-left:max(24px,8vw)}
+    #scenarios .wrap{max-width:none;padding:0 max(24px,4vw)}
+    #contact .wrap,.solid>section:last-of-type .wrap{max-width:820px;margin-left:max(24px,18vw)}
+    .field{margin-left:0!important}
+  }
+  /* 5. The trial numbers are the design: big plain figures, one line of source under each. */
+  .stats{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px 64px;background:none;border:0;border-radius:0;overflow:visible}
+  .stat{background:none;padding:18px 0 0;border-top:1px solid rgba(234,247,238,.35)}
+  .num{font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,9vw,7.5rem);letter-spacing:-.03em;color:var(--ink)}
+  .num small{font-size:.32em;font-style:italic;color:var(--green)}
+  .stat h3{font-family:inherit;font-weight:650;font-size:1rem;margin:10px 0 4px}
+  .stat p{font-size:.88rem;max-width:30em}
+  .key{z-index:7}
+  @media (max-width:820px){.key{font-size:.74rem!important;gap:4px 6px!important}.key span{padding:3px 9px!important}.card .stepnav{position:sticky;bottom:-18px;background:rgba(6,20,15,.96);padding:8px 0 10px;margin-top:10px}}
+  .key .term{pointer-events:auto;font:inherit;font-weight:inherit;color:#fff;background:none;border:0;border-bottom:1px dotted var(--green);padding:0;cursor:help}
+  .tel{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
+  .nav .tel{font-size:.95rem;margin-right:14px}
+  .tel:hover{color:var(--green)}
+  .callus{margin:22px 0 0;color:var(--muted)}
+  footer .callus{margin:0 0 14px;color:var(--ink)}
+  @media (max-width:820px){.nav .tel{display:none}}
+</style>
+</head>
+<body>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<header class="nav">
+  <a class="logo" href="#top"><i></i>Fine Algae</a>
+  <div class="navr"><a class="tel" href="tel:+16029356424">602-935-6424</a><a class="btn btn-primary" href="#" data-open="book">Book a call</a><button class="menu-btn" id="menu-btn" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</header>
+<div class="drawer-bg" id="drawer"><nav class="drawer" aria-label="Menu">
+  <button class="x" type="button" data-dclose aria-label="Close menu">×</button>
+  <a href="#top">Home: the dive from leaf to soil</a>
+  <a href="#details">The details</a>
+  <span>Stress stories</span>
+  <a href="scenarios.html#drought">A week without water</a>
+  <a href="scenarios.html#heat">Three days of extreme heat</a>
+  <a href="scenarios.html#salt">Salt in the root zone</a>
+  <a href="scenarios.html#lockout">Fed, but hungry</a>
+  <a href="scenarios.html#transplant">Transplant shock</a>
+  <a href="scenarios.html#hydro">A hydroponic root zone</a>
+  <a href="tel:+16029356424">Call 602-935-6424</a>
+  <a class="btn btn-primary" href="#" data-open="book">Book a call</a>
+</nav></div>
+
+<aside class="depth" id="depth" aria-hidden="true">
+  <ol>
+    <li>Canopy</li><li>Leaf</li><li>Stem</li><li>Crown</li><li>Root</li><li>Rhizosphere</li><li>Soil carbon</li>
+  </ol>
+  <div class="readout"><b id="ro-depth">+40 cm</b><span id="ro-mag">1×</span></div>
+</aside>
+
+<main id="top">
+<div id="journey">
+
+  <section class="scene hero">
+    <div class="stick">
+      <div class="heroBox">
+        <span class="tag">Pure CV™ · OMRI Listed® biostimulant</span>
+        <h1>The part of your crop that decides the yield is the part <span class="grad">you never see.</span></h1>
+        <p class="lead">You are what you eat, and plants are no different. A well-fed plant produces more and holds up better under stress.</p>
+        <p class="geo" id="geo" hidden></p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#" data-open="book">Book a 15-minute call</a>
+          <a class="btn btn-ghost" href="#s1">Start the descent</a>
+        </div>
+      </div>
+      <div class="scrollcue">Scroll</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s1">
+    <div class="stick"><article class="card">
+      <span class="tag">01 · Inside the leaf</span>
+      <h2>Where light becomes sugar.</h2>
+      <p>Each leaf cell is packed with chloroplasts. They take in light, water and the CO₂ that enters through the stomata, and turn them into the sugar that builds your crop.</p>
+      <p>Chlorophyll has to be built, and amino acids are the parts. Glutamic acid and glycine are both used to make it. Microalgae are rich in protein, so they bring those amino acids with them, along with vitamins and trace minerals.</p>
+      <p>Research on microalgae biostimulants links them to higher chlorophyll content and photosynthetic rate. More working chlorophyll means more sugar to grow on.</p>
+      <div class="chips"><span><b>Glutamic acid</b> chlorophyll</span><span><b>Glycine</b> chlorophyll, antioxidants</span><span><b>Foliar</b> application</span></div>
+
+    </article></div>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="stick right"><article class="card">
+      <span class="tag">02 · Down the stem</span>
+      <h2>The plant's plumbing, and its signals.</h2>
+      <p>Xylem vessels pull water and minerals up from the roots. Phloem carries sugar down from the leaves. Plant hormones decide how fast each part grows.</p>
+      <p>Plants read chemical signals from what is around them. Algae are close relatives of plants, and as algae cells break down they release compounds a plant recognises. Studies report these include natural signalling molecules, betaines and polyamines.</p>
+      <p>Their polysaccharides, such as β-glucan, appear to act on receptors in the plant's cell membranes that regulate genes for cell expansion. The plant gets the message and puts its resources into growth.</p>
+      <div class="chips"><span><b>Blue</b> water rising in xylem</span><span><b>Amber</b> sugar moving in phloem</span></div>
+    </article></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="stick"><article class="card">
+      <span class="tag">03 · The crown, at the soil line</span>
+      <h2>Stress hits here before you see it above.</h2>
+      <p>Drought, salt, heat and cold make reactive oxygen species build up inside the plant. They damage the photosynthetic machinery and upset the plant's ion balance long before a leaf wilts.</p>
+      <p>A well-fed plant is better equipped for it. Plants build up proline on their own during drought, salt and temperature extremes to protect their cells and hold water. Glycine goes into glutathione, one of the plant's main antioxidants. Microalgae supply both.</p>
+      <p id="geo-stress" hidden></p>
+      <div class="chips"><span><b>Proline</b> water balance</span><span><b>Glycine</b> antioxidants</span><span><b>Stress</b> drought · salt · heat · cold</span></div>
+    </article></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="stick right"><article class="card">
+      <span class="tag">04 · The root system</span>
+      <h2>More root means more reach.</h2>
+      <p>Every drop of water and every nutrient ion enters through the roots and their hairs. A bigger, finer root system explores more soil. Arginine, another amino acid in microalgae, is the starting material for polyamines, which are involved in cell division and root development.</p>
+      <p>In an independent 21-day lettuce study, plants treated with CV Grow averaged 1.12× the root weight of the control (32.98 g against 29.28 g) and 2.34× the fresh weight.</p>
+      <div class="chips"><span><b>1.12×</b> root weight</span><span><b>2.34×</b> fresh weight</span></div>
+    </article></div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="stick right"><article class="card">
+      <span class="tag">05 · The rhizosphere</span>
+      <h2>A few millimetres of soil that run the farm.</h2>
+      <p>The thin layer of soil touching the root is crowded with bacteria, fungi and protozoa. Roots feed them sugars. In return they free up nitrogen, phosphorus and other nutrients the plant could not reach alone.</p>
+      <p>Algae are food for that community: proteins, lipids and carbohydrates. Feed the microbes and three things follow. They multiply. They break down organic matter and release bound nutrients in a form the plant can take up. And their partnerships with roots, such as mycorrhizal fungi and nitrogen-fixing bacteria, are supported.</p>
+      <div class="chips"><span><b>Green</b> algae cells</span><span><b>Rods</b> bacteria</span><span><b>Threads</b> fungal hyphae</span><span><b>N · P · K</b> nutrient ions</span></div>
+    </article></div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="stick"><article class="card">
+      <span class="tag">06 · Soil structure and carbon</span>
+      <h2>Carbon that stays in your soil.</h2>
+      <p>While microbes digest algal biomass they produce sticky extracellular polysaccharides. These bind soil particles into crumbs, which opens pores for air, lets water soak in and helps the soil hold it.</p>
+      <p>Part of that carbon ends up as stable soil organic matter that can stay in the ground for decades. And it started as CO₂ in the air, captured by the algae as they grew.</p>
+      <div class="chips"><span><b>Aggregation</b> porosity · water</span><span><b>Carbon</b> stored in soil</span></div>
+    </article></div>
+  </section>
+
+</div>
+
+<div class="solid">
+  <section id="details">
+    <div class="wrap">
+      <span class="tag">The details</span>
+      <h2>The details.</h2>
+      <div class="dtabs" id="dtabs" role="tablist">
+        <button data-tab="two" class="on">How it works</button>
+        <button data-tab="aminos">Amino acids</button>
+        <button data-tab="evidence">Trial results</button>
+        <button data-tab="hydro">Hydroponics</button>
+        <button data-tab="apply">Products</button>
+        <button data-tab="grown">How it's grown</button>
+      </div>
+    </div>
+  </section>
+  <section id="two">
+    <div class="wrap">
+      <span class="tag">Cause and effect</span>
+      <h2>One product, two jobs.</h2>
+      <p class="sub">Algae is food. Some of it feeds the soil and some of it feeds the plant. Follow each chain from the top.</p>
+      <div class="two">
+        <div class="tile"><span class="k">Job 1 · It feeds the soil</span><h3>Healthy microbes do the work for you</h3>
+          <ul class="chain">
+            <li><b>Algae adds carbon and protein</b> to the root zone.</li>
+            <li><b>Soil microbes eat it</b> and their numbers and activity go up.</li>
+            <li><b>They release bound nutrients</b> from the soil and organic matter, so more of what you already applied reaches the plant.</li>
+            <li><b>They glue soil into crumbs</b>, which improves air, water infiltration and water holding.</li>
+            <li><b>Less nutrient is lost</b> to the environment, and carbon builds up in the soil.</li>
+          </ul></div>
+        <div class="tile"><span class="k">Job 2 · It feeds the plant</span><h3>A well-fed plant performs</h3>
+          <ul class="chain">
+            <li><b>Algae supplies amino acids</b>, the building blocks of every protein and enzyme in the plant.</li>
+            <li><b>The plant spends less energy</b> making them and more on growth.</li>
+            <li><b>Signalling compounds</b> released as algae breaks down are read by the plant.</li>
+            <li><b>Roots and leaf area grow</b>, so nutrient and water uptake improve.</li>
+            <li><b>The plant tolerates stress better</b> and recovers faster, which protects yield.</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aminos">
+    <div class="wrap">
+      <span class="tag">What's in the food</span>
+      <h2>Six amino acids, six jobs.</h2>
+      <p class="sub">Microalgae are rich in protein. These are the amino acids in it that matter most to a crop, and what each one is used for.</p>
+      <div class="aminos">
+        <div class="amino"><h3>Glutamic acid<span>Nitrogen use</span></h3><p>Central to how a plant handles nitrogen, and a precursor for chlorophyll. Supports nutrient assimilation and overall vigour.</p></div>
+        <div class="amino"><h3>Arginine<span>Roots</span></h3><p>High in nitrogen and the precursor to polyamines, which are involved in cell division, root development and stress response.</p></div>
+        <div class="amino"><h3>Aspartic acid<span>Metabolism</span></h3><p>A building block for several other amino acids, and part of the plant's energy metabolism.</p></div>
+        <div class="amino"><h3>Glycine<span>Photosynthesis</span></h3><p>Used to make chlorophyll and glutathione, one of the plant's most important antioxidants.</p></div>
+        <div class="amino"><h3>Proline<span>Stress</span></h3><p>Plants accumulate it during drought, salinity and temperature extremes to protect cells and keep their water balance.</p></div>
+        <div class="amino"><h3>Alanine<span>Recovery</span></h3><p>A reserve of carbon and nitrogen that contributes to energy metabolism and recovery after stress.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pains">
+    <div class="wrap">
+      <span class="tag">Sound familiar?</span>
+      <h2>What growers call us about.</h2>
+      <p class="sub" id="geo-pain">Most of them come back to the same two things: a hungry plant or tired soil.</p>
+      <div class="pains">
+        <details class="pain"><summary>Input costs keep rising, yields don't</summary><p>Nutrients you paid for stay locked in the soil. Active microbes release more of them to the crop.</p></details>
+        <details class="pain"><summary>One hot, dry or salty stretch sets the crop back</summary><p>Stressed plants stop growing. Well-fed plants tolerate stress better and recover sooner.</p></details>
+        <details class="pain"><summary>Soil that crusts, compacts or won't hold water</summary><p>Low organic matter and little biology. Feeding microbes rebuilds structure over time.</p></details>
+        <details class="pain"><summary>Slow or uneven crops in hydroponics</summary><p>With no soil to buffer it, the plant depends on what is in the solution. Amino acids go straight to the roots.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenarios">
+    <div class="wrap">
+      <span class="tag">Watch it happen</span>
+      <h2>Six bad weeks, from the plant's side.</h2>
+      <p class="sub">Each story shows what a healthy plant normally does, what goes wrong under stress, what happens inside, and where microalgae fit in.</p>
+      <div class="scen">
+        <a href="scenarios.html#drought"><span>Scenario 1</span><h3>A week without water</h3><p>Stomata close, growth stops, leaves wilt.</p></a>
+        <a href="scenarios.html#heat"><span>Scenario 2</span><h3>Three days of extreme heat</h3><p>The leaf loses its cooling.</p></a>
+        <a href="scenarios.html#salt"><span>Scenario 3</span><h3>Salt in the root zone</h3><p>Surrounded by water it can't drink.</p></a>
+        <a href="scenarios.html#lockout"><span>Scenario 4</span><h3>Fed, but hungry</h3><p>Nutrients are there, but locked up.</p></a>
+        <a href="scenarios.html#transplant"><span>Scenario 5</span><h3>Transplant shock</h3><p>Leaves outrun a damaged root system.</p></a>
+        <a href="scenarios.html#hydro"><span>Scenario 6</span><h3>A hydroponic root zone</h3><p>No soil to fall back on.</p></a>
+        <a href="scenarios.html#deficit"><span>The background</span><h3>The algae your soil used to have</h3><p>Soil has its own algae. Much of it is gone.</p></a>
+        <a href="scenarios.html#made"><span>Our process</span><h3>How it is made</h3><p>Grown sealed, fed in-house, tested, shipped nationwide.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hydro">
+    <div class="wrap">
+      <span class="tag">Hydroponics</span>
+      <h2>Why hydroponic growers use it.</h2>
+      <p class="sub">A hydroponic system has no soil, so everything the plant gets comes through the nutrient solution. That makes the plant-feeding side of the product count for more.</p>
+      <div class="grid3">
+        <div class="tile"><span class="k">Direct to the roots</span><h3>Nothing in the way</h3><p>Amino acids and signalling compounds are in the water the roots sit in, so the plant meets them right away.</p></div>
+        <div class="tile"><span class="k">Clean culture</span><h3>Made for closed systems</h3><p>Grown in closed photobioreactors with filtered inputs, and tested batch by batch.</p></div>
+        <div class="tile"><span class="k">No new equipment</span><h3>Add it to your reservoir</h3><p>CV Hydro goes into the nutrient solution you already run. No change to your schedule.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <span class="tag">The evidence</span>
+      <h2>What the trials measured.</h2>
+      <p class="sub">Numbers from Pure Future's trial summaries for the product Fine Algae supplies.</p>
+      <div class="stats">
+        <div class="stat"><div class="num" data-count="2.34" data-dec="2">0<small>×</small></div><h3>Lettuce fresh weight</h3><p>Independent 21-day study by an agricultural distributor. 51.98 g treated against 22.14 g control.</p></div>
+        <div class="stat"><div class="num" data-count="291" data-dec="0">0<small>%</small></div><h3>Lettuce yield against control</h3><p>February 2024 lettuce trial with CV Grow at 7 ml per gallon.</p></div>
+        <div class="stat"><div class="num" data-count="59" data-dec="0">0<small>days</small></div><h3>Tomato shelf life</h3><p>In one study, up from 14 days on the control. The grower also reported better taste and colour.</p></div>
+        <div class="stat"><div class="num" data-count="1.12" data-dec="2">0<small>×</small></div><h3>Lettuce root weight</h3><p>Same independent 21-day study. 32.98 g treated against 29.28 g control.</p></div>
+      </div>
+      <p class="note">These are results from individual trials. Yours will depend on crop, rate, timing and growing conditions.</p>
+    </div>
+  </section>
+
+  <section id="grown">
+    <div class="wrap">
+      <span class="tag">How it's grown</span>
+      <h2>A clean culture, grown under control.</h2>
+      <p class="sub">The microalgae are grown by Pure Future in closed photobioreactors, so every batch is the same.</p>
+      <div class="grid3">
+        <div class="tile"><span class="k">Controlled</span><h3>Closed photobioreactors</h3><p>Grown indoors in sealed vessels, with temperature and light held steady through the growth cycle.</p></div>
+        <div class="tile"><span class="k">Filtered</span><h3>Clean inputs</h3><p>Water, nutrients and gases are filtered before they reach the culture.</p></div>
+        <div class="tile"><span class="k">Tested</span><h3>Consistent batches</h3><p>Each batch is tested, so what you apply this month matches what you applied last month.</p></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-ghost" href="scenarios.html#made">Watch how it is made</a></p>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <span class="tag">How you use it</span>
+      <h2>It goes through the system you already run.</h2>
+      <p class="sub">No changes to your watering methods or schedule. Indoor, greenhouse or field. OMRI Listed® for use in organic production.</p>
+      <div class="grid3">
+        <div class="tile"><span class="k">Soil and field</span><h3>CV Grow</h3><p>For row crops, hay, orchards, greenhouse and soil-grown crops. Apply by drip, drench or foliar spray.</p><div class="sizes"><span>1 gal</span><span>2.5 gal</span><span>55 gal drum</span><span>275 gal tote</span></div></div>
+        <div class="tile"><span class="k">Hydroponics</span><h3>CV Hydro</h3><p>For hydroponic, vertical-farm and microgreen systems. Add it to your nutrient solution.</p><div class="sizes"><span>1 gal</span><span>2.5 gal</span><span>55 gal drum</span><span>275 gal tote</span></div></div>
+        <div class="tile"><span class="k">Methods</span><h3>Four ways to apply</h3><p>Drip irrigation, drench irrigation, hydroponics and foliar application. We'll match the rate to your program on a call.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta">
+    <div class="wrap">
+      <span class="tag" style="justify-content:center">Next step</span>
+      <h2>See it on your own crop.</h2>
+      <p class="sub">Book a free 15-minute call. Tell us your crop and acreage, and we'll suggest a product, a rate and a trial size.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#" data-open="book">Book my free call</a>
+        <a class="btn btn-ghost" href="#" data-open="question">Ask a question first</a>
+      </div>
+      <p class="callus">Or call <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="callus">Fine Algae · <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
+    <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product.</p>
+    <p>The animations on this page are illustrations, not microscope footage, and are not to scale.</p>
+    <p>© <span id="yr"></span> Fine Algae · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
+  </div>
+</footer>
+
+<!-- Lead popup -->
+<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="modal">
+    <button class="x" data-close aria-label="Close">×</button>
+    <form id="lead-form">
+      <h3 id="m-title">Book your free call</h3>
+      <p class="m-sub" id="m-sub">Leave your details and we'll get you on the calendar.</p>
+      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+      <div class="field"><label for="f-q" id="f-q-label">What do you grow? (optional)</label><textarea id="f-q" name="message" rows="3"></textarea></div>
+      <input type="hidden" name="intent" id="f-intent" value="book">
+      <button class="btn btn-primary" type="submit" id="f-submit">Continue to pick a time</button>
+      <p class="fine">We'll only use your details to follow up about Fine Algae.</p>
+    </form>
+    <div id="lead-done" hidden>
+      <h3>Thanks. You're all set.</h3>
+      <p class="m-sub" id="done-msg">We'll reach out shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Chat assistant -->
+<button class="chat-btn" id="chat-btn" aria-controls="chat">Questions? Chat with us</button>
+<div class="chat" id="chat" aria-label="Chat with Fine Algae">
+  <div class="chat-head"><div>Fine Algae<small>We usually reply within a day</small></div><button id="chat-x" aria-label="Close chat">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form id="chat-form"><input id="chat-in" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button>Send</button></form>
+</div>
+
+<script>
+/* ===== SETTINGS: fill these in before going live ===== */
+const BOOKING_URL   = '';  // your Google Calendar booking page or Calendly link
+const LEAD_ENDPOINT = '';
+/* Every 'Book a call' and 'Ask a question' button, and the chat, hand people to this Tilfully form. src says where on the site they came from. */
+const LEAD_FORM_URL = 'https://www.tilfully.com/l/b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';
+const leadForm=where=>LEAD_FORM_URL+'?src='+encodeURIComponent(((new URLSearchParams(location.search).get('for'))||'site')+'-'+where);  // where leads are sent (set up in the hosting step)
+/* ===================================================== */
+
+/* ---------- Scroll journey ---------- */
+(function(){
+  const cv=document.getElementById('world'), main=cv.getContext('2d');let ctx=main;
+  const off=document.createElement('canvas'), octx=off.getContext('2d');
+  const grain=document.createElement('canvas');grain.width=grain.height=220;(function(){const g=grain.getContext('2d'),im=g.createImageData(220,220);for(let i=0;i<im.data.length;i+=4){const v=90+Math.random()*76;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);})();
+  let grainPat=null;
+  const scenes=[...document.querySelectorAll('.scene')];
+  const gauge=[...document.querySelectorAll('#depth li')], depthEl=document.getElementById('depth');
+  /* lift every text card out of the scrolling page into a fixed, centred layer */
+  const layer=document.createElement('div');layer.className='cards';document.body.appendChild(layer);
+  const tail=document.createElement('div');tail.className='tail';document.getElementById('journey').appendChild(tail);
+  const SLOTS=[],CARDS=scenes.map(s=>{const st=s.querySelector('.stick'),el=st.querySelector('.card,.heroBox'),slot=document.createElement('div');slot.className='slot'+(st.classList.contains('right')?' right':'');slot.append(el);const cue=st.querySelector('.scrollcue');if(cue)slot.append(cue);layer.append(slot);st.remove();SLOTS.push(slot);return el;});
+  window.__cards=CARDS;
+  const roD=document.getElementById('ro-depth'), roM=document.getElementById('ro-mag');
+  const READ=[['+40 cm','1×'],['+38 cm','400×'],['+15 cm','200×'],['0 cm','1×'],['−12 cm','20×'],['−12 cm','1,000×'],['−30 cm','5×']];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,U=0;
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
+  const hash=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s);};
+  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function resize(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;U=Math.min(W,H);cv.width=off.width=W*d;cv.height=off.height=H*d;main.setTransform(d,0,0,d,0,0);octx.setTransform(d,0,0,d,0,0);grainPat=main.createPattern(grain,'repeat');}
+  addEventListener('resize',resize);resize();
+
+  function dot(x,y,r,c,a){ctx.fillStyle=c;ctx.globalAlpha=a*.22;ctx.beginPath();ctx.arc(x,y,r*3,0,TAU);ctx.fill();ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.globalAlpha=1;}
+  function grad(x0,y0,x1,y1,stops){const g=ctx.createLinearGradient(x0,y0,x1,y1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g;}
+  function rgrad(x,y,r0,r1,stops){const g=ctx.createRadialGradient(x,y,r0,x,y,r1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g;}
+
+  /* ---- procedural textures: tileable fractal noise, and pre-lit rock sprites ---- */
+  const NOISE=(function(n){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);
+    const octs=[4,8,16,32,64,128].map(f=>{const a=new Float32Array(f*f);for(let i=0;i<a.length;i++)a[i]=Math.random();return[f,a];});
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v=0,amp=.5;for(const o of octs){const f=o[0],a=o[1],fx=x/n*f,fy=y/n*f,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),x1=(x0+1)%f,y1=(y0+1)%f;v+=amp*((a[y0*f+x0]*(1-sx)+a[y0*f+x1]*sx)*(1-sy)+(a[y1*f+x0]*(1-sx)+a[y1*f+x1]*sx)*sy);amp*=.5;}
+      const k=(y*n+x)*4,q=clamp((v-.5)*1.9+.5)*255;im.data[k]=im.data[k+1]=im.data[k+2]=q;im.data[k+3]=255;}
+    g.putImageData(im,0,0);return c;})(512);
+  const noisePat=main.createPattern(NOISE,'repeat');
+  function mottle(a,ox,oy,sx,sy,mode){const SX=512*sx,SY=512*sy;ctx.save();ctx.globalCompositeOperation=mode||'soft-light';ctx.globalAlpha=a;ctx.translate(-(((ox%SX)+SX)%SX),-(((oy%SY)+SY)%SY));ctx.scale(sx,sy);ctx.fillStyle=noisePat;ctx.fillRect(0,0,(W+SX)/sx,(H+SY)/sy);ctx.restore();}
+  function fg(p,col){for(let i=0;i<5;i++){const x=hash(i,31)*W,y=(((hash(i,32)*1.8-p*1.6)%1.8)+1.8)%1.8*H-H*.4,r=U*(.16+hash(i,33)*.14);ctx.fillStyle=rgrad(x,y,r*.3,r,[[0,col],[1,'rgba(0,0,0,0)']]);ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}}
+  function makeRock(seed,pal){const n=256,m=n/2,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),r=rng(seed),N=19,pts=[];
+    for(let i=0;i<N;i++){const a=i/N*TAU,rr=m*(.48+r()*.48);pts.push([m+Math.cos(a)*rr,m+Math.sin(a)*rr*(.78+r()*.2)]);}
+    const mid=i=>{const p=pts[i%N],q=pts[(i+1)%N];return[(p[0]+q[0])/2,(p[1]+q[1])/2];};
+    const s=mid(0);g.beginPath();g.moveTo(s[0],s[1]);for(let i=1;i<=N;i++){const p=pts[i%N],e=mid(i);g.quadraticCurveTo(p[0],p[1],e[0],e[1]);}g.closePath();g.save();g.clip();
+    const gr=g.createRadialGradient(m*.7,m*.6,n*.04,m,m,m*1.15);gr.addColorStop(0,pal[0]);gr.addColorStop(.55,pal[1]);gr.addColorStop(1,pal[2]);g.fillStyle=gr;g.fillRect(0,0,n,n);
+    g.globalCompositeOperation='multiply';g.globalAlpha=.8;g.drawImage(NOISE,r()*250|0,r()*250|0,230,230,0,0,n,n);
+    g.globalCompositeOperation='overlay';g.globalAlpha=.75;g.drawImage(NOISE,r()*380|0,r()*380|0,110,110,0,0,n,n);
+    g.globalCompositeOperation='multiply';g.globalAlpha=.7;g.drawImage(NOISE,r()*440|0,r()*440|0,60,60,0,0,n,n);
+    g.globalCompositeOperation='source-over';for(let i=0;i<260;i++){g.globalAlpha=.12+r()*.3;g.fillStyle=r()<.3?'#e8cfa4':'#070301';const q=.8+r()*4.5;g.beginPath();g.ellipse(r()*n,r()*n,q,q*(.5+r()*.5),r()*3,0,TAU);g.fill();}
+    g.globalAlpha=1;const sh=g.createLinearGradient(n*.2,n*.15,n*.85,n*.9);sh.addColorStop(0,'rgba(0,0,0,0)');sh.addColorStop(.55,'rgba(0,0,0,.15)');sh.addColorStop(1,'rgba(0,0,0,.72)');g.fillStyle=sh;g.fillRect(0,0,n,n);
+    g.restore();g.globalCompositeOperation='source-atop';const rim=g.createLinearGradient(0,0,n*.5,n*.5);rim.addColorStop(0,'rgba(255,226,180,.1)');rim.addColorStop(1,'rgba(255,226,180,0)');g.strokeStyle=rim;g.lineWidth=5;g.stroke();return c;}
+  const RPAL=[['#a67c52','#6a4628','#1c0f07'],['#8a6442','#4a2f1b','#120904'],['#b09066','#6e5234','#22150b'],['#96603a','#55301c','#170b05']];
+  const ROCKS=Array.from({length:12},(_,i)=>makeRock(300+i*17,RPAL[i%4]));
+
+  /* pre-generated elements, all in normalised coordinates */
+  const R=rng(7);
+  const BOKEH=Array.from({length:14},()=>({x:R(),y:R(),r:.04+R()*.09,s:.3+R()*.7,p:R()*TAU}));
+  const DUST=Array.from({length:70},()=>({x:R(),y:R(),s:.2+R()*.8,p:R()*TAU}));
+  const GRAINS=Array.from({length:520},()=>({x:R(),d:R()*1.7,r:.004+R()*R()*.022,c:Math.floor(R()*5),a:R()*TAU,e:.6+R()*.4}));
+  const SOILC=['#4a2f1b','#5b3b22','#3a2414','#6b4a2e','#231509'];
+  const ROOT=[];(function(){const r=rng(21);function grow(x,y,a,len,w,t,dep){const n=7;for(let i=0;i<n;i++){const na=a+(r()-.5)*.55;const nx=x+Math.cos(na)*len/n,ny=y+Math.sin(na)*len/n;ROOT.push({x1:x,y1:y,x2:nx,y2:ny,w:w*(1-i/n*.55),t0:t+i*.04,t1:t+(i+1)*.04,s:r()});if(dep<3&&r()<.62)grow(nx,ny,na+(r()<.5?-1:1)*(.55+r()*.5),len*.62,w*.5,t+(i+1)*.04,dep+1);x=nx;y=ny;a=na*.6+(Math.PI/2)*.4;}}grow(.5,-.03,Math.PI/2,1.0,1,0,0);const m=Math.max(...ROOT.map(s=>s.t1));ROOT.forEach(s=>{s.t0/=m;s.t1/=m;});})();
+  const R5=rng(99);
+  const AGG=Array.from({length:8},(_,i)=>({x:.3+R5()*.68,y:.06+i/8+R5()*.06,r:.07+R5()*.07,v:Array.from({length:12},()=>.75+R5()*.4),sp:Array.from({length:14},()=>[R5()*TAU,R5()*.8,R5()])}));
+  const BACT=Array.from({length:76},()=>({x:.2+R5()*.8,y:R5(),l:.012+R5()*.014,a:R5()*TAU,c:Math.floor(R5()*4),p:R5()*TAU,s:.4+R5()}));
+  const BCOL=['#a9dccb','#dcbcae','#ddd3a0','#b4bedd'];
+  const ALG=Array.from({length:13},(_,i)=>({x:.26+R5()*.7,y:R5(),r:.014+R5()*.012,k:.08+i/13*.7,p:R5()*TAU}));
+  const HYPH=Array.from({length:6},()=>{let x=1.05,y=.08+R5()*.85,a=Math.PI+(R5()-.5)*.5;const pts=[[x,y]];while(x>.16){a+=(R5()-.5)*.7;a=lerp(a,Math.PI,.25);x+=Math.cos(a)*.035;y+=Math.sin(a)*.035;pts.push([x,y]);}return pts;});
+  const IONS=Array.from({length:26},(_,i)=>({s:R5(),y:R5(),l:'NPK'[i%3],v:.5+R5()}));
+  const R6=rng(5);
+  const CRUMB=Array.from({length:150},()=>({x:R6(),y:R6(),r:.022+R6()*.03,v:Array.from({length:9},()=>.7+R6()*.45),t:R6()}));
+  const CARB=Array.from({length:170},()=>{const c=CRUMB[Math.floor(R6()*CRUMB.length)];const a=R6()*TAU,d=R6()*c.r*.7;return{x:c.x+Math.cos(a)*d*.6,y:c.y+Math.sin(a)*d,o:R6()};});
+  const DROPS=Array.from({length:40},()=>({x:R6(),s:R6(),v:.4+R6()}));
+  const COLS=[['par',.9],['ph',.55],['xy',1.25],['par',.7],['xy',1.6],['ph',.6],['par',.8],['xy',1.1],['ph',.5],['par',1],['xy',1.35],['par',.8]];
+  const CSUM=COLS.reduce((s,c)=>s+c[1],0);
+
+  function bokeh(t,c){BOKEH.forEach(b=>{const x=(b.x+Math.sin(t*.07*b.s+b.p)*.04)*W,y=((b.y+t*.008*b.s)%1.2-.1)*H,r=b.r*U;ctx.fillStyle=rgrad(x,y,0,r,[[0,c],[1,'rgba(0,0,0,0)']]);ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();});}
+  function beams(t,a){ctx.save();ctx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){const x=W*(.1+i*.22)+Math.sin(t*.1+i)*40;ctx.save();ctx.translate(x,-50);ctx.rotate(.28);ctx.fillStyle=grad(0,0,0,H*1.3,[[0,`rgba(190,255,170,${a})`],[1,'rgba(190,255,170,0)']]);ctx.fillRect(-W*.04,0,W*.08,H*1.4);ctx.restore();}ctx.restore();}
+
+  /* ---- Scene 0: canopy ---- */
+  function leaf(x,y,len,ang,wid){ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+    ctx.fillStyle=grad(0,0,len,0,[[0,'#0f4d25'],[.55,'#2a9a4b'],[1,'#a4f5a8']]);ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.3,-wid,len*.75,-wid*.8,len,0);ctx.bezierCurveTo(len*.75,wid*.8,len*.3,wid,0,0);ctx.fill();
+    ctx.fillStyle=grad(0,-wid,0,wid,[[0,'rgba(255,255,255,.16)'],[.5,'rgba(255,255,255,0)'],[1,'rgba(0,0,0,.25)']]);ctx.fill();
+    ctx.strokeStyle='rgba(215,255,220,.4)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(len*.97,0);ctx.stroke();
+    ctx.lineWidth=.7;ctx.strokeStyle='rgba(215,255,220,.2)';ctx.beginPath();for(let i=1;i<9;i++){const u=i/9*len,s=wid*Math.sin(Math.PI*i/9)*.78;ctx.moveTo(u,0);ctx.quadraticCurveTo(u+len*.05,-s*.6,u+len*.11,-s);ctx.moveTo(u,0);ctx.quadraticCurveTo(u+len*.05,s*.6,u+len*.11,s);}ctx.stroke();ctx.restore();}
+  function s0(t,p){
+    ctx.fillStyle=grad(0,0,0,H,[[0,'#01070a'],[.55,'#051f1a'],[1,'#0b3523']]);ctx.fillRect(0,0,W,H);
+    const cx=W>820?W*.74:W*.5, by=H*.9, top=H*.24, al=W>820?1:.45;
+    const z=1+ease(p)*1.6;ctx.save();ctx.translate(cx,top+U*.08);ctx.scale(z,z);ctx.translate(-cx,-(top+U*.08));
+    ctx.fillStyle=rgrad(cx,top,0,U*.6,[[0,'rgba(150,255,170,.22)'],[1,'rgba(150,255,170,0)']]);ctx.fillRect(0,0,W,H);
+    ctx.globalAlpha=al;const sway=Math.sin(t*.6)*.03;
+    ctx.strokeStyle=grad(0,top,0,by,[[0,'#6fd47c'],[1,'#17502b']]);ctx.lineWidth=U*.014;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,by);ctx.quadraticCurveTo(cx+sway*200,(by+top)/2,cx+sway*120,top);ctx.stroke();
+    for(let i=0;i<4;i++){const y=lerp(by-U*.12,top+U*.04,i/3),L=U*lerp(.3,.17,i/3),wv=Math.sin(t*.7+i)*.05;leaf(cx+sway*120*(i/3),y,L,-.35+wv,L*.24);leaf(cx+sway*120*(i/3),y,L,Math.PI+.35-wv,L*.24);}
+    leaf(cx+sway*120,top,U*.16,-Math.PI/2+sway*2,U*.045);ctx.globalAlpha=1;ctx.restore();
+    ctx.fillStyle=grad(0,by,0,H,[[0,'#553720'],[1,'#2e1c10']]);ctx.fillRect(0,by,W,H-by);for(let i=0;i<90;i++){const h1=Math.sin(i*91.7)*43758.5,h2=Math.sin(i*37.3)*24634.6,x=(h1-Math.floor(h1))*W,y=by+(h2-Math.floor(h2))*(H-by),r=1.5+(i%5)*1.3;ctx.fillStyle=i%3?'rgba(150,108,66,.5)':'rgba(20,11,5,.5)';ctx.beginPath();ctx.ellipse(x,y,r*1.5,r,i,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='rgba(240,228,196,.85)';ctx.lineCap='round';for(let i=-3;i<=3;i++){ctx.lineWidth=Math.max(1,U*.005*(1-Math.abs(i)/5));ctx.beginPath();ctx.moveTo(cx,by);ctx.quadraticCurveTo(cx+i*U*.03,by+(H-by)*.5,cx+i*U*.075+Math.sin(i*2.1)*U*.02,H+4);ctx.stroke();}ctx.fillStyle='rgba(120,255,150,.3)';ctx.fillRect(0,by-1,W,1.5);
+    beams(t,.05);DUST.forEach(d=>{const x=(d.x+Math.sin(t*.2*d.s+d.p)*.02)*W,y=((d.y-t*.012*d.s)%1+1)%1*H;dot(x,y,1.2+d.s,'#cfffd0',.25+.25*Math.sin(t*d.s+d.p));});
+  }
+
+  /* ---- Scene 1: leaf cells ---- */
+  function s1(t,p){
+    ctx.fillStyle='#062212';ctx.fillRect(0,0,W,H);
+    const s=clamp(W/11,84,150), hx=s*.92, hy=s*.8, oy=-p*s*4.5;
+    const j0=Math.floor(-oy/hy)-1, rows=Math.ceil(H/hy)+3, cols=Math.ceil(W/hx)+2;
+    for(let jj=0;jj<rows;jj++){const j=j0+jj;for(let i=-1;i<cols;i++){
+      const h=hash(i,j), cx=i*hx+(j&1?hx/2:0)+(h-.5)*s*.14, cy=j*hy+oy+(hash(j,i)-.5)*s*.14, rad=s*.53;
+      ctx.beginPath();for(let k=0;k<6;k++){const a=k/6*TAU+Math.PI/6,rr=rad*(.94+hash(i*7+k,j*3)*.12);const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();
+      ctx.fillStyle=rgrad(cx-rad*.2,cy-rad*.25,rad*.1,rad*1.1,[[0,`rgba(${46+h*30|0},${150+h*40|0},${78+h*20|0},.9)`],[1,'rgba(10,70,34,.95)']]);ctx.fill();
+      ctx.lineJoin='round';ctx.strokeStyle='rgba(6,40,18,.6)';ctx.lineWidth=s*.05;ctx.stroke();ctx.strokeStyle='rgba(205,255,205,.2)';ctx.lineWidth=1;ctx.stroke();
+      if(h>.9){ /* stoma */
+        const open=.25+.75*(Math.sin(t*.9+h*20)+1)/2, a=h*TAU;ctx.save();ctx.translate(cx,cy);ctx.rotate(a);
+        ctx.fillStyle='#0c3b1f';ctx.beginPath();ctx.ellipse(0,0,rad*.62,rad*.44,0,0,TAU);ctx.fill();
+        ctx.fillStyle='#57c46a';ctx.beginPath();ctx.ellipse(0,0,rad*.56,rad*.38,0,0,TAU);ctx.fill();
+        ctx.fillStyle='#01100a';ctx.beginPath();ctx.ellipse(0,0,rad*.4,rad*.03+rad*.13*open,0,0,TAU);ctx.fill();
+        ctx.strokeStyle='rgba(220,255,220,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,rad*.56,rad*.38,0,0,TAU);ctx.stroke();ctx.restore();
+        for(let k=0;k<5;k++){const q=((t*.25+k/5+h)%1),d=(1-q)*rad*2.2,aa=a+Math.PI/2+(k-2)*.5;dot(cx+Math.cos(aa)*d,cy+Math.sin(aa)*d,2,'#e8ffff',q*.8);}
+      } else {
+        const n=12,dir=h>.5?1:-1;for(let k=0;k<n;k++){const a=k/n*TAU+h*9+hash(k,i+j)*.5+t*.1*dir,d=rad*(.26+hash(i+k,j-k)*.44),x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.92;
+          ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI/2);ctx.fillStyle='#17702f';ctx.beginPath();ctx.ellipse(0,0,s*.105,s*.062,0,0,TAU);ctx.fill();ctx.fillStyle='#5fe873';ctx.beginPath();ctx.ellipse(-s*.01,-s*.008,s*.078,s*.04,0,0,TAU);ctx.fill();ctx.fillStyle='rgba(230,255,220,.55)';ctx.beginPath();ctx.ellipse(-s*.03,-s*.018,s*.028,s*.012,0,0,TAU);ctx.fill();ctx.restore();}
+        ctx.fillStyle='rgba(200,255,230,.1)';ctx.beginPath();ctx.arc(cx+rad*.05,cy,rad*.28,0,TAU);ctx.fill();
+      }
+    }}
+    mottle(.6,0,-oy,1.5,1.5,'overlay');
+    ctx.save();ctx.globalCompositeOperation='lighter';ctx.fillStyle=rgrad(W*.6,H*.35,0,U*.95,[[0,'rgba(215,255,140,.2)'],[1,'rgba(215,255,140,0)']]);ctx.fillRect(0,0,W,H);ctx.restore();
+    fg(p,'rgba(2,20,9,.85)');
+    beams(t,.07);bokeh(t,'rgba(170,255,150,.1)');
+  }
+
+  /* ---- Scene 2: stem vessels ---- */
+  function s2(t,p){
+    ctx.fillStyle='#04130c';ctx.fillRect(0,0,W,H);
+    const off=p*H*1.4+t*12;let x=-W*.04;const tot=W*1.08;
+    COLS.forEach((c,ci)=>{const w=c[1]/CSUM*tot,x0=x,x1=x+w;x=x1;
+      if(c[0]==='par'){ctx.fillStyle=grad(x0,0,x1,0,[[0,'#0c3a1e'],[.5,'#17562c'],[1,'#0c3a1e']]);ctx.fillRect(x0,0,w,H);
+        const ch=H*.2,o=(off*.6+ci*57)%ch;for(let y=-ch+o;y<H;y+=ch){ctx.strokeStyle='rgba(180,255,190,.22)';ctx.lineWidth=1.2;ctx.strokeRect(x0+3,y+3,w-6,ch-6);for(let k=0;k<4;k++){const hx=hash(ci*3+k,Math.round((y-o)/ch)+ci);dot(x0+w*(.2+hx*.6),y+ch*(.15+hash(k,ci)*.7),3.2,'#5fe873',.6);}}}
+      else if(c[0]==='xy'){ctx.fillStyle=grad(x0,0,x1,0,[[0,'#06202a'],[.5,'#12566b'],[1,'#06202a']]);ctx.fillRect(x0,0,w,H);
+        ctx.strokeStyle='rgba(170,235,255,.3)';ctx.lineWidth=3;const sp=30,o=off%sp;ctx.beginPath();for(let y=-sp*2+o;y<H+sp;y+=sp){ctx.moveTo(x0,y);ctx.bezierCurveTo(x0+w*.3,y+14,x0+w*.7,y+14,x1,y);}ctx.stroke();
+        for(let k=0;k<16;k++){const h=hash(ci,k),y=(((h*2-(t*.09*(1+h)+p*1.6))%1)+1)%1*(H+40)-20;dot(x0+w*(.2+hash(k,ci)*.6),y,2+h*2.2,'#9fe6ff',.85);}}
+      else{ctx.fillStyle=grad(x0,0,x1,0,[[0,'#241a08'],[.5,'#5a4216'],[1,'#241a08']]);ctx.fillRect(x0,0,w,H);
+        const ph=H*.34,o=(off*.8+ci*91)%ph;ctx.strokeStyle='rgba(255,215,140,.5)';ctx.lineWidth=2;ctx.setLineDash([3,5]);ctx.beginPath();for(let y=-ph+o;y<H;y+=ph){ctx.moveTo(x0+2,y);ctx.lineTo(x1-2,y);}ctx.stroke();ctx.setLineDash([]);
+        for(let k=0;k<11;k++){const h=hash(ci+9,k),y=(((h*2+(t*.04*(1+h)-p*.5))%1)+1)%1*(H+40)-20;dot(x0+w*(.25+hash(k,ci+4)*.5),y,2.4+h*1.8,'#ffcf7a',.9);}}
+      ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(x1-1.5,0,3,H);
+    });
+    ctx.fillStyle=grad(0,0,W,0,[[0,'rgba(0,0,0,.5)'],[.5,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.5)']]);ctx.fillRect(0,0,W,H);mottle(.7,0,-off,.3,3.5,'overlay');mottle(.35,0,-off*.6,1.2,1.2,'soft-light');fg(p,'rgba(2,12,8,.8)');bokeh(t,'rgba(150,230,255,.07)');
+  }
+
+  /* ---- soil helpers ---- */
+  function soil(top,off,dark){
+    ctx.fillStyle=grad(0,top,0,top+H,[[0,dark?'#1d1109':'#2c1b0f'],[1,'#080402']]);ctx.fillRect(0,Math.max(0,top),W,H);
+    ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,top),W,H);ctx.clip();mottle(.7,0,off*.5,1.3,1.3,'overlay');ctx.restore();
+    GRAINS.forEach(g=>{const y=top+((g.d*H-off*g.e)%(H*1.7)+H*1.7)%(H*1.7);if(y<top+2||y>H+40)return;const x=g.x*W,r=g.r*U*1.7;ctx.globalAlpha=.55+g.e*.45;ctx.drawImage(ROCKS[(g.c*7+Math.floor(g.a*3))%ROCKS.length],x-r*1.4,y-r*1.2,r*2.8,r*2.4);});ctx.globalAlpha=1;
+    ctx.save();ctx.beginPath();ctx.rect(0,Math.max(0,top),W,H);ctx.clip();mottle(.55,0,off*.8,.4,.4,'overlay');ctx.fillStyle='rgba(10,5,2,.28)';ctx.fillRect(0,0,W,H);ctx.restore();
+  }
+
+  /* ---- Scene 3: crown ---- */
+  function s3(t,p){
+    const hz=H*(.82-.8*ease(p)), cx=W*(W>820?.66:.5), sw=U*.075;
+    ctx.fillStyle=grad(0,0,0,H,[[0,'#020b0c'],[1,'#0a2a1d']]);ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=rgrad(cx,hz,0,U*.7,[[0,'rgba(150,255,170,.18)'],[1,'rgba(150,255,170,0)']]);ctx.fillRect(0,0,W,Math.max(0,hz));
+    soil(hz,p*H*.3,false);
+    ctx.lineCap='round';
+    for(let i=0;i<7;i++){const a=(i-3)/3,len=H*(.5+hash(i,3)*.5);ctx.strokeStyle='rgba(233,220,192,.92)';ctx.lineWidth=sw*(.5-.04*Math.abs(i-3));ctx.beginPath();ctx.moveTo(cx+a*sw*.3,hz+4);ctx.bezierCurveTo(cx+a*sw*1.5,hz+len*.3,cx+a*W*.2,hz+len*.6,cx+a*W*.3+Math.sin(i)*30,hz+len);ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.25)';ctx.lineWidth=2;ctx.stroke();}
+    ctx.fillStyle=grad(cx-sw/2,0,cx+sw/2,0,[[0,'#0f4d25'],[.4,'#59c46b'],[1,'#0c3a1e']]);ctx.beginPath();ctx.moveTo(cx-sw*.42,-10);ctx.lineTo(cx+sw*.42,-10);ctx.lineTo(cx+sw*.62,hz+8);ctx.lineTo(cx-sw*.62,hz+8);ctx.fill();
+    ctx.fillStyle='rgba(150,255,170,.35)';ctx.fillRect(0,hz-1,W,2);
+    for(let i=0;i<40;i++){const gx=hash(i,1)*W,gh=U*(.03+hash(i,2)*.06);ctx.strokeStyle='rgba(60,150,80,.7)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(gx,hz);ctx.quadraticCurveTo(gx+Math.sin(t+i)*6,hz-gh*.6,gx+(hash(i,5)-.5)*20,hz-gh);ctx.stroke();}
+    /* stress sparks above ground, calm below */
+    for(let i=0;i<18;i++){const q=(t*.3*(1+hash(i,8))+hash(i,9))%1,x=cx+(hash(i,4)-.5)*sw*.7,y=hz-q*H*.5;if(y>0)dot(x,y,2,'#ff9a7a',(1-q)*.8);}
+    for(let i=0;i<22;i++){const q=(t*.22*(1+hash(i,6))+hash(i,7))%1,a=(hash(i,10)-.5)*1.6,x=cx+a*W*.25*(1-q),y=hz+H*.6*(1-q)+20;if(y<H&&y>hz)dot(x,y,2,'#9fe6ff',q*.9);}
+  }
+
+  /* ---- Scene 4: roots ---- */
+  function s4(t,p){
+    soil(-H*.2,p*H*.5,true);
+    const g=.18+.82*ease(clamp(p/.85)), S=H*1.05, X=x=>W/2+(x-.5)*S*(W>820?1.15:.8)-(W>820?W*.12:0), Y=y=>y*S-p*H*.08;
+    ctx.lineCap='round';
+    ROOT.forEach(s=>{if(s.t0>=g)return;const f=clamp((g-s.t0)/(s.t1-s.t0)),x1=X(s.x1),y1=Y(s.y1),x2=lerp(x1,X(s.x2),f),y2=lerp(y1,Y(s.y2),f),w=Math.max(1.2,s.w*U*.03);
+      if(s.w<.45&&f>=1){ctx.strokeStyle='rgba(240,232,210,.28)';ctx.lineWidth=.8;const nx=-(y2-y1),ny=x2-x1,l=Math.hypot(nx,ny)||1;ctx.beginPath();for(let k=0;k<5;k++){const u=k/5,hx=lerp(x1,x2,u),hy=lerp(y1,y2,u),hl=(8+s.s*14)*(k%2?1:-1);ctx.moveTo(hx,hy);ctx.lineTo(hx+nx/l*hl,hy+ny/l*hl);}ctx.stroke();}
+      ctx.strokeStyle='rgba(90,60,30,.55)';ctx.lineWidth=w+3;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      ctx.strokeStyle='#e9dfc4';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=Math.max(.6,w*.3);ctx.stroke();
+      if(f<1)dot(x2,y2,3,'#b6ffb0',.9);});
+    DROPS.forEach((d,i)=>{const q=(t*.12*d.v+d.s)%1,sx=d.x*W,tx=X(.5+(d.x-.5)*.3),x=lerp(sx,tx,q),y=(hash(i,2)*.9+.05)*H+Math.sin(q*6+i)*10;dot(x,y,2.2,'#8fdcff',Math.sin(q*Math.PI)*.8);});
+    fg(p,'rgba(12,6,3,.88)');bokeh(t,'rgba(255,220,170,.05)');
+  }
+
+  /* ---- Scene 5: rhizosphere ---- */
+  function s5(t,p){
+    ctx.fillStyle=rgrad(W*.5,H*.5,0,Math.max(W,H)*.8,[[0,'#23150b'],[1,'#080402']]);ctx.fillRect(0,0,W,H);
+    const wx=y=>W*.13+Math.sin(y/H*3+1)*W*.025;
+    mottle(.8,0,p*H*.2,2,2,'overlay');
+    ctx.globalAlpha=.35;for(let i=0;i<26;i++){const x=(.18+hash(i,41)*.84)*W,y=hash(i,42)*H,r=U*(.03+hash(i,43)*.05);ctx.drawImage(ROCKS[i%ROCKS.length],x-r,y-r,r*2,r*1.7);}ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(8,4,2,.35)';ctx.fillRect(0,0,W,H);
+    AGG.forEach((a,i)=>{const cx=a.x*W,cy=a.y*H,r=a.r*U*1.6;ctx.fillStyle=rgrad(cx+r*.15,cy+r*.25,r*.5,r*1.5,[[0,'rgba(0,0,0,.55)'],[1,'rgba(0,0,0,0)']]);ctx.beginPath();ctx.arc(cx+r*.15,cy+r*.25,r*1.5,0,TAU);ctx.fill();ctx.drawImage(ROCKS[(i*5+1)%ROCKS.length],cx-r*1.3,cy-r*1.1,r*2.6,r*2.2);});
+    /* EPS strands binding aggregates */
+    const ea=clamp(p*1.6);ctx.strokeStyle=`rgba(255,225,160,${.1+.25*ea})`;ctx.lineWidth=1;for(let i=0;i<AGG.length-1;i++){const a=AGG[i],b=AGG[i+1];for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(a.x*W+k*14,a.y*H+a.r*U);ctx.quadraticCurveTo((a.x+b.x)/2*W+k*40+Math.sin(t+i)*6,(a.y+b.y)/2*H,b.x*W+k*14,b.y*H-b.r*U);ctx.stroke();}}
+    /* fungal hyphae */
+    HYPH.forEach((pts,hi)=>{ctx.strokeStyle='rgba(240,240,255,.55)';ctx.lineWidth=1.7;ctx.beginPath();pts.forEach((q,k)=>{const x=q[0]*W,y=q[1]*H;k?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+      ctx.strokeStyle='rgba(240,240,255,.3)';ctx.lineWidth=1;ctx.beginPath();pts.forEach((q,k)=>{if(k%4===2){const x=q[0]*W,y=q[1]*H;ctx.moveTo(x,y);ctx.lineTo(x+(hash(k,hi)-.5)*70,y+(hash(hi,k)-.5)*70);}});ctx.stroke();
+      for(let k=0;k<3;k++){const q=((t*.07+k/3+hi*.17)%1)*(pts.length-1),i=Math.floor(q),f=q-i,a=pts[i],b=pts[Math.min(i+1,pts.length-1)];dot(lerp(a[0],b[0],f)*W,lerp(a[1],b[1],f)*H,2.4,'#fff6c9',.9);}});
+    /* algae cells breaking down into carbon */
+    ALG.forEach(a=>{const cx=a.x*W+Math.sin(t*.4+a.p)*6,cy=a.y*H+Math.cos(t*.3+a.p)*6,r=a.r*U*1.4,d=clamp((p-a.k)/.25),al=1-d;
+      if(al>0){ctx.globalAlpha=al;ctx.fillStyle=rgrad(cx-r*.3,cy-r*.3,r*.1,r,[[0,'#a8f7a0'],[.7,'#2f9b4a'],[1,'#125a2a']]);ctx.beginPath();ctx.arc(cx,cy,r*(1+d*.25),0,TAU);ctx.fill();ctx.strokeStyle='#0c4a22';ctx.lineWidth=r*.28;ctx.beginPath();ctx.arc(cx,cy,r*.52,.4,Math.PI+.7);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.ellipse(cx-r*.35,cy-r*.4,r*.2,r*.1,-.6,0,TAU);ctx.fill();ctx.strokeStyle='rgba(200,255,200,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();ctx.globalAlpha=1;}
+      if(d>0)for(let k=0;k<9;k++){const an=k/9*TAU+a.p,rr=r*(1+d*3.5)+Math.sin(t*2+k)*4;dot(cx+Math.cos(an)*rr-d*W*.03,cy+Math.sin(an)*rr,2.2,'#b6ffb0',clamp(1.2-d*.5)*.9);}});
+    /* bacteria */
+    ctx.lineCap='round';BACT.forEach(b=>{const x=b.x*W+Math.sin(t*b.s+b.p)*14,y=b.y*H+Math.cos(t*b.s*.8+b.p)*14,a=b.a+Math.sin(t*.8*b.s+b.p)*.7,l=b.l*U,dx=Math.cos(a)*l,dy=Math.sin(a)*l;
+      ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.quadraticCurveTo(x-dx*2+Math.sin(t*6+b.p)*5,y-dy*2+Math.cos(t*6+b.p)*5,x-dx*2.8,y-dy*2.8);ctx.stroke();
+      ctx.strokeStyle='rgba(14,22,16,.6)';ctx.lineWidth=l*.76;ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke();ctx.strokeStyle=BCOL[b.c];ctx.globalAlpha=.6;ctx.lineWidth=l*.56;ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=l*.16;ctx.beginPath();ctx.moveTo(x-dx*.6,y-dy*.6-l*.14);ctx.lineTo(x+dx*.6,y+dy*.6-l*.14);ctx.stroke();ctx.globalAlpha=1;});
+    /* root hairs + root wall */
+    for(let i=0;i<4;i++){const y0=H*(.16+i*.24),x0=wx(y0)-6,ex=W*(.5+hash(i,1)*.22),ey=y0+(hash(i,2)-.5)*H*.22;ctx.strokeStyle='rgba(200,185,150,.9)';ctx.lineWidth=U*.034;ctx.beginPath();ctx.moveTo(x0,y0);ctx.bezierCurveTo(x0+W*.12,y0-30,ex-W*.1,ey+40,ex,ey);ctx.stroke();ctx.strokeStyle='rgba(255,250,232,.55)';ctx.lineWidth=U*.018;ctx.stroke();ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(0,0);for(let y=0;y<=H;y+=20)ctx.lineTo(wx(y),y);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=grad(0,0,W*.16,0,[[0,'#8f7a55'],[.8,'#e2d4b0'],[1,'#f6edd2']]);ctx.fill();
+    ctx.strokeStyle='rgba(90,70,40,.5)';ctx.lineWidth=1.5;const ch=H*.11,o=(p*H*.3)%ch;ctx.beginPath();for(let y=-ch+o;y<H;y+=ch){ctx.moveTo(0,y);ctx.lineTo(wx(y),y);}ctx.stroke();
+    for(let y=-ch+o;y<H;y+=ch){ctx.fillStyle='rgba(120,95,60,.4)';ctx.beginPath();ctx.ellipse(wx(y)*.5,y+ch*.5,ch*.16,ch*.2,0,0,TAU);ctx.fill();}
+    /* nutrient ions heading for the root */
+    ctx.font=`600 ${Math.max(10,U*.014)}px ui-monospace,Consolas,monospace`;ctx.textAlign='center';ctx.textBaseline='middle';
+    IONS.forEach(n=>{const q=(((n.s-t*.035*n.v-p*.6)%1)+1)%1,x=lerp(wx(n.y*H)+8,W,q),y=n.y*H+Math.sin(q*9+n.s*9)*12,c=n.l==='N'?'#9fe6ff':n.l==='P'?'#ffcf7a':'#ffa6c9',al=clamp(q*6)*.95,r=U*.013;
+      ctx.globalAlpha=al;ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.stroke();ctx.fillStyle=c;ctx.fillText(n.l,x,y+.5);ctx.globalAlpha=1;});
+    fg(p,'rgba(10,5,2,.88)');bokeh(t,'rgba(255,230,180,.045)');
+  }
+
+  /* ---- Scene 6: soil structure + carbon ---- */
+  function s6(t,p){
+    const e=ease(p);ctx.fillStyle=grad(0,0,0,H,[[0,'#150c06'],[1,'#050302']]);ctx.fillRect(0,0,W,H);
+    mottle(.7,0,p*H*.2,1.6,1.6,'overlay');
+    CRUMB.forEach((c,i)=>{const cx=c.x*W,cy=c.y*H,r=c.r*U*1.8;ctx.drawImage(ROCKS[i%ROCKS.length],cx-r*1.3,cy-r*1.1,r*2.6,r*2.2);});
+    mottle(.55,0,p*H*.3,.4,.4,'overlay');
+    ctx.fillStyle=`rgba(14,7,3,${.2+.4*e})`;ctx.fillRect(0,0,W,H);
+    for(let i=0;i<5;i++){ctx.strokeStyle='rgba(233,223,196,.5)';ctx.lineWidth=3-i*.3;ctx.beginPath();const x=W*(.15+i*.18);ctx.moveTo(x,-10);ctx.bezierCurveTo(x+40,H*.2,x-50,H*.4,x+Math.sin(i*2)*60,H*(.5+hash(i,3)*.3));ctx.stroke();}
+    DROPS.forEach(d=>{const q=(t*.1*d.v+d.s)%1;dot(d.x*W+Math.sin(q*14+d.s*9)*18,q*H,2.2,'#8fdcff',Math.sin(q*Math.PI)*.7);});
+    const n=Math.floor(e*CARB.length);for(let i=0;i<n;i++){const c=CARB[i];dot(c.x*W,c.y*H,2,'#b6ffb0',.55+.35*Math.sin(t*1.5+c.o*20));}
+    ctx.fillStyle=grad(0,0,0,H*.35,[[0,`rgba(20,10,4,${.75*e})`],[1,'rgba(20,10,4,0)']]);ctx.fillRect(0,0,W,H*.35);
+  }
+
+  const DRAW=[s0,s1,s2,s3,s4,s5,s6];
+  const FOCUS=[[.74,.3],[.5,.5],[.5,.55],[.66,.85],[.42,.6],[.55,.5],[.5,.5]];
+  function render(i,t,p,z,fx,fy,rot){ctx.save();ctx.translate(fx,fy);if(rot)ctx.rotate(rot);ctx.scale(z,z);ctx.translate(-fx,-fy);DRAW[i](t,p);ctx.restore();}
+  let cur=0,prog=0,visible=true;
+  function measure(){
+    const mid=H*.5;let idx=0,p=0;
+    scenes.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid){idx=i;p=clamp((mid-r.top)/r.height);}});
+    cur=idx;prog=p;
+    const last=scenes[scenes.length-1].getBoundingClientRect();visible=last.bottom>-50;
+    depthEl.style.opacity=last.bottom<H*.5?0:1;
+    gauge.forEach((g,i)=>g.classList.toggle('on',i===idx));roD.textContent=READ[idx][0];roM.textContent=READ[idx][1];
+    scenes.forEach((s,i)=>{const el=CARDS[i];const r=s.getBoundingClientRect(),q=clamp((mid-r.top)/r.height,-1,2);
+      const a=i===0?1-ease(clamp((q-.45)/.25)):ease(clamp((q-.08)/.14))*(1-ease(clamp((q-.62)/.1)));
+      SLOTS[i].style.opacity=a;SLOTS[i].style.visibility=a>.01?'visible':'hidden';el.style.pointerEvents=a>.5?'auto':'none';});
+  }
+  function frame(now){
+    measure();
+    if(visible){
+      const t=reduce?0:now/1000, p=prog, i=cur;
+      /* Dive transition: the current level zooms in on its focus point while the next level
+         opens out of that point through a soft-edged iris, so there is never a blank frame. */
+      const lastI=DRAW.length-1, k=i<lastI?clamp((p-.7)/.3):0, ZP=14;
+      const f=FOCUS[i], fx=(W>820?f[0]:.5)*W, fy=f[1]*H;
+      /* slow push-in through the whole level, so the picture moves with every bit of scroll */
+      const push=i>0?1+.38*clamp(p/.7):1;
+      ctx=main;render(i,t,p,push*Math.pow(ZP,k),fx,fy,k*k*.55);
+      if(k>0){
+        const kk=clamp(k/.8), zn=Math.pow(ZP,kk-1), diag=Math.hypot(W,H);
+        const r=kk<1?zn*U*.5:lerp(U*.5,diag*.64,ease((k-.8)/.2));
+        ctx=octx;octx.clearRect(0,0,W,H);render(i+1,t,0,zn,W/2,H/2,-(1-kk)*(1-kk)*.6);
+        octx.globalCompositeOperation='destination-in';octx.fillStyle=rgrad(W/2,H/2,r*.55,r,[[0,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']]);octx.fillRect(0,0,W,H);octx.globalCompositeOperation='source-over';
+        ctx=main;const m=1-ease(kk), cx=W/2+(fx-W/2)*m, cy=H/2+(fy-H/2)*m, I=Math.sin(Math.PI*k);
+        main.globalAlpha=ease(clamp(k/.2));main.drawImage(off,cx-W/2,cy-H/2,W,H);
+        /* radial motion blur: the frame is drawn back over itself, slightly larger each pass */
+        for(let j=1;j<=4;j++){const sc=1+I*.045*j;main.globalAlpha=.2;main.drawImage(cv,cx-cx*sc,cy-cy*sc,W*sc,H*sc);}
+        main.globalAlpha=1;main.save();main.globalCompositeOperation='lighter';main.lineCap='round';
+        for(let j=0;j<70;j++){const a=hash(j,77)*TAU,r0=U*(.1+hash(j,78)*.55)*(.35+k*1.2),len=U*(.04+hash(j,79)*.32)*I,c=Math.cos(a),s=Math.sin(a);main.strokeStyle=`rgba(205,255,225,${.11*I})`;main.lineWidth=1+hash(j,80)*1.6;main.beginPath();main.moveTo(cx+c*r0,cy+s*r0);main.lineTo(cx+c*(r0+len),cy+s*(r0+len));main.stroke();}
+        main.fillStyle=rgrad(cx,cy,0,U*.6,[[0,`rgba(220,255,230,${.28*I*I*I})`],[1,'rgba(220,255,230,0)']]);main.fillRect(0,0,W,H);main.restore();
+      }
+      if(i===lastI){const a=ease(clamp((p-.88)/.12));if(a>0){main.fillStyle=`rgba(2,8,6,${a})`;main.fillRect(0,0,W,H);}}
+      if(grainPat){main.save();main.globalCompositeOperation='overlay';main.globalAlpha=.16;main.fillStyle=grainPat;const gx=reduce?0:(Math.random()*220|0),gy=reduce?0:(Math.random()*220|0);main.translate(-gx,-gy);main.fillRect(0,0,W+220,H+220);main.restore();}
+    }
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  if(reduce){addEventListener('scroll',()=>frame(0),{passive:true});frame(0);}else requestAnimationFrame(frame);
+})();
+
+/* ---------- Region-aware copy ----------
+   Uses the visitor's time zone (no tracking, no network call) to pick a broad region.
+   Test any version by adding ?region=az|west|mountain|central|east to the address. */
+(function(){
+  const COPY={
+    az:{hero:'Growing in Arizona? Heat, salty irrigation water and low-organic-matter soil are the stresses this page is about.',stress:'In the desert Southwest, heat and salinity are a normal part of most seasons.',pain:'In Arizona, heat, salty water and low organic matter are behind most of them.'},
+    west:{hero:'Growing on the West Coast? Tight water and rising salinity put crops under stress most seasons.',stress:'On the West Coast, limited water and salt build-up are the usual causes.',pain:'On the West Coast, water limits and salinity are behind many of them.'},
+    mountain:{hero:'Growing in the Mountain West? Short seasons and big temperature swings leave little room for a setback.',stress:'In the Mountain West, cold snaps and wide day-to-night swings are common causes.',pain:'In the Mountain West, a short season makes every setback cost more.'},
+    central:{hero:'Growing in the Midwest, the Plains or Texas? When input prices are high, every pound of nutrient has to reach the crop.',stress:'Across the central states, summer heat and dry spells are the usual causes.',pain:'In the central states, input costs and summer dry spells are behind many of them.'},
+    east:{hero:'Growing in the East? Wet springs, compacted soil and a short window make early root growth matter.',stress:'In the East, cold wet springs and waterlogged, compacted soils are common causes.',pain:'In the East, compaction and wet springs are behind many of them.'}
+  };
+  const TZ={'America/Phoenix':'az','America/Los_Angeles':'west','America/Denver':'mountain','America/Boise':'mountain','America/Chicago':'central','America/Menominee':'central','America/New_York':'east','America/Detroit':'east'};
+  let r=new URLSearchParams(location.search).get('region');
+  if(!COPY[r]){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+    r=TZ[tz]||(/^America\/(Indiana|Kentucky)\//.test(tz)?'east':/^America\/North_Dakota\//.test(tz)?'central':null);}
+  /* Ad landing: add ?for=hydro|soil|row|specialty to the link in an ad. It tailors the hero line and
+     adds a button that jumps to the matching section. Add #hydro (or any section id) to land there directly. */
+  const AD={
+    hydro:{hero:'Growing hydroponically? With no soil to buffer the plant, what is in your solution matters more.',btn:'See it for hydroponics',to:'#hydro'},
+    soil:{hero:'Growing in soil? The biology around your roots decides how much of your fertility program reaches the crop.',btn:'See what it does in soil',to:'#two'},
+    row:{hero:'Running row crops? When input prices are high, every pound of nutrient has to reach the crop.',btn:'See the cause and effect',to:'#two'},
+    specialty:{hero:'Growing specialty crops? Quality, shelf life and consistency are where the margin is.',btn:'See the trial results',to:'#evidence'}
+  };
+  const ad=AD[new URLSearchParams(location.search).get('for')];
+  if(ad){const g=document.getElementById('geo');g.textContent=ad.hero;g.hidden=false;const b=document.querySelector('.heroBox .btn-ghost');b.textContent=ad.btn;b.setAttribute('href',ad.to);document.documentElement.dataset.ad='1';}
+  if(!r)return;const c=COPY[r];
+  const g=document.getElementById('geo');if(!ad){g.textContent=c.hero;g.hidden=false;}
+  const s=document.getElementById('geo-stress');s.textContent=c.stress;s.hidden=false;
+  document.getElementById('geo-pain').textContent='Most of them come back to a hungry plant or tired soil. '+c.pain;
+  document.documentElement.dataset.region=r;
+})();
+
+/* ---------- Counters ---------- */
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,dec=+el.dataset.dec,unit=el.querySelector('small').outerHTML,t0=performance.now();
+    (function tick(n){const q=Math.min(1,(n-t0)/1400),v=end*(1-Math.pow(1-q,3));el.innerHTML=v.toFixed(dec)+unit;if(q<1)requestAnimationFrame(tick);})(t0);}),{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(n=>io.observe(n));
+})();
+
+/* ---------- Leads, popup, chat ---------- */
+async function saveLead(lead){
+  lead.page=location.href;lead.at=new Date().toISOString();
+  if(!LEAD_ENDPOINT){console.info('Lead (not sent yet: no endpoint set):',lead);return;}
+  try{await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({page:location.pathname+location.hash},lead))});}catch(e){console.warn('Lead send failed',e);}
+}
+function goBook(){if(!BOOKING_URL)return false;window.open(BOOKING_URL,'_blank','noopener');return true;}
+
+const modal=document.getElementById('modal'),form=document.getElementById('lead-form'),done=document.getElementById('lead-done');
+function openModal(kind){
+  form.hidden=false;done.hidden=true;form.reset();
+  document.getElementById('f-intent').value=kind;const q=kind==='question';
+  document.getElementById('m-title').textContent=q?'Ask us anything':'Book your free call';
+  document.getElementById('m-sub').textContent=q?"Send your question and we'll get back to you, usually within a day.":"Leave your details and we'll get you on the calendar.";
+  document.getElementById('f-q-label').textContent=q?'Your question':'What do you grow? (optional)';
+  document.getElementById('f-q').required=q;
+  document.getElementById('f-submit').textContent=q?'Send my question':'Continue to pick a time';
+  modal.classList.add('open');setTimeout(()=>document.getElementById('f-name').focus(),50);
+}
+document.querySelectorAll('[data-open]').forEach(b=>{b.href=leadForm(b.dataset.open);b.target='_blank';b.rel='noopener';});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.hasAttribute('data-close'))modal.classList.remove('open');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();const lead=Object.fromEntries(new FormData(form));lead.source='popup';await saveLead(lead);
+  form.hidden=true;done.hidden=false;const booked=lead.intent==='book'&&goBook();
+  document.getElementById('done-msg').textContent=booked?'Pick a time in the tab that just opened.':(lead.intent==='book'?"We'll text or email you shortly to set up a time.":"We got your question and will reply shortly.");
+});
+
+const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chat-in');
+const lead={source:'chat'};let step='start';
+function say(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function chips(opts){const c=document.createElement('div');c.className='qchips';opts.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{c.remove();say(label,'me');fn();};c.appendChild(b);});msgs.appendChild(c);msgs.scrollTop=msgs.scrollHeight;}
+const prompts={question:'Sure. What would you like to know?',name:"What's your name?",email:'Thanks. Your email?',phone:'And the best phone number to reach you?',crop:'Last one: what do you grow, and roughly how many acres?'};
+function handoff(){step=null;say('The fastest way to reach us is a short form. A person on the team reads every one. You can also call 602-935-6424.');chips([['Open the form',()=>window.open(leadForm('chat'),'_blank','noopener')]]);}
+function ask(s){if(s==='name'||s==='question'){handoff();return;}step=s;say(prompts[s]);chatIn.focus();}
+function start(){
+  say("Hi, I'm the Fine Algae assistant. How can I help?");
+  chips([['Book a call',()=>{lead.intent='book';ask('name');}],['I have a question',()=>{lead.intent='question';ask('question');}],['Pricing and sizes',()=>{lead.intent='pricing';say('CV Grow (soil and field) and CV Hydro (hydroponics) come in 1 gal, 2.5 gal, 55 gal and 275 gal sizes. Pricing depends on volume, so a quick call is the fastest way to a quote.');chips([['Book a call',()=>{lead.intent='book';ask('name');}],['Email me a quote',()=>ask('name')]]);}]]);
+}
+async function finish(){
+  step='done';await saveLead({...lead});
+  if(lead.intent==='book'&&BOOKING_URL){say(`Thanks, ${lead.name}. Pick a time that works for you:`);chips([['Open the calendar',()=>goBook()]]);}
+  else say(`Thanks, ${lead.name}. We have your details and will reach out at ${lead.phone} or ${lead.email}.`);
+}
+document.getElementById('chat-form').addEventListener('submit',e=>{
+  e.preventDefault();const v=chatIn.value.trim();if(!v)return;chatIn.value='';say(v,'me');
+  if(step==='question'){lead.question=v;say("Good question. So we can get back to you:");ask('name');}
+  else if(step==='name'){lead.name=v;ask('email');}
+  else if(step==='email'){if(!/^\S+@\S+\.\S+$/.test(v)){say("That email doesn't look right. Could you check it?");return;}lead.email=v;ask('phone');}
+  else if(step==='phone'){if(v.replace(/\D/g,'').length<10){say('Could you include the full number with area code?');return;}lead.phone=v;ask('crop');}
+  else if(step==='crop'){lead.crop=v;finish();}
+  else if(step==='done'){say("Got it. I've added that to your note for the team.");lead.extra=(lead.extra?lead.extra+' | ':'')+v;saveLead({...lead});}
+  else{lead.question=v;lead.intent='question';say("Good question. So we can get back to you:");ask('name');}
+});
+let started=false;
+function toggleChat(open){chat.classList.toggle('open',open);if(open&&!started){started=true;start();}}
+document.getElementById('chat-btn').addEventListener('click',()=>toggleChat(!chat.classList.contains('open')));
+document.getElementById('chat-x').addEventListener('click',()=>toggleChat(false));
+document.getElementById('yr').textContent=new Date().getFullYear();
+if(new URLSearchParams(location.search).get('book'))openModal('book');
+
+/* ---------- Step buttons: move through the levels without scrolling ---------- */
+(function(){
+  const scenes=[...document.querySelectorAll('.scene')],NAMES=['Canopy','Leaf','Stem','Crown','Roots','Rhizosphere','Soil'];let anim=0;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function to(y,ms){cancelAnimationFrame(anim);if(still){scrollTo({top:y,behavior:'instant'});return;}const y0=scrollY,d=y-y0,t0=performance.now();
+    (function step(n){const q=Math.min(1,Math.max(0,(n-t0)/ms)),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;scrollTo({top:y0+d*e,behavior:'instant'});if(q<1)anim=requestAnimationFrame(step);})(t0);}
+  function go(i){if(i<=0){to(0,1600);return;}if(i>=scenes.length){to(document.querySelector('.solid').getBoundingClientRect().top+scrollY,1400);return;}const r=scenes[i].getBoundingClientRect();to(r.top+scrollY+r.height*.36-innerHeight/2,2000);}
+  scenes.forEach((s,i)=>{if(!i)return;const nav=document.createElement('div');nav.className='stepnav';
+    const b=document.createElement('button');b.type='button';b.textContent='Back';b.onclick=()=>go(i-1);
+    const n=document.createElement('button');n.type='button';n.className='next';n.textContent=i===scenes.length-1?'See the details':'Next: '+NAMES[i+1];n.onclick=()=>go(i+1);
+    nav.append(b,n);window.__cards[i].append(nav);});
+  /* top menu */
+  const dr=document.getElementById('drawer');document.getElementById('menu-btn').onclick=()=>dr.classList.add('open');
+  dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('[data-dclose],a'))dr.classList.remove('open');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('open');});
+  document.querySelector('.heroBox .btn-ghost').addEventListener('click',e=>{if(e.currentTarget.getAttribute('href')==='#s1'){e.preventDefault();go(1);}});
+  ['wheel','touchmove'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(anim),{passive:true}));
+})();
+
+/* ---------- Details tabs ---------- */
+(function(){
+  const ids=[...document.querySelectorAll('#dtabs button')].map(b=>b.dataset.tab);
+  ids.forEach(id=>document.getElementById(id).classList.add('tabbed'));
+  function show(id,scroll){if(!ids.includes(id))return false;ids.forEach(i=>document.getElementById(i).classList.toggle('on',i===id));document.querySelectorAll('#dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));if(scroll)document.getElementById('details').scrollIntoView();return true;}
+  document.getElementById('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab,false);});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&show(a.getAttribute('href').slice(1),true))e.preventDefault();});
+  addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+  if(!show(location.hash.slice(1),false))show('two',false);else setTimeout(()=>document.getElementById('details').scrollIntoView(),60);
+})();
+</script>
+<div class="tip" id="tip" role="tooltip"></div>
+<script>
+/* ---------- Glossary: click an underlined word for a definition ---------- */
+const GLOSSARY=[
+ ['Chloroplast','The small green compartment inside a leaf cell where photosynthesis happens.','chloroplasts'],
+ ['Chlorophyll','The green pigment that captures light energy for photosynthesis.'],
+ ['Stomata','Tiny pores on the leaf that open to let CO₂ in and water vapour out, and close to save water.','stoma'],
+ ['Photosynthesis','How a plant uses light, water and CO₂ to make sugar, its source of energy and building material.','photosynthetic'],
+ ['Photosystem II','The first step of the light-capturing machinery in a chloroplast. It is easily damaged by heat and stress.'],
+ ['Xylem','The tubes that carry water and minerals up from the roots.'],
+ ['Phloem','The tubes that carry sugar from the leaves to wherever the plant needs it.'],
+ ['Amino acids','The building blocks of proteins. A plant can make its own, but that costs energy and nitrogen.','amino acid'],
+ ['Polyamines','Small molecules made from amino acids that are involved in cell division, root growth and stress response.'],
+ ['Polysaccharides','Long chains of sugars. Some act as signals to the plant; in soil they act as a glue between particles.'],
+ ['β-glucan','A polysaccharide found in algae cell walls that plants can detect.'],
+ ['Reactive oxygen species','Unstable oxygen molecules that build up under stress and damage membranes, proteins and DNA.'],
+ ['Antioxidants','Molecules and enzymes that neutralise reactive oxygen species before they do damage.','antioxidant'],
+ ['Glutathione','One of the main antioxidants a plant makes for itself. Glycine is one of its three parts.'],
+ ['Proline','An amino acid plants accumulate under drought, salt and temperature stress to protect cells and hold water.'],
+ ['Betaines','Small compounds that help cells keep their water balance under salt and drought stress.'],
+ ['Turgor','The water pressure inside plant cells that keeps leaves and stems firm. When it drops, the plant wilts.'],
+ ['Osmosis','The movement of water across a membrane from a weaker solution to a stronger one. It is how roots take in water.','osmotic'],
+ ['Enzymes','Proteins that run the chemical reactions in a cell. Each one works best in a narrow temperature range.','enzyme'],
+ ['Rhizosphere','The few millimetres of soil around a root, where roots and microbes trade sugars for nutrients.'],
+ ['Mycorrhizal fungi','Fungi that attach to roots and extend their reach, trading water and phosphorus for sugar.'],
+ ['Nitrogen-fixing bacteria','Bacteria that turn nitrogen gas from the air into a form plants can use.'],
+ ['Root hairs','Microscopic extensions of root cells that do most of the water and nutrient uptake.','root hair'],
+ ['Organic matter','Decomposed plant, animal and microbial material in soil. It holds water and nutrients and feeds soil life.'],
+ ['Microalgae','Microscopic single-celled algae. Like plants they photosynthesise, and they are rich in protein.'],
+ ['Biostimulant','A product that supports a plant’s own natural processes, such as nutrient uptake and stress tolerance. It is not a fertilizer or a pesticide.','biostimulants'],
+ ['Photobioreactors','Closed, lit vessels for growing algae under controlled temperature, light and nutrients.','photobioreactor'],
+ ['Salinity','The amount of dissolved salt in soil or water.']
+];
+function wrapTerms(root){
+  const alias={},defs={};GLOSSARY.forEach(g=>{defs[g[0]]=g[1];[g[0]].concat(g.slice(2)).forEach(a=>alias[a.toLowerCase()]=g[0]);});
+  window.__defs=defs;
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(^|[^\\p{L}])('+Object.keys(alias).sort((a,b)=>b.length-a.length).map(esc).join('|')+')(?![\\p{L}])','giu');
+  (root||document).querySelectorAll('.card p:not(.hint),.solid p,.chain li,.lead').forEach(el=>{
+    const seen=new Set(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(n=>{if(n.parentElement.closest('.term,a,button,.todo'))return;const txt=n.nodeValue;let last=0,frag=null,m;re.lastIndex=0;
+      while((m=re.exec(txt))){const key=alias[m[2].toLowerCase()];if(!key||seen.has(key))continue;seen.add(key);frag=frag||document.createDocumentFragment();const st=m.index+m[1].length;frag.append(txt.slice(last,st));const b=document.createElement('button');b.type='button';b.className='term';b.dataset.term=key;b.textContent=m[2];frag.append(b);last=st+m[2].length;}
+      if(frag){frag.append(txt.slice(last));n.replaceWith(frag);}});
+  });
+}
+(function(){
+  const tip=document.getElementById('tip');let open=null;
+  function hide(){tip.style.display='none';open=null;}
+  document.addEventListener('click',e=>{const b=e.target.closest('.term');if(!b){if(!e.target.closest('#tip'))hide();return;}
+    if(open===b){hide();return;}open=b;tip.innerHTML='';const h=document.createElement('b');h.textContent=b.dataset.term;tip.append(h,window.__defs[b.dataset.term]);tip.style.display='block';
+    const r=b.getBoundingClientRect(),w=tip.offsetWidth,ht=tip.offsetHeight;tip.style.left=Math.max(10,Math.min(r.left,innerWidth-w-10))+'px';tip.style.top=(r.bottom+8+ht>innerHeight?r.top-ht-8:r.bottom+8)+'px';});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
+  addEventListener('scroll',hide,{passive:true});
+  wrapTerms();
+})();
+</script>
+<div class="key" id="key" aria-label="Colour key"></div>
+<script>
+/* colour key for the level on screen */
+(function(){const K=[[],[['#5fe873','Chloroplasts']],[['#6fd3ff','Water rising in the xylem'],['#ffc46b','Sugar moving in the phloem']],[],[],[['#5fe873','Microalgae cells'],['#ddd3a0','Bacteria','rod'],['#e9e2cf','Fungal threads','rod'],['#ffcf7a','Nutrients (N, P, K)','ring']],[]];
+  const KD={'Chloroplasts':'The green parts inside a leaf cell where light, water and CO₂ are turned into sugar.','Water rising in the xylem':'Xylem is the set of tubes that carries water and minerals up from the roots.','Sugar moving in the phloem':'Phloem is the set of tubes that carries sugar from the leaves to wherever the plant is growing.','Microalgae cells':'Microalgae applied to the soil. As they break down they release amino acids and feed soil microbes.','Bacteria':'Single-celled soil microbes. Many free up nutrients the plant could not reach alone.','Fungal threads':'Fine threads of soil fungi that extend the reach of the roots.','Nutrients (N, P, K)':'Nitrogen, phosphorus and potassium, the three nutrients crops use most.'};const el=document.getElementById('key');let cur=-1;
+  function upd(){const s=[...document.querySelectorAll('.cards .slot')];let i=s.findIndex(x=>+x.style.opacity>.5);if(document.querySelector('.solid').getBoundingClientRect().top<innerHeight*.6)i=0;if(i<0||i===cur)return;cur=i;el.innerHTML='';(K[i]||[]).forEach(x=>{const sp=document.createElement('span'),d=document.createElement('i'),b=document.createElement('button');d.style.setProperty('--c',x[0]);if(x[2])d.className=x[2];b.type='button';b.className='term';b.dataset.term=x[1];b.textContent=x[1];try{defs[x[1]]=KD[x[1]]||'';}catch(e){}sp.append(d,b);el.append(sp);});}
+  addEventListener('scroll',upd,{passive:true});setInterval(upd,400);})();
+</script>
+<script>if(matchMedia('(min-width:721px)').matches)document.querySelectorAll('details.pain').forEach(d=>d.open=true);</script>
+</body>
+</html>
