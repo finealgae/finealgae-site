@@ -126,6 +126,28 @@
     .hud{left:10px;right:10px;top:calc(58px + env(safe-area-inset-top))}
     .seg button{padding:5px 10px;font-size:.8rem}
   }
+  /* phones: stats are one thin scrolling row so the plant stays visible */
+  @media (max-width:900px){.stats,.stats.more{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:6px 10px}.stats>div{flex:none;white-space:nowrap}.stats #moreStats{flex:none;margin:0}.hint{display:none}.stage{height:60dvh}}
+  /* phones: plant on top, one-row controls, tabs that stay in reach, bigger touch targets */
+  @media (max-width:900px){
+  .wrap{grid-template-rows:46dvh auto}.stage{height:46dvh}
+  .hud{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;left:0;right:0;padding:0 10px;top:calc(54px + env(safe-area-inset-top))}.hud>*{flex:none}.hud::-webkit-scrollbar,.tabs::-webkit-scrollbar,.presets::-webkit-scrollbar,.stats::-webkit-scrollbar{display:none}
+  .seg button{padding:7px 11px;font-size:.8rem}
+  .stats,.stats.more{bottom:calc(60px + env(safe-area-inset-bottom));padding:5px 10px;border-radius:12px}.stats b{font-size:.95rem}
+  .time{padding:5px 12px 5px 5px}
+  .akey{display:none}
+  aside{overflow:visible;overflow-x:clip;padding-top:10px}
+  aside h1{font-size:1.25rem;margin:0 0 2px}aside>p:first-of-type{font-size:.84rem;margin:0 0 8px}
+  .tabs{position:sticky;top:46dvh;z-index:4;background:var(--panel);margin:0 -16px 12px;padding:0 10px}.tabs button{padding:12px 11px;font-size:.86rem}
+  .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.presets button{flex:none;padding:9px 13px;font-size:.84rem}
+  .row{margin:0 0 14px}.row label{font-size:.95rem}.row output{font-size:.86rem}
+  .row input[type=range]{height:34px}.stp{width:40px;height:40px;font-size:1.2rem}
+  .row select{max-width:none;width:100%;grid-column:1/-1;padding:10px;font-size:.95rem}
+  .row input[type=checkbox]{width:22px;height:22px}
+  .row .rst{font-size:.8rem;padding:6px 0 6px 10px}
+  details.acc>summary{padding:13px 2px;font-size:.98rem}
+  #rbar{position:sticky;top:calc(46dvh + 44px);z-index:3}
+  }
 </style>
 </head>
 <body>

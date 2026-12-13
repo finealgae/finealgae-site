@@ -358,6 +358,17 @@ Object.assign(SC,{
    B(4,'cells','Our commitment','Beyond organic.',['We are committed to growing the best algae we can. That means keeping everything else out, batch after batch: grown sealed, fed on inputs we make, filtered and tested.','Pure CV™ is OMRI Listed® for use in organic production, and we hold it to more than the listing asks.']),
    B(4,'ship','Step 5 · Ship','Shipped nationwide.',['It ships anywhere in the country, in 1 and 2.5 gallon jugs, 55 gallon drums and 275 gallon totes.','It goes through the irrigation, spray or hydroponic system you already run.'])]}
 });
+/* each step's closing sentence sets up the next step */
+const LINK={
+ drought:["The pores that let it out are the same ones that let carbon in.","Then the rain stops.","Something has to give.","And the sun keeps shining on a leaf that cannot use it.","The plant has its own defence against this.","So what if those amino acids were already on hand?","The other half of the answer is below ground."],
+ heat:["That cooling matters, because everything inside runs best in a narrow range.","A heat wave pushes leaves past that line.","Now nothing is carrying the heat away.","Inside the leaf, the damage goes deeper.","How the plant comes through depends on what it had in reserve.","That shows up when the heat breaks."],
+ salt:["That only works while the soil stays the purer side.","Each season the gap between soil and root narrows.","And the salt does not stay outside.","To keep drinking, it has one more move.","What if it did not have to build those compounds itself?","Here is what that changes."],
+ lockout:["Something has to unlock them.","That trade only works while the microbes are there.","So the grower adds more.","The plant starts making up the shortfall on its own.","The way out starts with the microbes.","With nutrients moving again, the plant recovers."],
+ transplant:["They are also the most fragile part of the plant.","The leaves, meanwhile, come through untouched.","Its first job now is below ground.","And new roots are only half of the job.","Both jobs need raw material at the root.","Here is what that did in a trial."],
+ hydro:["But fast growth asks a lot of the roots.","And unlike soil, water has no buffer.","Two kinds of drift are the most common.","The roots feel it before the leaves show it.","This is where microalgae come in.","And it fits the system as it is."],
+ deficit:["And they do real work at the surface.","That holds as long as the surface is left alone.","Over decades, the losses add up.","Here is what a field loses with them.","So the fix is to put them back.","From there, the soil takes over."],
+ made:["Inside, the culture gets to work.","Outside a sealed vessel, it goes differently.","It only takes one of them.","So the feed has to be as clean as the vessel.","That matters because of how algae grow.","And we do not take that on trust.","Testing is one part of a higher standard.","From there it goes to your farm."]};
+for(const k in LINK){const b=SC[k]&&SC[k].beats;if(b)LINK[k].forEach((s,i)=>{if(b[i]&&b[i+1])b[i].p[b[i].p.length-1]+=' '+s;});}
 const EXTRA=['deficit','made'], ALL=['drought','heat','salt','lockout','transplant','hydro'].concat(EXTRA), ACTS=['Start','Normal','Conflict','Inside','With algae'];
 const ORDER=['drought','heat','salt','lockout','transplant','hydro'];
 let cur=SC[location.hash.slice(1)]?location.hash.slice(1):'drought';
