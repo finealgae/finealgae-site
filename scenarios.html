@@ -212,6 +212,15 @@
   @media (max-width:820px){.heroBox{position:relative}.heroBox::before{content:"";position:absolute;inset:-40px -24px;z-index:-1;background:radial-gradient(ellipse at 50% 50%,rgba(2,14,9,.74),rgba(2,14,9,.4) 60%,transparent 82%);pointer-events:none}.heroBox h1{font-size:2.45rem!important}}
   .heroBox::before{display:none!important}
   .heroBox h1{text-shadow:0 2px 6px rgba(2,12,8,.7),0 0 40px rgba(2,12,8,.85)!important}
+  /* labels: bottom centre on phones, level with the chat button; desktop keeps its bottom-centre bar */
+  @media (max-width:820px){.key{left:0!important;right:0!important;margin:0 auto!important;bottom:calc(30px + env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important;width:max-content!important;max-width:calc(100vw - 150px)!important;justify-items:center!important}}
+  .gl{color:rgba(234,247,238,.68);font-size:.92em}
+  /* text stays white and grey; green is for buttons only */
+  .heroBox h1 .grad,.grad{color:#fff!important;-webkit-text-fill-color:#fff!important}
+  .heroBox h1 .grad{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.14em}
+  .tag,.heroBox .tag,.card .tag{color:rgba(234,247,238,.72)!important}
+  .tag::before{background:rgba(234,247,238,.4)!important}
+  .card p a[data-open]{color:#fff!important;text-decoration:underline;text-underline-offset:.18em}
 </style>
 </head>
 <body>
@@ -225,6 +234,7 @@
 <div class="drawer-bg" id="drawer"><nav class="drawer" aria-label="Menu">
   <button class="x" type="button" data-dclose aria-label="Close menu">×</button>
   <a href="index.html">Home: the dive from leaf to soil</a>
+<a href="lettuce.html">Virtual lettuce: try it yourself</a>
   <span>Stress stories</span>
   <div id="dlinks" style="display:contents"></div>
   <a href="tel:+16029356424">Call 602-935-6424</a>
@@ -266,7 +276,7 @@
    act: 1 normal · 2 conflict · 3 inside the plant · 4 with microalgae.   view: 'plant' | 'leaf' | 'root' (what the camera zooms in on) */
 const B=(act,view,label,h,p,fact)=>({act,view,label,h,p,fact});
 const SC={
- drought:{tab:'Drought',title:'A week without water.',lead:'Follow one plant through a dry week, day by day, and see where microalgae fit in.',feature:'cracks',medium:'soil',leaf:[168,140,60],sky:'225,170,90',sun:true,
+ drought:{tab:'Drought',title:'A week without water.',lead:'A crop stops growing days before it wilts. Follow one plant through a dry week and see where the yield goes.',feature:'cracks',medium:'soil',leaf:[168,140,60],sky:'225,170,90',sun:true,
   field:{where:'Northeast Texas: pasture for beef cattle, in a drought year',text:['A cattle producer in northeast Texas used the product on his pasture in a year when his area got only a fraction of its usual rain.','He reported that his fields held on longer than the fields around him. While most of his neighbours had already switched to feeding hay, his cattle were still grazing.','His grass did die back in the end. Nothing prevents that in a true drought. But it lasted well past the fields around it, and that extended his grazing season.']},
   beats:[
    B(1,'plant','Day 0 · A normal day','A plant is a water pump.',['Every day a crop pulls water out of the soil, moves it up through the xylem and lets it go through the stomata, the pores on its leaves.','It keeps almost none of it. More than 95% of the water a plant takes up passes straight through and evaporates.'],'Why spend so much water? Evaporation cools the leaf, and the flow carries nutrients up from the roots.'),
@@ -277,7 +287,7 @@ const SC={
    B(3,'plant','Day 6 · Inside the plant','It fights back, at a cost.',['The plant builds proline to hold water inside its cells, and antioxidants to mop up the damage.','Both are made from amino acids. Making them costs energy and nitrogen at the moment the plant has least to spare.']),
    B(4,'leaf','The same week, with microalgae','Start with a fuller toolbox.',['No product replaces water. What microalgae supply is the raw material of the plant\'s own defence: amino acids such as proline and glycine, ready-made.','A plant that does not have to build them from scratch has more energy left to keep going.']),
    B(4,'root','The same week, with microalgae','And soil that holds on longer.',['Below ground, microbes fed by algae produce sticky polysaccharides that bind soil into crumbs. Crumbly soil soaks up rain and holds more of it, and a bigger root system reaches more of what is there.','Research on microalgae biostimulants reports better tolerance of water stress and faster recovery when water returns.'],'It buys time. In a long drought the crop still runs out, but later.')]},
- heat:{tab:'Heat wave',title:'Three days of extreme heat.',lead:'Why crops stall in a heat wave, hour by hour, and what helps them get through it.',feature:'heat',medium:'soil',leaf:[176,120,52],sky:'255,120,40',sun:true,
+ heat:{tab:'Heat wave',title:'Three days of extreme heat.',lead:'In extreme heat a crop stops making food and starts burning its reserves. Here is a heat wave from the inside.',feature:'heat',medium:'soil',leaf:[176,120,52],sky:'255,120,40',sun:true,
   beats:[
    B(1,'leaf','A normal summer day','A leaf sweats to stay cool.',['Water evaporating through open stomata carries heat away, the same way sweat cools your skin.','On a warm day a well-watered leaf can run several degrees cooler than the air around it.']),
    B(1,'plant','A normal summer day','Everything inside is tuned to a temperature.',['Photosynthesis is run by enzymes, and each one works best in a narrow temperature range.','For many crops, photosynthesis starts to fall off once leaves pass about 35 °C (95 °F).']),
@@ -286,7 +296,7 @@ const SC={
    B(3,'leaf','Day 2 · Inside the leaf','The machinery starts to come apart.',['Heat loosens proteins and makes membranes leaky. Photosystem II, the first step of photosynthesis, is one of the first parts to fail.','Reactive oxygen species build up faster than the plant\'s antioxidants can clear them.']),
    B(4,'leaf','The same heat, with microalgae','More in reserve before it starts.',['Glycine, an amino acid in microalgae, is one of the three parts of glutathione. Proline helps protect proteins and membranes.','Research on microalgae biostimulants reports higher activity of the plant\'s own antioxidant enzymes and protection of photosystem II.']),
    B(4,'plant','The same heat, with microalgae','Back to work sooner.',['It does not lower the temperature. A well-fed plant goes into the heat with more in reserve, takes less damage, and gets back to growing sooner when the heat breaks.'])]},
- salt:{tab:'Salt',title:'Salt in the root zone.',lead:'How a plant can go thirsty while standing in wet soil.',feature:'salt',medium:'soil',leaf:[150,150,70],sky:'200,200,220',sun:false,
+ salt:{tab:'Salt',title:'Salt in the root zone.',lead:'A plant can go thirsty standing in wet soil. Here is how salt does it.',feature:'salt',medium:'soil',leaf:[150,150,70],sky:'200,200,220',sun:false,
   beats:[
    B(1,'root','How roots drink','Water follows salt.',['Roots do not pump water in. Water moves by osmosis, from where it is purer to where more is dissolved in it.','Root cells are packed with sugars and minerals, so they are normally the "saltier" side, and water flows in on its own.']),
    B(2,'root','Season after season','Salt arrives a little at a time.',['Every irrigation carries some dissolved salt. So does fertiliser. The plant takes the water, evaporation takes the rest, and the salt stays behind.','Without enough rain or extra water to flush it down, it builds up around the roots.']),
@@ -295,7 +305,7 @@ const SC={
    B(3,'leaf','Inside the plant','The plant makes itself saltier on purpose.',['To pull water in again, cells load up on harmless dissolved compounds, mainly proline and betaines. That raises their osmotic strength without poisoning them.','It works, but all of it is built from sugar and nitrogen that would have gone into yield. Leaf tips and edges, where the salt ends up, burn first.']),
    B(4,'root','The same soil, with microalgae','The compounds, ready-made.',['Microalgae do not remove salt. Salinity still has to be managed with water and drainage.','What they supply are the same compounds the plant is working to build, including proline and betaines.']),
    B(4,'plant','The same soil, with microalgae','Holding the balance.',['Research reports improved salinity tolerance in treated crops, with support for ion balance and water uptake in the roots.','The plant spends less on defence and keeps more for growth.'])]},
- lockout:{tab:'Nutrient lock-up',title:'Fed, but hungry.',lead:'When the nutrients are in the soil but the crop cannot get at them.',feature:'lock',medium:'soil',leaf:[190,190,80],sky:'130,130,110',sun:false,
+ lockout:{tab:'Nutrient lock-up',title:'Fed, but hungry.',lead:'You paid for the fertiliser. So why is the crop still hungry?',feature:'lock',medium:'soil',leaf:[190,190,80],sky:'130,130,110',sun:false,
   beats:[
    B(1,'root','Under a healthy field','Soil is a bank, not a bucket.',['Most of the nutrients in soil are not floating free. They are locked onto clay and into organic matter.','That is useful, because it stops them washing away. But roots cannot take them up in that form.']),
    B(1,'root','Under a healthy field','Microbes are the tellers.',['In the rhizosphere, bacteria and fungi break those nutrients loose and hand them over in forms roots can absorb. The plant pays them in sugar leaked from its roots.'],'A single gram of healthy soil can hold up to a billion bacteria.'),
@@ -304,7 +314,7 @@ const SC={
    B(3,'leaf','Inside the plant','It starts drawing on its own leaves.',['Short of nitrogen, the plant cannot build enough chlorophyll. It pulls nitrogen out of its oldest leaves to feed the newest ones.','Less chlorophyll means less sugar. Less sugar means fewer new roots, and less to pay the microbes with. The spiral feeds itself.'],'Yellowing that starts on the lower leaves is the classic sign of nitrogen running short.'),
    B(4,'root','The same field, with microalgae','Feed the workforce.',['Algae is food for soil microbes: carbon and protein. Their numbers and activity rise, and they release more of the nutrients that are already there.']),
    B(4,'plant','The same field, with microalgae','Then the plant can feed itself.',['Glutamic acid, an amino acid in microalgae, sits at the centre of how a plant takes up and uses nitrogen.','A biostimulant is not a fertilizer. It works alongside your fertility program and helps more of what you apply reach the crop.'])]},
- transplant:{tab:'Transplant shock',title:'Transplant shock.',lead:'Why a moved plant stalls, and what gets it going again.',feature:'roots',medium:'soil',leaf:[160,160,70],sky:'150,170,160',sun:false,
+ transplant:{tab:'Transplant shock',title:'Transplant shock.',lead:'A transplant loses many of its finest roots in a second. Here is the week it takes to get them back.',feature:'roots',medium:'soil',leaf:[160,160,70],sky:'150,170,160',sun:false,
   beats:[
    B(1,'root','In the tray','A plant in balance.',['A seedling grows only as much leaf as its roots can supply with water. Root and shoot stay matched.','Most of the drinking is done by root hairs, microscopic extensions of root cells that make up most of the root\'s absorbing surface.']),
    B(2,'root','Moving day','The finest roots are the first to go.',['Root hairs are a single cell wide and tear off at a touch. Pulling a plant from its tray strips away a large share of them, along with many fine roots.']),
@@ -313,11 +323,11 @@ const SC={
    B(3,'root','Days 2 to 10 · Underground','New roots, new neighbours.',['Each new root also has to rebuild its rhizosphere, the community of microbes that helps it take up nutrients. Until that reconnects, uptake stays limited.']),
    B(4,'root','The same move, with microalgae','Building blocks at the building site.',['Arginine, an amino acid in microalgae, is the starting material for polyamines. Applied as a drench at transplant, it is at the roots while they regrow.','Algae also feeds the microbes that the new roots need to reconnect with.']),
    B(4,'plant','The same move, with microalgae','A shorter stall.',['In an independent 21-day lettuce study, treated plants averaged 1.12× the root weight of the control.','The sooner the roots catch up with the leaves, the sooner the plant is growing again.'])]},
- hydro:{tab:'Hydroponics',title:'A hydroponic root zone.',lead:'With no soil to fall back on, the solution is everything.',feature:'hydro',medium:'water',leaf:[170,170,80],sky:'150,160,200',sun:false,
+ hydro:{tab:'Hydroponics',title:'A hydroponic root zone.',lead:'In a reservoir there is no safety net. When the solution drifts, the roots feel it within hours.',feature:'hydro',medium:'water',leaf:[170,170,80],sky:'150,160,200',sun:false,
   beats:[
-   B(1,'plant','A good day in the system','The solution is the soil.',['In hydroponics the roots hang in water that carries every nutrient the plant needs. Nothing stands between the root and its food.','That is why hydroponic crops grow so fast.']),
-   B(1,'root','A good day in the system','Roots need to breathe.',['Roots burn sugar for energy, and that takes oxygen. In soil they get it from air pockets. In water they depend on the oxygen dissolved in the solution.'],'Warm water holds less oxygen than cool water, which is why reservoir temperature matters so much.'),
-   B(2,'plant','A bad day','Nothing to soften the blow.',['Soil evens out swings in moisture, temperature and nutrients. A reservoir does not.','If a pump stops, the room heats up or the solution drifts, the roots feel it within hours.']),
+   B(1,'plant','A good day in the system','The water does everything.',['In hydroponics the roots hang in water that carries every nutrient the plant needs. Nothing stands between the root and its food.','That is why hydroponic crops grow so fast.']),
+   B(1,'root','A good day in the system','Roots need to breathe.',['Roots burn sugar for energy, and that takes oxygen. In a reservoir the only oxygen they get is what is dissolved in the solution.'],'Warm water holds less oxygen than cool water, which is why reservoir temperature matters so much.'),
+   B(2,'plant','A bad day','Nothing to soften the blow.',['A reservoir has no buffer. Nothing evens out swings in temperature, strength or oxygen.','If a pump stops, the room heats up or the solution drifts, the roots feel it within hours.']),
    B(2,'root','A bad day','Too strong, too warm.',['As plants drink, the salts left behind get more concentrated, and water uptake slows by osmosis. As the water warms, its oxygen drops.','Growth turns uneven and leaf edges can burn.']),
    B(3,'root','Inside the plant','The roots take the hit first.',['Short of oxygen, root tips slow down and take up less. Reactive oxygen species build up in the plant.','It diverts energy into protection, building proline and antioxidants, that would have gone into leaves.']),
    B(4,'root','The same system, with microalgae','Straight to the roots.',['Added to the reservoir, microalgae put amino acids and signalling compounds in the water the roots sit in. The plant meets them right away.']),
@@ -386,6 +396,8 @@ const GLOSSARY=[
 ];
 const alias={},defs={};GLOSSARY.forEach(g=>{defs[g[0]]=g[1];[g[0]].concat(g.slice(2)).forEach(a=>alias[a.toLowerCase()]=g[0]);});
 const termRe=new RegExp('(^|[^\\p{L}])('+Object.keys(alias).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','giu');
+const SHORT={'Chloroplast':'the green parts of a cell that catch light','Chlorophyll':'the green pigment that captures light','Stomata':'leaf pores','Photosynthesis':'making sugar from light','Xylem':'the water pipes','Phloem':'the sugar pipes','Amino acids':'the building blocks of protein','Polyamines':'growth compounds made from amino acids','Polysaccharides':'long chains of sugar','Reactive oxygen species':'unstable oxygen that damages cells','Antioxidants':'the plant\'s damage control','Betaines':'compounds that help cells hold water','Turgor':'the water pressure that keeps leaves firm','Enzymes':'the proteins that run a cell\'s chemistry','Mycorrhizal fungi':'fungi that extend the roots\' reach','Organic matter':'decayed plant and microbe material','Photobioreactors':'sealed, lit tanks','Cyanobacteria':'bacteria that photosynthesise','Salinity':'salt level'};
+function glossInline(){const seen=new Set();document.querySelectorAll('.card p .term,.card .fact .term').forEach(b=>{const k=b.dataset.term,g=SHORT[k];if(!g||seen.has(k)||/^(photosynthetic|osmotic)$/i.test(b.textContent))return;const nx=b.nextSibling,after=nx&&nx.nodeType===3?nx.textContent:'';if(/^(,| \() ?(the|a|an|one)\b/.test(after)||/^ \(/.test(after))return;seen.add(k);const s=document.createElement('span');s.className='gl';s.textContent=' ('+g+')';b.after(s);});}
 function wrapTerms(){
   document.querySelectorAll('.card p,.lead,.fact span').forEach(el=>{const seen=new Set(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
     nodes.forEach(n=>{if(n.parentElement.closest('.term'))return;const txt=n.nodeValue;let last=0,frag=null,m;termRe.lastIndex=0;
@@ -445,7 +457,7 @@ function setScenario(k,scroll){
   document.querySelectorAll('#tabs button,#dlinks button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   const fb=document.getElementById('field');fb.hidden=!s.field;if(s.field){document.getElementById('f-where').textContent=s.field.where;const ft=document.getElementById('f-text');ft.innerHTML='';s.field.text.forEach(t=>ft.append(el('p',null,t)));}
   const more=document.getElementById('more');more.innerHTML='';ALL.filter(o=>o!==k).forEach(o=>{const b=el('button',null,SC[o].tab);b.onclick=()=>setScenario(o,true);more.append(b);});
-  wrapTerms();CARDS.forEach(makeSlides);document.title='Fine Algae | '+s.title.replace(/\.$/,'');
+  wrapTerms();glossInline();CARDS.forEach(makeSlides);document.title='Fine Algae | '+s.title.replace(/\.$/,'');
   if(scroll){history.replaceState(null,'','#'+k);scrollTo({top:0,behavior:'instant'});}
 }
 ALL.forEach(k=>{if(k===EXTRA[0])document.getElementById('dlinks').append(el('span',null,'More'));const b=el('button',null,SC[k].tab);b.dataset.k=k;b.onclick=()=>setScenario(k,true);document.getElementById('tabs').append(b);
@@ -527,7 +539,7 @@ setScenario(cur,false);
         if(i%2===0&&rel>.05){const q=(t*.22*(.6+sp.a)+sp.b)%1;dot(lerp(x0,cx,q),y0+Math.sin(q*5)*4,1.7,'#e8ff8a',Math.sin(q*Math.PI)*.9*clamp(rel*2));}}
       /* what the algae is doing: amino acids enter the roots and travel up the plant */
       for(let i=0;i<7;i++){const q=(t*.16+i/7)%1,y=lerp(gy+RS*.55,top,q),x=q>.45?lerp(cx,tipX,(q-.45)/.55):cx;dot(x,y,2.4,'#e8ff8a',Math.sin(q*Math.PI)*.95*clamp(rel*2));}
-      if(wide&&rel>.15){const a=clamp((rel-.15)*3),lx=Math.min(W-150,cx+U*.3),ly=gy+RS*.4;label('amino acids move into the roots',lx,ly,'#e8ff8a',a);label('microbes multiply around them',lx,ly+26,'#b6ffb0',a);label(sc.feature==='cracks'?'soil holds its water longer':'root tips grow back',lx,ly+52,'#cfe3d5',a);}}
+      if(wide&&rel>.15){const a=clamp((rel-.15)*3),lx=Math.min(W-150,cx+U*.3),ly=gy+RS*.4;label('amino acids move into the roots',lx,ly,'#e8ff8a',a);label(sc.medium==='water'?'signals reach the roots directly':'microbes multiply around them',lx,ly+26,'#b6ffb0',a);label(sc.feature==='cracks'?'soil holds its water longer':'root tips grow back',lx,ly+52,'#cfe3d5',a);}}
   }
 
   /* ===== View 2: close-up of a leaf pore (stoma) ===== */
