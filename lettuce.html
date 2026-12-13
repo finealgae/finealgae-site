@@ -130,7 +130,7 @@
   @media (max-width:900px){.stats,.stats.more{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:6px 10px}.stats>div{flex:none;white-space:nowrap}.stats #moreStats{flex:none;margin:0}.hint{display:none}.stage{height:60dvh}}
   /* phones: plant on top, one-row controls, tabs that stay in reach, bigger touch targets */
   @media (max-width:900px){
-  .wrap{grid-template-rows:46dvh auto}.stage{height:46dvh}
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:46dvh auto;max-width:100vw}.stage{height:46dvh;min-width:0}aside{min-width:0;max-width:100vw}
   .hud{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;left:0;right:0;padding:0 10px;top:calc(54px + env(safe-area-inset-top))}.hud>*{flex:none}.hud::-webkit-scrollbar,.tabs::-webkit-scrollbar,.presets::-webkit-scrollbar,.stats::-webkit-scrollbar{display:none}
   .seg button{padding:7px 11px;font-size:.8rem}
   .stats,.stats.more{bottom:calc(60px + env(safe-area-inset-bottom));padding:5px 10px;border-radius:12px}.stats b{font-size:.95rem}
