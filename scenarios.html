@@ -166,6 +166,52 @@
   .callus{margin:22px 0 0;color:var(--muted)}
   footer .callus{margin:0 0 14px;color:var(--ink)}
   @media (max-width:820px){.nav .tel{display:none}}
+  /* Slides: one idea at a time, swipe or tap Next */
+  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -6px}
+  .slides::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 6px;scroll-snap-align:start;scroll-snap-stop:always}
+  .slide>p{font-size:1.14rem!important;line-height:1.5;margin:0!important;color:#e3f0e7!important}
+  .slide .fact{margin:0!important;font-size:1.05rem!important;line-height:1.5}
+  .dots{display:flex;gap:6px;margin:16px 0 0}
+  .dots button{flex:0 0 26px;height:16px;padding:6px 0;border:0;background:rgba(234,247,238,.24);background-clip:content-box;cursor:pointer;border-radius:2px}
+  .dots button.on{background-color:var(--green)}
+  .heroBox .tag::before{display:none}
+  .heroBox h1{font-weight:700!important}
+  @media (max-width:820px){.slide>p{font-size:1.1rem!important}.card h2{font-size:1.5rem!important}}
+  /* Bigger, cleaner text */
+  @media (min-width:821px){.card{max-width:560px!important;padding:34px 38px!important}.card h2{font-size:clamp(2rem,3vw,2.7rem)!important}.slide>p,.card>p{font-size:1.34rem!important;line-height:1.48!important}.slide .fact{font-size:1.2rem!important}}
+  @media (max-width:820px){.slide>p,.card>p{font-size:1.16rem!important;line-height:1.48!important}.card h2{font-size:1.6rem!important}.card{padding:22px 20px!important}}
+  /* Quiet controls: no words, no box */
+  .card .stepnav{position:static!important;background:none!important;padding:0!important;margin-top:18px!important;justify-content:flex-end!important;align-items:center;gap:8px!important}
+  .card .stepnav .count{display:none}
+  .card .stepnav .dots{margin:0 auto 0 0}
+  .card .stepnav>button{width:44px;height:44px;min-height:0;padding:0!important;flex:none!important;max-width:none!important;font-size:0!important;border-radius:50%;background:rgba(255,255,255,.07)!important;border:1px solid rgba(234,247,238,.2)!important;color:var(--ink)!important;display:grid;place-items:center}
+  .card .stepnav>button::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:-3px}
+  .card .stepnav>button:not(.next)::before{transform:rotate(135deg);margin-left:3px}
+  .card .stepnav>button.next{background:var(--green)!important;color:#04210f!important;border-color:var(--green)!important}
+  /* Colour key: one quiet label at a time */
+  .key{background:none!important;border:0!important;padding:0!important;display:grid!important;place-items:center;pointer-events:none!important}
+  .key span{grid-area:1/1;opacity:0;transition:opacity .7s;background:rgba(2,10,7,.5)!important;border:0!important;padding:4px 12px!important;font-size:.72rem!important;color:rgba(234,247,238,.82)!important}
+  .key span.on{opacity:1}
+  .key .term{border-bottom:0!important;cursor:default!important;pointer-events:none!important;color:inherit!important}
+  .snd{width:34px;height:44px;flex:none;border:0;background:none;color:var(--ink);opacity:.7;cursor:pointer;padding:0;display:grid;place-items:center}
+  .snd:hover{opacity:1}.snd.off{opacity:.38}.snd.off .wave{display:none}
+  .card .stepnav .dots button{min-height:0!important;width:auto!important;height:16px!important;flex:0 0 24px!important;padding:6px 0!important;border:0!important;border-radius:2px!important;font-size:0!important;background:rgba(234,247,238,.24)!important;background-clip:content-box!important}
+  .card .stepnav .dots button.on{background-color:var(--green)!important}
+  .card .stepnav>button{position:relative;display:block!important;line-height:0}
+  .card .stepnav>button::before{position:absolute;left:50%;top:50%;margin:0!important;transform:translate(-70%,-50%) rotate(-45deg)!important}
+  .card .stepnav>button:not(.next)::before{transform:translate(-30%,-50%) rotate(135deg)!important}
+  .slides{align-items:flex-start;transition:height .35s ease}
+  @media (min-width:821px){.card{padding:28px 32px!important}.card .stepnav{margin-top:14px!important}}
+  /* First screen: plain, high-contrast type */
+  .heroBox h1{font-family:var(--display)!important;font-weight:750!important;letter-spacing:-.03em!important;line-height:1.06!important;color:#fff!important;text-shadow:0 2px 24px rgba(2,12,8,.75)}
+  .heroBox h1 .grad{font-style:normal!important;color:#4ade80!important}
+  .heroBox .tag{font-size:.78rem!important;letter-spacing:.1em!important;color:#86efac!important;text-shadow:0 1px 10px rgba(2,12,8,.9)}
+  .heroBox .geo,.heroBox .lead{color:#f1f8f3!important;font-weight:500;text-shadow:0 1px 14px rgba(2,12,8,.9)}
+  @media (min-width:821px){.heroBox{position:relative}.heroBox::before{content:"";position:absolute;inset:-60px -140px -60px -6vw;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgba(2,14,9,.72),rgba(2,14,9,.35) 55%,transparent 75%);pointer-events:none}}
+  @media (max-width:820px){.heroBox{position:relative}.heroBox::before{content:"";position:absolute;inset:-40px -24px;z-index:-1;background:radial-gradient(ellipse at 50% 50%,rgba(2,14,9,.74),rgba(2,14,9,.4) 60%,transparent 82%);pointer-events:none}.heroBox h1{font-size:2.45rem!important}}
+  .heroBox::before{display:none!important}
+  .heroBox h1{text-shadow:0 2px 6px rgba(2,12,8,.7),0 0 40px rgba(2,12,8,.85)!important}
 </style>
 </head>
 <body>
@@ -360,6 +406,22 @@ function go(i){if(i<=0){glide(0,1300);return;}if(i>=SCENES.length){glide(documen
 
 /* ---------- Build the page for the chosen story ---------- */
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+const HEADS={'It keeps almost none of it.':'Almost all of it passes straight through.','So a plant is always trading':'Water out, carbon in.','The leaves are still losing':'Demand passes supply.','That saves water. It also':'Saving water stops growth.','These attack cell membranes':'The damage that lingers.','Both are made from amino':'Defence is built from amino acids.','A plant that does not have':'Less to build, more to spend.','Research on microalgae biostimulants reports better':'What the research reports.',
+'On a warm day a well-watered':'Cooler than the air.','For many crops, photosynthesis':'Past 35 °C, it slips.','To avoid drying out, the plant':'It shuts off its own cooling.','Flowers and young fruit':'Flowers go first.','Reactive oxygen species build up faster':'Damage outruns repair.','Research on microalgae biostimulants reports higher':'What the research reports.',
+'Root cells are packed':'Roots are the saltier side.','Without enough rain':'Nothing flushes it away.','This is why salt damage':'It looks just like drought.','The plant spends energy pumping':'Pumping it out costs energy.','It works, but all of it':'It works, and yield pays for it.','What they supply are the same':'What microalgae do supply.','The plant spends less on defence':'Less spent on defence.',
+'That is useful, because':'Safe from rain, out of reach.','The bank is still full.':'Nobody at the counter.','The plants show pale leaves':'The soil test says otherwise.','Less chlorophyll means less sugar. Less sugar':'The spiral feeds itself.','A biostimulant is not a fertilizer.':'Alongside your fertility program.',
+'Most of the drinking is done':'Root hairs do the drinking.','The plant wilts, closes':'So it stops.','Above ground nothing seems':'It only looks stalled.','Algae also feeds the microbes':'And food for the new neighbours.','The sooner the roots catch up':'Roots catch up, growth resumes.',
+'That is why hydroponic crops':'Nothing in the way.','If a pump stops':'Hours, not days.','Growth turns uneven':'You see it at the leaf edge.','It diverts energy into protection':'Energy goes to defence.','It does not replace a well-managed':'A helper, not a replacement.',
+'Like a crop, they live on':'They live on light, like a crop.','When they die they become':'Then they become food.','Many common herbicides':'Herbicides reach them too.','This is not a new idea.':'Not a new idea.','Soil microbes lose a food source':'Fewer microbes at the roots.','It is a natural part of soil':'Back where it belongs.','Research on microalgae applied to soil':'What the research reports.',
+'Nothing gets in from outside.':'Sealed from the outside.','Because the conditions never':'Every batch, the same.','In an open pond, dust':'An open pond collects everything.','Algae also soak up whatever':'Algae absorb what is in the water.','Water, nutrients and gases':'Filtered before it goes in.','Clean inputs are how you get':'You are what you eat.','Pure CV™ is OMRI Listed®':'OMRI Listed, and held to more.','It goes through the irrigation':'Through the system you already run.'};
+const headFor=t=>{for(const k in HEADS)if(t.startsWith(k))return HEADS[k];return '';};
+function makeSlides(card){const items=[...card.children].filter(e=>e.matches('p:not([hidden]),.fact'));if(items.length<2)return null;
+  const track=document.createElement('div');track.className='slides';items[0].before(track);
+  items.forEach(e=>{const s=document.createElement('div');s.className='slide';s.append(e);track.append(s);});
+  const dots=document.createElement('div');dots.className='dots';track.after(dots);
+  const api={n:items.length,i:()=>Math.round(track.scrollLeft/Math.max(1,track.clientWidth)),to:(j,now)=>track.scrollTo({left:j*track.clientWidth,behavior:now?'instant':'smooth'})};
+  items.forEach((_,j)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Part '+(j+1)+' of '+items.length);d.onclick=()=>api.to(j);dots.append(d);});
+  const mark=()=>{[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===api.i()));const tg=card.querySelector('.tag');if(tg){const e=track.children[api.i()].firstElementChild;if(e&&e.dataset.t){if(!e.dataset.no){window.__sn=window.__sn||0;[...track.children].forEach(s=>{const x=s.firstElementChild;if(x&&x.dataset.t&&!x.dataset.no)x.dataset.no=String(++window.__sn).padStart(2,'0');});}tg.textContent=e.dataset.no+' · '+e.dataset.t;}}const h2=card.querySelector('h2');if(h2){let nh='';for(let j=api.i();j>=0&&!nh;j--){const e=track.children[j].firstElementChild;nh=(e&&e.dataset.h)||'';}if(nh&&h2.textContent!==nh)h2.textContent=nh;}const cs=track.children[api.i()];if(cs&&cs.offsetHeight)track.style.height=cs.offsetHeight+'px';const nb=card.querySelector('.stepnav .next');if(nb){if(dots.parentNode!==nb.parentNode)nb.parentNode.prepend(dots);if(!nb.dataset.fin)nb.dataset.fin=nb.textContent;nb.textContent=api.i()<api.n-1?'Next':nb.dataset.fin;}};api.mark=mark;track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);setTimeout(mark,300);setTimeout(mark,1500);mark();card.__sl=api;return api;}
 function setScenario(k,scroll){
   cur=k;const s=SC[k],story=document.getElementById('story'),layer=document.getElementById('cards');
   story.innerHTML='';layer.innerHTML='';SCENES=[];SLOTS=[];CARDS=[];META=[];
@@ -374,16 +436,16 @@ function setScenario(k,scroll){
   document.getElementById('cta-h').textContent=(s.cta&&s.cta.h)||'Is this happening in your crop?';
   /* steps */
   s.beats.forEach((b,i)=>{const card=el('article','card');const bad=(b.act===2||b.act===3)&&!s.plain;card.append(el('span','tag'+(bad?' bad':''),b.label),el('h2',null,b.h));
-    b.p.forEach(t=>card.append(el('p',null,t)));
+    b.p.forEach((t,j)=>{const p=el('p',null,t);p.dataset.h=(j&&headFor(t))||b.h;card.append(p);});
     if(b.fact){const f=el('div','fact');f.append(el('b',null,'Worth knowing'),el('span',null,b.fact));card.append(f);}
-    const nav=el('div','stepnav'),back=el('button',null,'Back'),next=el('button','next',i===s.beats.length-1?'What to do next':'Next');back.type=next.type='button';back.onclick=()=>go(i);next.onclick=()=>go(i+2);
+    const nav=el('div','stepnav'),back=el('button',null,'Back'),next=el('button','next',i===s.beats.length-1?'What to do next':'Next');back.type=next.type='button';back.onclick=()=>{const sl=card.__sl;if(sl&&sl.i()>0)sl.to(sl.i()-1);else go(i);};next.onclick=()=>{const sl=card.__sl;if(sl&&sl.i()<sl.n-1)sl.to(sl.i()+1);else{const nx=CARDS[i+2];if(nx&&nx.__sl)nx.__sl.to(0,true);go(i+2);}};
     nav.append(back,el('span','count',(i+1)+' / '+s.beats.length),next);card.append(nav);
     const kk=seen[b.act]||0;seen[b.act]=kk+1;add(el('section','scene'),card,{act:b.act,k:kk,n:count[b.act],view:b.view});});
   story.append(el('div','tail'));
   document.querySelectorAll('#tabs button,#dlinks button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   const fb=document.getElementById('field');fb.hidden=!s.field;if(s.field){document.getElementById('f-where').textContent=s.field.where;const ft=document.getElementById('f-text');ft.innerHTML='';s.field.text.forEach(t=>ft.append(el('p',null,t)));}
   const more=document.getElementById('more');more.innerHTML='';ALL.filter(o=>o!==k).forEach(o=>{const b=el('button',null,SC[o].tab);b.onclick=()=>setScenario(o,true);more.append(b);});
-  wrapTerms();document.title='Fine Algae | '+s.title.replace(/\.$/,'');
+  wrapTerms();CARDS.forEach(makeSlides);document.title='Fine Algae | '+s.title.replace(/\.$/,'');
   if(scroll){history.replaceState(null,'','#'+k);scrollTo({top:0,behavior:'instant'});}
 }
 ALL.forEach(k=>{if(k===EXTRA[0])document.getElementById('dlinks').append(el('span',null,'More'));const b=el('button',null,SC[k].tab);b.dataset.k=k;b.onclick=()=>setScenario(k,true);document.getElementById('tabs').append(b);
@@ -738,6 +800,50 @@ setScenario(cur,false);
   }
   function frame(now){measure();if(SCENES.length){const last=SCENES[SCENES.length-1].getBoundingClientRect();if(last.bottom>-H)draw(still?0:now/1000);}if(!still)requestAnimationFrame(frame);}
   if(still){addEventListener('scroll',()=>frame(0),{passive:true});frame(0);}else requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ---------- Quiet extras: rotating key label, swipe and arrow keys, soft background sound ---------- */
+(function(){
+  const key=document.getElementById('key');let ki=0;
+  if(key){const show=()=>{const s=[...key.children];if(!s.length)return;ki%=s.length;s.forEach((e,j)=>e.classList.toggle('on',j===ki));};
+    new MutationObserver(()=>{ki=0;show();}).observe(key,{childList:true});setInterval(()=>{ki++;show();},2800);show();}
+  const live=()=>{const s=[...document.querySelectorAll('.slot')].find(e=>+getComputedStyle(e).opacity>.6);return s&&s.querySelector('.card');};
+  const press=next=>{const c=live();if(!c)return;const b=c.querySelector(next?'.stepnav>button.next':'.stepnav>button:not(.next)');if(b)b.click();};
+  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')press(true);else if(e.key==='ArrowLeft')press(false);});
+  let x0=null,y0=0,i0=0,tc=null;
+  addEventListener('touchstart',e=>{tc=e.target.closest&&e.target.closest('.card');if(!tc){x0=null;return;}x0=e.touches[0].clientX;y0=e.touches[0].clientY;i0=tc.__sl?tc.__sl.i():0;},{passive:true});
+  addEventListener('touchend',e=>{if(x0==null||!tc)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    const n=tc.__sl?tc.__sl.n:1;if(dx<0&&i0>=n-1)press(true);else if(dx>0&&i0<=0)press(false);},{passive:true});
+
+  /* soft generated pad: nothing is downloaded */
+  const btn=document.createElement('button');btn.type='button';btn.className='snd';btn.setAttribute('aria-label','Sound on or off');
+  btn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+  const mb=document.getElementById('menu-btn');if(mb)mb.before(btn);
+  let ctx=null,master=null,timer=0,on=false,want=true;try{want=localStorage.getItem('fa-sound')!=='off';}catch(e){}
+  btn.classList.toggle('off',!want);
+  const MOODS=[
+    {n:'Calm',lp:1500,len:13,gap:9000,bp:.75,arp:0,ch:[[146.83,220,293.66,369.99],[123.47,185,293.66,440],[98,146.83,246.94,369.99],[110,164.81,277.18,369.99]],bell:[587.33,659.25,739.99,880,987.77,1174.66]},
+    {n:'Deep',lp:700,len:18,gap:12000,bp:.3,arp:0,ch:[[73.42,110,146.83,174.61],[65.41,98,130.81,196],[58.27,87.31,116.54,174.61],[55,82.41,110,164.81]],bell:[293.66,349.23,440]},
+    {n:'Bright',lp:2600,len:10,gap:7000,bp:.95,arp:0,ch:[[261.63,392,523.25,659.25],[220,329.63,523.25,659.25],[174.61,261.63,440,523.25],[196,293.66,493.88,587.33]],bell:[783.99,880,1046.5,1174.66,1318.51,1567.98]},
+    {n:'Pulse',lp:1800,len:9,gap:8000,bp:.4,arp:1,ch:[[110,164.81,220,261.63],[87.31,130.81,174.61,261.63],[130.81,196,261.63,329.63],[98,146.83,196,293.66]],bell:[523.25,659.25,783.99]}];
+  let ci=0,mi=1;
+  const tip=document.createElement('span');tip.style.cssText='position:fixed;top:calc(64px + env(safe-area-inset-top));right:14px;z-index:60;font:500 .78rem/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#fff;background:rgba(2,10,7,.85);border-radius:999px;padding:7px 12px;opacity:0;transition:opacity .3s;pointer-events:none';document.body.append(tip);let tipT=0;
+  const say=s=>{tip.textContent=s;tip.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>tip.style.opacity=0,1800);};
+  function pluck(f,t){const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.035,t+.015);v.gain.exponentialRampToValueAtTime(.0005,t+.9);o.connect(v);v.connect(master.pre);o.start(t);o.stop(t+1);}
+  function note(f,t,len,g,type){const o=ctx.createOscillator(),o2=ctx.createOscillator(),v=ctx.createGain();o.type=o2.type=type||'sine';o.frequency.value=f;o2.frequency.value=f*1.004;
+    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+len*.35);v.gain.linearRampToValueAtTime(0,t+len);o.connect(v);o2.connect(v);v.connect(master.pre);o.start(t);o2.start(t);o.stop(t+len+.1);o2.stop(t+len+.1);}
+  function bell(f,t){const o=ctx.createOscillator(),v=ctx.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.05,t+.04);v.gain.exponentialRampToValueAtTime(.0006,t+4.5);o.connect(v);v.connect(master.pre);o.start(t);o.stop(t+4.6);}
+  function tick(){if(!on)return;const M=MOODS[mi],t=ctx.currentTime+.1,c=M.ch[ci++%M.ch.length];master.lp.frequency.setTargetAtTime(M.lp,t,.5);c.forEach((f,j)=>note(f,t+j*.25,M.len,j?.05:.07,j>1?'triangle':'sine'));
+    for(let k=0;k<2;k++)if(Math.random()<M.bp)bell(M.bell[Math.floor(Math.random()*M.bell.length)],t+2+Math.random()*(M.gap/1000-3));
+    if(M.arp){const st=M.gap/16000;for(let k=0;k<16;k++)pluck(c[[0,1,2,3,2,1][k%6]]*2,t+k*st);}timer=setTimeout(tick,M.gap);}
+  function start(){if(on)return;try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const out=ctx.createGain(),pre=ctx.createGain(),lp=ctx.createBiquadFilter(),dl=ctx.createDelay(1.5),fb=ctx.createGain();
+        lp.type='lowpass';lp.frequency.value=1500;dl.delayTime.value=.55;fb.gain.value=.38;pre.connect(lp);lp.connect(out);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);out.connect(ctx.destination);out.gain.value=0;master={out,pre,lp};}
+      ctx.resume();on=true;master.out.gain.cancelScheduledValues(ctx.currentTime);master.out.gain.linearRampToValueAtTime(.55,ctx.currentTime+4);tick();}catch(e){on=false;}}
+  function stop(){if(!on)return;on=false;clearTimeout(timer);master.out.gain.cancelScheduledValues(ctx.currentTime);master.out.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);setTimeout(()=>{if(!on&&ctx)ctx.suspend();},1000);}
+  btn.addEventListener('click',e=>{e.stopPropagation();want=!on;want?start():stop();say(want?'Music on':'Music off');try{localStorage.setItem('fa-sound',want?'on':'off');}catch(_){}btn.classList.toggle('off',!want);});
+  const first=e=>{if(e.target.closest&&e.target.closest('.snd'))return;removeEventListener('pointerdown',first,true);if(want)start();};addEventListener('pointerdown',first,true);
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
 })();
 </script>
 </body>
