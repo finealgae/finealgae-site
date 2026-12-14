@@ -164,6 +164,7 @@
   body.comparing .stage .stats{display:none!important}
   @media (max-width:900px){.diff{position:static;margin:0 0 8px;padding:8px 10px}.drow{grid-template-columns:96px minmax(0,1fr) 62px;gap:8px}body.comparing #mstats,body.comparing #moreStats{display:none!important}}
   @media (max-width:900px){.akey,.akey.on{display:none!important}}
+  .dfoot{margin:6px 0 0;font:400 .66rem var(--mono);color:var(--mute)}
 </style>
 </head>
 <body>
@@ -279,7 +280,7 @@
         <li><b>Growth engine.</b> Van Henten (1994) two-state lettuce model: photosynthesis from light, CO₂ and temperature; respiration; structural growth. Sixteen of the 17 published parameters are used unchanged. <span class="tag m">Measured</span></li>
         <li><b>Calibration.</b> Three constants (<span id="calv"></span>) are fitted so the reference conditions give the Cornell benchmark (4, 11, 23, 51, 81, 124 and 151 g fresh at days 3, 7, 10, 14, 17, 21 and 24 after transplant, at 17 mol/m²/day and 24/19 °C) and so CO₂ enrichment to 1,000 ppm adds 28%, inside the published 20 to 35%. Unscaled, the model overstates CO₂ gains. <span class="tag e">Estimate</span></li>
         <li data-m="soil"><b>Soil crop.</b> Spaced at 10 plants per m² against 38 in the hydroponic raft, so each plant has more room and grows larger. Light is converted to growth at 59% of the indoor rate, from measured averages of 0.23 g per mol in the field and 0.39 in greenhouses. <span class="tag m">Measured</span></li>
-        <li><b>How the farm runs.</b> The research crop is a published greenhouse crop grown under close control. This setting scales growth to the share of it a working farm reaches. The starting value of 96% is the grower's own working figure, not a published one; set it to 100% to reproduce the research crop. <span class="tag e">Estimate</span></li>
+        <li><b>How the farm runs.</b> The research crop is a published greenhouse crop grown under close control. This setting scales growth to the share of it a working farm reaches. The page opens at 82%, a working figure chosen by the maker to stand for a typical farm, not a published one; set it to 100% to reproduce the research crop. <span class="tag e">Estimate</span></li>
         <li><b>Microalgae gain between ideal and stressed.</b> Published lettuce trials give the two ends: no gain when nothing is limiting, and 10 to 15% under stress. In between, the model scales the gain in a straight line with how far short the plant is. <span class="tag e">Estimate</span></li>
         <li><b>Risks.</b> Which conditions favour each mould, root problem and insect is standard plant pathology. The exact thresholds, the size of each loss and every microalgae effect on this tab are working guesses, shown to explain cause and effect. <span class="tag e">In theory</span></li>
         <li><b>Leaf tissue test.</b> The deficient and healthy tissue values are published, from hydroponic butterhead and California field lettuce. <span class="tag m">Measured</span> The straight line between them is ours. <span class="tag e">Estimate</span></li>
@@ -384,7 +385,7 @@ const R_Ts=t=>interp([[10,.5],[15,.75],[20,.95],[22,1],[26,1],[30,.8],[35,.5]],t
 /* ---------- controls ---------- */
 const S={mode:'hydro',view:'plant',day:24,ppfd:295,hours:16,tDay:24,tNight:19,co2:400,rh:65,air:true,
   ts:24,aer:95,ph:5.8,N:125,P:31,K:215,Ca:84,Mg:24,Fe:.94,salt:0,
-  soilType:'loam',weather:'steady',irr:100,sph:6.5,sN:100,sP:100,sK:100,sCa:100,sMg:100,sEC:1.0,algae:false,algDay:0,algDose:12,algEvery:7,algSched:'every',algDays:[0,7,14,21],target:150,fieldOn:false,fieldCV:20,seedSoak:'water',seedStr:'label',seedHours:8,seedT:20,seedEC:0,seedDay:4,seedLink:false,seedK:1,compare:false,ops:96,pressure:25};
+  soilType:'loam',weather:'steady',irr:100,sph:6.5,sN:100,sP:100,sK:100,sCa:100,sMg:100,sEC:1.0,algae:true,algDay:0,algDose:12,algEvery:7,algSched:'every',algDays:[0,7,14,21],target:150,fieldOn:false,fieldCV:20,seedSoak:'water',seedStr:'label',seedHours:8,seedT:20,seedEC:0,seedDay:4,seedLink:false,seedK:1,compare:true,ops:82,pressure:25};
 const DEF=JSON.parse(JSON.stringify(S));
 const CTL=[
  ['How the farm runs',null,[['ops','Share of the research crop this farm reaches',60,100,1,v=>v+' %']]],
@@ -432,7 +433,7 @@ for(const k of['seedHours','seedT','seedEC','seedDay'])$('c-'+k).addEventListene
 $('c-seedLink').addEventListener('change',e=>{S.seedLink=e.target.checked;if(S.seedLink){S.fieldOn=true;}update();});
 $('c-fieldCV').addEventListener('input',e=>{S.fieldCV=+e.target.value;update();});
 $('c-fieldOn').addEventListener('change',e=>{S.fieldOn=e.target.checked;update();});
-$('mode').addEventListener('click',()=>{if(S.algSched==='every')S.algEvery=S.mode==='soil'?21:7;$('c-algEvery').value=S.algEvery;S.target=S.mode==='soil'?300:150;$('c-target').value=S.target;update();});
+$('mode').addEventListener('click',()=>{if(S.algSched==='every')S.algEvery=S.mode==='soil'?21:7;$('c-algEvery').value=S.algEvery;S.target=S.mode==='soil'?300:150;$('c-target').value=S.target;S.day=S.mode==='soil'?45:24;$('day').value=S.day;$('dayLbl').textContent='Day '+S.day;update();});
 let playing=0;$('play').addEventListener('click',()=>{if(playing){clearInterval(playing);playing=0;$('play').textContent='▶';return;}if(S.day>=+$('day').max)S.day=0;$('play').textContent='❚❚';playing=setInterval(()=>{S.day++;if(S.day>=+$('day').max){S.day=+$('day').max;clearInterval(playing);playing=0;$('play').textContent='▶';}$('day').value=S.day;update();},160);});
 
 /* ---------- the model: from settings to plant state ---------- */
@@ -1037,9 +1038,9 @@ window.__lettuce={S,get M(){return M},simulate,REF,DENS,rootFrac,update};
     document.body.classList.toggle('comparing',on);card.style.display=on?'block':'none';if(!on)return;
     const row=(name,a,b,unit,dec)=>{if(!(a>0))return '';const p=(b/a-1)*100,same=Math.abs(p)<.05;
       return '<div class="drow'+(p<-.05?' neg':'')+'"><span>'+name+'<small>'+a.toFixed(dec)+' → '+b.toFixed(dec)+' '+unit+'</small></span><i><em style="width:'+Math.min(100,Math.abs(p)/FULL*100)+'%"></em></i><b>'+(same?'same':(p>0?'+':'')+p.toFixed(1)+'%')+'</b></div>';};
-    card.innerHTML='<h4>With microalgae vs. without<span>full bar = '+FULL+'% difference</span></h4>'+
+    card.innerHTML='<h4>With microalgae vs. without<span>simulated estimate · full bar = '+FULL+'%</span></h4>'+
       row('Root length',C.root.len,M.root.len,'m',0)+row('Root surface',C.root.area,M.root.area,'cm²',0)+
-      row('Root depth',C.root.depth,M.root.depth,'cm',1)+row('Fresh weight',C.fw,M.fw,'g',1);
+      row('Root depth',C.root.depth,M.root.depth,'cm',1)+row('Width',C.width,M.width,'cm',1)+row('Fresh weight',C.fw,M.fw,'g',1)+'<p class="dfoot">Farm at '+S.ops+'% of the research crop'+((xHD&&dHD.textContent&&dHD.textContent!=='same')?' · reaches '+S.target+' g '+dHD.textContent:'')+'</p>';
   };
   renderDiff();
 })();
