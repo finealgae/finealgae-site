@@ -113,32 +113,33 @@
   .akey.on{display:flex}.akey i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
   .tag.s{color:#cfd8d2}
   .ph{margin:9px 0 0}.ph img{display:block;width:100%;border-radius:8px}.ph figcaption{font-size:.7rem;color:var(--mute);margin-top:4px}
+  .sheetbar{display:none}
+  /* phones: the plant fills the screen, everything else lives in a pull-up panel */
   @media (max-width:900px){
-    .akey{right:10px;top:auto;bottom:calc(128px + env(safe-area-inset-bottom));font-size:.7rem;padding:6px 9px}
-    .tabs button{font-size:.8rem}
-    .wrap{grid-template-columns:1fr;grid-template-rows:56dvh auto;height:auto}
-    .stage{height:56dvh;position:sticky;top:0;z-index:5}
-    aside{border-left:0;border-top:1px solid var(--line);padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
-    .navr a.tel{display:none}
-    .stats{grid-template-columns:repeat(4,auto);gap:4px 12px;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:7px 10px;justify-content:space-between}
-    .stats b{font-size:1rem}.stats div{font-size:.56rem}
-    .time{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
-    .hud{left:10px;right:10px;top:calc(58px + env(safe-area-inset-top))}
-    .seg button{padding:5px 10px;font-size:.8rem}
-  }
-  /* phones: stats are one thin scrolling row so the plant stays visible */
-  @media (max-width:900px){.stats,.stats.more{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));padding:6px 10px}.stats>div{flex:none;white-space:nowrap}.stats #moreStats{flex:none;margin:0}.hint{display:none}.stage{height:60dvh}}
-  /* phones: plant on top, one-row controls, tabs that stay in reach, bigger touch targets */
-  @media (max-width:900px){
-  .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:46dvh auto;max-width:100vw}.stage{height:46dvh;min-width:0}aside{min-width:0;max-width:100vw}
-  .hud{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;left:0;right:0;padding:0 10px;top:calc(54px + env(safe-area-inset-top))}.hud>*{flex:none}.hud::-webkit-scrollbar,.tabs::-webkit-scrollbar,.presets::-webkit-scrollbar,.stats::-webkit-scrollbar{display:none}
-  .seg button{padding:7px 11px;font-size:.8rem}
-  .stats,.stats.more{bottom:calc(60px + env(safe-area-inset-bottom));padding:5px 10px;border-radius:12px}.stats b{font-size:.95rem}
-  .time{padding:5px 12px 5px 5px}
-  .akey{display:none}
-  aside{overflow:visible;overflow-x:clip;padding-top:10px}
-  aside h1{font-size:1.25rem;margin:0 0 2px}aside>p:first-of-type{font-size:.84rem;margin:0 0 8px}
-  .tabs{position:sticky;top:46dvh;z-index:4;background:var(--panel);margin:0 -16px 12px;padding:0 10px}.tabs button{padding:12px 11px;font-size:.86rem}
+  html,body{height:100%;overflow:hidden}
+  .wrap{display:flex;flex-direction:column;height:100dvh;max-width:100vw}
+  .stage{flex:1;min-height:0;min-width:0;overflow:hidden}
+  .navr a.tel{display:none}
+  .hud{left:10px;right:10px;top:calc(56px + env(safe-area-inset-top));gap:6px}
+  #mode{order:1}#cmpBtn{order:2;padding:7px 11px;font-size:.76rem}#view{order:3}
+  .seg button{padding:7px 10px;font-size:.76rem}
+  .hint,.akey,.wx:empty{display:none}
+  .time{left:10px;right:10px;bottom:8px;padding:5px 12px 5px 5px}
+  #rstats{left:10px;right:10px;bottom:64px;padding:6px 10px;gap:4px 12px}
+  aside{flex:none;height:var(--sheet,42dvh);min-height:0;min-width:0;width:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:0 16px calc(32px + env(safe-area-inset-bottom));transition:height .25s ease}
+  aside.drag{transition:none}
+  aside h1,aside>.sub{display:none}
+  .sheetbar{display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:6;height:34px;margin:0 -16px;background:var(--panel);touch-action:none;cursor:grab}
+  .sheetbar .grip{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
+  .sheetbar #moreStats{position:absolute;right:10px;top:5px;margin:0;font-size:.72rem;padding:4px 10px}
+  #mstats,#mstats.stats.more{position:static;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;margin:0 0 6px;padding:0;background:none;border:0;border-radius:0;overflow:visible;width:auto}
+  #mstats.stats.more{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #mstats>div{font-size:.54rem;letter-spacing:.02em;white-space:normal;min-width:0}
+  #mstats b,#mstats .x b{font-size:.95rem}
+  #mstats #statsHead{display:none}
+  .tabs{position:sticky;top:34px;z-index:5;background:var(--panel);margin:0 -16px 12px;padding:0 8px;overflow-x:auto}
+  .tabs button{padding:11px 10px;font-size:.86rem}
+  .tabs::-webkit-scrollbar,.presets::-webkit-scrollbar{display:none}
   .presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}.presets button{flex:none;padding:9px 13px;font-size:.84rem}
   .row{margin:0 0 14px}.row label{font-size:.95rem}.row output{font-size:.86rem}
   .row input[type=range]{height:34px}.stp{width:40px;height:40px;font-size:1.2rem}
@@ -146,8 +147,23 @@
   .row input[type=checkbox]{width:22px;height:22px}
   .row .rst{font-size:.8rem;padding:6px 0 6px 10px}
   details.acc>summary{padding:13px 2px;font-size:.98rem}
-  #rbar{position:sticky;top:calc(46dvh + 44px);z-index:3}
   }
+  /* one slim row in place of three rows of buttons */
+  .hud #mode,.hud #view{display:none!important}
+  .hud{flex-wrap:nowrap!important;justify-content:flex-start}
+  .pick{appearance:none;-webkit-appearance:none;font:600 .82rem var(--display);color:#fff;background:rgba(2,10,7,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23b9c9c0' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 11px center;border:1px solid var(--line);border-radius:999px;padding:8px 28px 8px 13px;cursor:pointer;max-width:46vw}
+  .pick option{background:#0b1c14;color:#fff}
+  .hud #cmpBtn{order:3;margin-left:0;font-size:.82rem;padding:8px 13px}
+  /* control against microalgae, drawn as differences so a small gain is still visible */
+  .diff{display:none;position:absolute;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));background:rgba(2,10,7,.86);border:1px solid rgba(63,209,107,.45);border-radius:14px;padding:10px 14px}
+  .diff h4{margin:0 0 6px;font-size:.78rem;font-weight:700;display:flex;justify-content:space-between;gap:10px}.diff h4 span{font:400 .66rem var(--mono);color:var(--mute)}
+  .drow{display:grid;grid-template-columns:104px minmax(0,1fr) 66px;align-items:center;gap:10px;margin:5px 0}
+  .drow>span{font-size:.76rem;line-height:1.2}.drow>span small{display:block;font:400 .62rem var(--mono);color:var(--mute);white-space:nowrap}
+  .drow>i{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}.drow>i>em{display:block;height:100%;background:#3fd16b;border-radius:6px;transition:width .5s}
+  .drow>b{font-size:1.15rem;text-align:right;color:#7df0a3}.drow.neg>b{color:#ff8a7a}.drow.neg>i>em{background:#ff8a7a}
+  body.comparing .stage .stats{display:none!important}
+  @media (max-width:900px){.diff{position:static;margin:0 0 8px;padding:8px 10px}.drow{grid-template-columns:96px minmax(0,1fr) 62px;gap:8px}body.comparing #mstats,body.comparing #moreStats{display:none!important}}
+  @media (max-width:900px){.akey,.akey.on{display:none!important}}
 </style>
 </head>
 <body>
@@ -403,7 +419,7 @@ $('algBtn').addEventListener('click',()=>{S.algae=!S.algae;if(!S.algae)S.compare
 $('c-algae').addEventListener('change',e=>{S.algae=e.target.checked;if(!S.algae)S.compare=false;update();});
 if(innerWidth<700){document.querySelector('.stats').classList.remove('more');$('moreStats').textContent='More stats';}
 $('c-pressure').addEventListener('input',e=>{S.pressure=+e.target.value;update();});
-$('moreStats').addEventListener('click',e=>{const s=e.target.closest('.stats'),on=s.classList.toggle('more');e.target.textContent=on?'Fewer stats':'More stats';});
+$('moreStats').addEventListener('click',e=>{const s=document.getElementById('mstats')||document.querySelector('.stats'),on=s.classList.toggle('more');e.target.textContent=on?'Fewer stats':'More stats';});
 $('cmpBtn').addEventListener('click',()=>{S.compare=!S.compare;if(S.compare)S.algae=true;update();});
 $('c-algDay').addEventListener('input',e=>{S.algDay=+e.target.value;update();});
 $('c-algDose').addEventListener('input',e=>{S.algDose=+e.target.value;update();});
@@ -558,7 +574,7 @@ function reasons(){
 }
 
 /* ---------- side panels ---------- */
-function renderPanels(){
+function renderPanels(){queueMicrotask(()=>window.renderDiff&&renderDiff());
   const m=M;
   {const R1=m.root,T=m.tissue,col={Deficient:'#ff8a7a','Very short':'#ff8a7a',Low:'#f2b84b',Short:'#f2b84b',Sufficient:'#3fd16b',Adequate:'#3fd16b'},tv=k=>T[k].v.toFixed(2)+'%<small style="color:'+col[T[k].st]+'">'+T[k].st+'</small>';
     $('xRD').textContent=Math.round(R1.depth)+' cm';$('xRL').textContent=(R1.len<10?R1.len.toFixed(1):Math.round(R1.len))+' m';
@@ -568,7 +584,7 @@ function renderPanels(){
       const hd=s=>{const i=s.findIndex(v=>v>=S.target);return i<0?null:i===0?0:i-1+(S.target-s[i-1])/(s[i]-s[i-1]);},ha=hd(m.fwSeries),hc=C?hd(C.fwSeries):null;
       dl('dFW',C&&C.fw,m.fw);dl('dLv',C&&C.leaves,m.leaves);dl('dW',C&&C.width,m.width);dl('dPot',C&&C.potential,m.potential);dl('dSell',C&&C.sell,m.sell);
       dl('dRD',C&&C.root.depth,R1.depth);dl('dRL',C&&C.root.len,R1.len);dl('dRX',C&&(m.soil?C.root.rld:C.root.rs),m.soil?R1.rld:R1.rs);dl('dRA',C&&C.root.area,R1.area);
-      document.querySelector('.stats').classList.toggle('cmp',!!C);$('xHDl').textContent='Reaches '+S.target+' g';$('xHD').textContent=ha===null?'not by day '+m.maxDay:'day '+ha.toFixed(1);
+      (document.getElementById('mstats')||document.querySelector('.stats')).classList.toggle('cmp',!!C);$('xHDl').textContent='Reaches '+S.target+' g';$('xHD').textContent=ha===null?'not by day '+m.maxDay:'day '+ha.toFixed(1);
       const e=$('dHD');if(C&&ha!==null&&hc!==null){const q=(1-ha/hc)*100,dd=hc-ha;e.textContent=Math.abs(dd)<.05?'same':Math.abs(dd).toFixed(1)+' days '+(dd>0?'sooner':'later');e.className='dl'+(Math.abs(dd)<.05?' same':dd<0?' neg':'');}else{e.textContent=C&&ha!==null?'control never':'';e.className='dl';}}
     {const col={Low:'#3fd16b',Medium:'#f2b84b',High:'#ff8a7a'},C=m.ctrl;
       $('sSell').textContent=(m.sell*100).toFixed(1)+'%';$('o-pressure').textContent=S.pressure+' %';
@@ -579,7 +595,7 @@ function renderPanels(){
       tr('Calcium','Ca',m.soil?'0.45 to 1.3%':'1.31%')+tr('Magnesium','Mg',m.soil?'0.25 to 0.60%':'0.28%')+tr('Iron','Fe',m.soil?'85 to 255 ppm':'74 ppm')+
       '</table><p>What a lab would report for a dried leaf sample, as a share of dry weight. Nitrogen, phosphorus and potassium run in a straight line between published deficient and healthy tissue, by how well each is supplied. Calcium, magnesium and iron show a reading only, because we found no published deficient values to draw the line from.</p></div>';}  $('sFW').textContent=m.fw.toFixed(1)+' g';$('sLv').textContent=Math.round(m.leaves);$('sW').textContent=Math.round(m.width)+' cm';
   $('sPot').textContent=Math.round(clamp(m.potential,0,3)*100)+'%';
-  const R0=m.root,rv=S.view==='root',sv=S.view==='seed';document.querySelector('.stats').style.display=rv||sv?'none':'';document.querySelector('.time').style.display=sv?'none':'';$('rstats').style.display=rv?'':'none';
+  const R0=m.root,rv=S.view==='root',sv=S.view==='seed';(document.getElementById('mstats')||document.querySelector('.stats')).style.display=rv||sv?'none':'';document.querySelector('.time').style.display=sv?'none':'';$('rstats').style.display=rv?'':'none';
   $('rD').textContent=Math.round(R0.depth)+' cm';$('rE').textContent=R0.rate.toFixed(1)+' cm/day';$('rL').textContent=R0.len.toFixed(1)+' m';
   $('rXl').firstChild.textContent=m.soil?'Density':'Root : shoot';$('rX').textContent=m.soil?R0.rld.toFixed(2)+' cm/cm³':R0.rs.toFixed(2);
   const C0=m.ctrl,g1=v=>v.toFixed(1),crow=(k,a,b,u,dec)=>{const d=a>0?(b/a-1)*100:0;return '<tr><td>'+k+'</td><td>'+(dec?a.toFixed(dec):g1(a))+u+'</td><td><b>'+(dec?b.toFixed(dec):g1(b))+u+'</b></td><td>'+(Math.abs(d)<.05?'same':(d>0?'+':'')+d.toFixed(1)+'%')+'</td></tr>';};
@@ -819,7 +835,7 @@ function seedRun(kind){const P=SOAKS[kind],st=(kind==='algae'||kind==='seaweed')
 function seedSizes(run,ref){const t0=ref.up.length?ref.up[0]:0,base=ref.up.length?ref.up.reduce((a,v)=>a+Math.exp(-.22*(v-t0)),0)/ref.up.length:1,sz=run.up.map(v=>Math.exp(-.22*(v-t0))/base*(run.grow||1)),mu=sz.length?sz.reduce((a,b)=>a+b,0)/sz.length:0,sd=sz.length?Math.sqrt(sz.reduce((a,b)=>a+(b-mu)*(b-mu),0)/sz.length):0;return{sz,mu,cv:mu?sd/mu*100:0};}
 function seedBoth(){const c=seedRun('none'),a=seedRun(S.seedSoak);c.size=seedSizes(c,c);a.size=seedSizes(a,c);return{c,a};}
 function drawSeeds(x,m){const sd=m.seed,day=S.seedDay;x.fillStyle='#0b1512';x.fillRect(0,0,W,H);
-  const two=W>=520,tw=two?Math.min(W*.44,H*.62):Math.min(W*.8,H*.34),gap=two?W*.04:H*.05,x0=two?(W-tw*2-gap)/2:(W-tw)/2,y0=two?(H-tw)/2-10:(H-tw*2-gap)/2-6;
+  const ph=W<520&&innerWidth<=900,two=W>=520||ph,tw=ph?Math.max(60,Math.min(W*.43,H-250)):two?Math.min(W*.44,H*.62):Math.min(W*.8,H*.34),gap=two?W*.04:H*.05,x0=two?(W-tw*2-gap)/2:(W-tw)/2,y0=ph?136:two?(H-tw)/2-10:(H-tw*2-gap)/2-6;
   [sd.c,sd.a].forEach((run,k)=>{const ox=two?x0+k*(tw+gap):x0,oy=two?y0:y0+k*(tw+gap),cell=tw/10;
     x.fillStyle='#1b2420';x.fillRect(ox-6,oy-6,tw+12,tw+12);
     let upNow=0;for(let i=0;i<100;i++){const cx=ox+(i%10+.5)*cell,cy=oy+(Math.floor(i/10)+.5)*cell,tt=run.times[i];
@@ -832,7 +848,7 @@ function drawSeeds(x,m){const sd=m.seed,day=S.seedDay;x.fillStyle='#0b1512';x.fi
         x.fillStyle=hsl(92,50,58);x.beginPath();x.arc(cx,cy,Math.max(1,r*.14),0,7);x.fill();}}
     x.fillStyle='#eaf7ee';x.font='600 13px system-ui,sans-serif';x.textAlign='left';x.fillText(run.kind==='none'?'Dry seed':run.name.split(' (')[0],ox-6,oy-14);
     x.textAlign='right';x.font='12px ui-monospace,Consolas,monospace';x.fillStyle=k?'#3fd16b':'rgba(234,247,238,.8)';x.fillText(upNow+' of 100 up',ox+tw+6,oy-14);});
-  x.textAlign='center';x.fillStyle='rgba(234,247,238,.7)';x.font='12px ui-monospace,Consolas,monospace';x.fillText('Day '+day.toFixed(day%1?2:0)+' after sowing · '+S.seedT+' °C',W/2,H-(W<600?150:118));x.textAlign='left';}let OX=0,PANE=0;const HITS=[null,null];
+  x.textAlign='center';x.fillStyle='rgba(234,247,238,.7)';x.font='12px ui-monospace,Consolas,monospace';x.fillText('Day '+day.toFixed(day%1?2:0)+' after sowing · '+S.seedT+' °C',W/2,ph?y0+tw+28:H-(W<600?150:118));x.textAlign='left';}let OX=0,PANE=0;const HITS=[null,null];
 function onPlant(px,py){if(S.view==='seed')return false;if(S.view==='top'){const n=S.compare&&S.algae?2:1,pw=W/n,c=(Math.floor(px/pw)+.5)*pw;return Math.hypot(px-c,py-H/2)<Math.min(pw,H)*.3*USR.s;}
   return HITS.some(h=>h&&px>=h.x0&&px<=h.x1&&py>=h.y0&&py<=h.y1);}const OFFS=[{c:document.createElement('canvas'),key:''},{c:document.createElement('canvas'),key:''}];
 /* side by side: the control on the left and the treated plant on the right, each drawn by the same code in half the stage */
@@ -955,6 +971,78 @@ document.addEventListener('click',e=>{const b=e.target.closest('.rst');if(b){res
   if(e.target.id==='rtab'){const p=document.querySelector('.pane.on');if(p)resetKeys(paneKeys(p));}
   if(e.target.closest('#tabs'))setTimeout(markReset,0);});resize();buildControls();update();requestAnimationFrame(drawScene);
 window.__lettuce={S,get M(){return M},simulate,REF,DENS,rootFrac,update};
+</script>
+<script>
+/* pull-up panel on phones */
+(()=>{
+  const aside=document.querySelector('aside'),stats=document.querySelector('.stats'),stage=document.querySelector('.stage'),
+        time=stage.querySelector('.time'),more=document.getElementById('moreStats'),tabs=document.getElementById('tabs'),
+        mq=matchMedia('(max-width:900px)');
+  stats.id='mstats';
+  const bar=document.createElement('div');bar.className='sheetbar';bar.setAttribute('role','button');bar.setAttribute('aria-label','Pull the panel up or down');bar.tabIndex=0;
+  bar.innerHTML='<span class="grip"></span>';aside.prepend(bar);
+  const stops=()=>[150,Math.round(innerHeight*.46),Math.round(innerHeight*.82)];
+  let cur=innerHeight<700?0:1;
+  const redraw=()=>dispatchEvent(new Event('resize'));
+  const set=(i)=>{cur=i;aside.style.setProperty('--sheet',stops()[i]+'px');setTimeout(redraw,280);};
+  const layout=()=>{
+    if(mq.matches){
+      if(stats.parentNode!==aside){bar.after(stats);bar.append(more);stats.classList.remove('more');more.textContent='More stats';}
+      aside.style.setProperty('--sheet',stops()[cur]+'px');
+    }else if(stats.parentNode===aside){
+      stage.insertBefore(stats,time);stats.append(more);stats.classList.add('more');more.textContent='Fewer stats';aside.style.removeProperty('--sheet');
+    }
+  };
+  let y0=null,h0=0,moved=false;
+  bar.addEventListener('pointerdown',e=>{if(e.target===more)return;y0=e.clientY;h0=aside.offsetHeight;moved=false;bar.setPointerCapture(e.pointerId);aside.classList.add('drag');});
+  bar.addEventListener('pointermove',e=>{if(y0===null)return;const d=y0-e.clientY;if(Math.abs(d)>6)moved=true;const s=stops();aside.style.setProperty('--sheet',Math.max(s[0],Math.min(s[2],h0+d))+'px');resize();});
+  const end=()=>{if(y0===null)return;y0=null;aside.classList.remove('drag');
+    if(!moved){set(cur===2?1:cur+1);return;}
+    const h=aside.offsetHeight,s=stops();set(s.reduce((best,v,i)=>Math.abs(v-h)<Math.abs(s[best]-h)?i:best,0));};
+  bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+  bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set((cur+1)%3);}});
+  tabs.addEventListener('click',()=>{if(mq.matches&&cur===0)set(1);});
+  more.addEventListener('click',()=>{if(mq.matches&&cur===0&&stats.classList.contains('more'))set(1);});
+  mq.addEventListener('change',()=>{layout();redraw();});
+  addEventListener('orientationchange',()=>setTimeout(()=>{layout();redraw();},200));
+  layout();setTimeout(redraw,50);
+})();
+</script>
+<script>
+/* the mode and view buttons, shown as two dropdowns */
+(()=>{
+  const hud=document.querySelector('.hud');
+  ['mode','view'].forEach(id=>{
+    const seg=document.getElementById(id),sel=document.createElement('select');
+    sel.className='pick';sel.id='pick-'+id;sel.setAttribute('aria-label',id==='mode'?'Growing system':'What to look at');
+    seg.querySelectorAll('button').forEach(b=>sel.add(new Option(b.textContent,b.dataset.v)));
+    const sync=()=>{const on=seg.querySelector('button.on');if(on)sel.value=on.dataset.v;};
+    sel.addEventListener('change',()=>seg.querySelector('[data-v="'+sel.value+'"]').click());
+    new MutationObserver(sync).observe(seg,{subtree:true,attributes:true,attributeFilter:['class']});
+    sync();hud.insertBefore(sel,document.getElementById('cmpBtn'));
+  });
+  document.getElementById('cmpBtn').textContent='Compare';
+})();
+</script>
+<script>
+/* difference card: shown whenever microalgae is being compared with the untreated control */
+(()=>{
+  const card=document.createElement('div');card.className='diff';card.id='diff';
+  const aside=document.querySelector('aside'),stage=document.querySelector('.stage'),mq=matchMedia('(max-width:900px)');
+  const place=()=>{if(mq.matches){const b=aside.querySelector('.sheetbar');b?b.after(card):aside.prepend(card);}else stage.append(card);};
+  mq.addEventListener('change',place);place();
+  const FULL=20;
+  window.renderDiff=()=>{
+    const C=S.algae&&M&&M.ctrl,on=!!C&&S.view!=='seed';
+    document.body.classList.toggle('comparing',on);card.style.display=on?'block':'none';if(!on)return;
+    const row=(name,a,b,unit,dec)=>{if(!(a>0))return '';const p=(b/a-1)*100,same=Math.abs(p)<.05;
+      return '<div class="drow'+(p<-.05?' neg':'')+'"><span>'+name+'<small>'+a.toFixed(dec)+' → '+b.toFixed(dec)+' '+unit+'</small></span><i><em style="width:'+Math.min(100,Math.abs(p)/FULL*100)+'%"></em></i><b>'+(same?'same':(p>0?'+':'')+p.toFixed(1)+'%')+'</b></div>';};
+    card.innerHTML='<h4>With microalgae vs. without<span>full bar = '+FULL+'% difference</span></h4>'+
+      row('Root length',C.root.len,M.root.len,'m',0)+row('Root surface',C.root.area,M.root.area,'cm²',0)+
+      row('Root depth',C.root.depth,M.root.depth,'cm',1)+row('Fresh weight',C.fw,M.fw,'g',1);
+  };
+  renderDiff();
+})();
 </script>
 </body>
 </html>
