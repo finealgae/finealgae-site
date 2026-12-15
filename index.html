@@ -361,6 +361,8 @@
   @media (max-height:700px){.slot:has(.heroBox) .heroBox h1{font-size:clamp(2.6rem,min(8.2vw,10.5vh),5rem)!important;margin:10px 0 18px!important}}
   @media (max-width:820px){.cards .slot:not(:has(.heroBox)){align-items:center;padding-top:calc(84px + env(safe-area-inset-top))!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}.cards .slot .card{margin-top:0!important;margin-bottom:0!important}}
   @media (max-width:820px){.slot:has(.heroBox) .ctas .start{display:inline-block;width:auto;font-size:1rem!important;padding:12px 26px!important}}
+  p[data-sum]::after{content:"Scroll for the next step, or use the arrow for the detail.";display:block;margin-top:14px;font:400 .68rem var(--mono);letter-spacing:.04em;line-height:1.5;color:rgba(234,247,238,.5)}
+  p[data-sum="6"]::after{content:"That is the whole story in six steps. Use the arrow for the detail."}
 </style>
 </head>
 <body>
@@ -417,7 +419,8 @@
     <div class="stick"><article class="card">
       <span class="tag">01 · Inside the leaf</span>
       <h2>You are what you eat.</h2>
-      <p data-t="The idea" data-h="You are what you eat.">Plants are no different. A well-fed plant produces more and holds up better under stress. So the first question is simple: what does a plant eat?</p>
+      <p data-t="Inside the leaf" data-h="At the leaf: sugar is made." data-sum="1" data-no="01">Each leaf cell turns light, water and CO₂ into sugar, and that sugar builds your crop. The machinery that makes it is built from amino acids, which microalgae supply ready-made.</p>
+    <p data-t="The idea" data-h="You are what you eat.">Plants are no different. A well-fed plant produces more and holds up better under stress. So the first question is simple: what does a plant eat?</p>
       <p data-t="Inside the leaf" data-h="A plant makes its own food.">It does not eat the way we do. Each leaf cell is packed with chloroplasts. They take light, water and the CO₂ that enters through the stomata, and turn them into sugar. And that sugar is where your crop comes from.</p>
       <p data-t="Inside the leaf" data-h="That sugar builds your crop.">Sugar is the plant's fuel and its raw material. Every leaf, root and kernel is built from it. The more sugar a plant makes, the more crop it can grow. But first the plant has to build the machinery that makes it.</p>
       <p data-t="What the leaf needs" data-h="But the machinery has to be built first.">Sugar is made by chlorophyll, and chlorophyll does not come free. The plant builds it from amino acids, mainly glutamic acid and glycine, and normally has to make those from scratch. Unless something supplies them.</p>
@@ -432,7 +435,8 @@
     <div class="stick right"><article class="card">
       <span class="tag">02 · Down the stem</span>
       <h2>The plant's plumbing.</h2>
-      <p data-t="Down the stem" data-h="Sugar has to get where it is needed.">It is made in the leaf, but it is used everywhere. Phloem carries it down the stem. Xylem vessels pull water and minerals up from the roots. Where it all goes is not left to chance.</p>
+      <p data-t="Down the stem" data-h="In the stem: sugar is sent where it's needed." data-sum="2" data-no="02">Phloem carries the sugar down and xylem lifts water up. Plant hormones steer where it goes, and they respond to outside signals. Compounds released by algae are one signal a plant can read.</p>
+    <p data-t="Down the stem" data-h="Sugar has to get where it is needed.">It is made in the leaf, but it is used everywhere. Phloem carries it down the stem. Xylem vessels pull water and minerals up from the roots. Where it all goes is not left to chance.</p>
       <p data-t="Down the stem" data-h="Something has to direct the traffic.">A plant cannot grow everything at once. Plant hormones decide which parts get the sugar and how fast each one grows. And hormones take their cues from outside.</p>
       <p data-t="The signal" data-h="Those decisions depend on signals.">Plants read chemical signals from what is around them, and adjust their growth to match. Algae are one source of those signals.</p>
       <p data-t="The signal" data-h="Algae send signals a plant can read.">Algae are close relatives of plants. As algae cells break down they release compounds a plant recognises. Studies report these include natural signalling molecules, betaines and polyamines. Here is what the plant does with them.</p>
@@ -445,7 +449,8 @@
     <div class="stick"><article class="card">
       <span class="tag">03 · The crown, at the soil line</span>
       <h2>Stress hits here before you see it above.</h2>
-      <p data-t="At the soil line" data-h="Then the weather turns.">Every season brings drought, salt, heat or cold. This is where a crop loses yield, and it starts well before you can see it. Here is what happens inside.</p>
+      <p data-t="The crown, at the soil line" data-h="At the crown: stress hits first." data-sum="3" data-no="03">Drought, salt, heat and cold damage a plant before it wilts. Its defence is built from amino acids such as proline and glycine, which microalgae supply. Research links them to better stress tolerance.</p>
+    <p data-t="At the soil line" data-h="Then the weather turns.">Every season brings drought, salt, heat or cold. This is where a crop loses yield, and it starts well before you can see it. Here is what happens inside.</p>
       <p data-t="At the soil line" data-h="Stress hits before a leaf wilts.">Under stress, reactive oxygen species build up inside the plant. They damage the photosynthetic machinery and upset the plant's ion balance long before anything shows above ground. But the plant does not just take it.</p>
       <p data-t="The plant's defence" data-h="The plant has its own defence.">It builds up proline to protect its cells and hold water. It makes glutathione, one of its main antioxidants, to clear the damage. Both have the same starting material.</p>
       <p data-t="The plant's defence" data-h="That defence is built from amino acids.">Proline is an amino acid. Glycine goes into glutathione. Building them costs energy at the moment the plant has least to spare. A plant that already has them is ahead.</p>
@@ -459,7 +464,8 @@
     <div class="stick right"><article class="card">
       <span class="tag">04 · The root system</span>
       <h2>More root means more reach.</h2>
-      <p data-t="The root system" data-h="Everything comes in through the roots.">Every drop of water and every nutrient ion enters the plant through its roots and their hairs. What the roots cannot reach, the plant cannot use. So the size of the root system sets the limit.</p>
+      <p data-t="The root system" data-h="In the roots: more reach." data-sum="4" data-no="04">A plant can only use what its roots touch. In an independent 21-day lettuce study, plants given CV Grow had 1.12× the root weight and 2.34× the fresh weight of untreated plants.</p>
+    <p data-t="The root system" data-h="Everything comes in through the roots.">Every drop of water and every nutrient ion enters the plant through its roots and their hairs. What the roots cannot reach, the plant cannot use. So the size of the root system sets the limit.</p>
       <p data-t="The root system" data-h="More root means more reach.">A bigger, finer root system explores more soil. It finds more water and more nutrients, which matters most when either one is short. And roots, like leaves, have to be built from something.</p>
       <p data-t="What roots are made of" data-h="Roots are built from amino acids too.">Arginine, another amino acid in microalgae, is the starting material for polyamines, which are involved in cell division and root development. A trial put a number on it.</p>
       <p data-t="The proof" data-h="What a trial measured.">In an independent 21-day lettuce study, plants treated with CV Grow averaged 1.12× the root weight of the control (32.98 g against 29.28 g) and 2.34× the fresh weight. But roots do not work alone.</p>
@@ -471,7 +477,8 @@
     <div class="stick right"><article class="card">
       <span class="tag">05 · The rhizosphere</span>
       <h2>A few millimetres of soil that run the farm.</h2>
-      <p data-t="The rhizosphere" data-h="A plant does not feed alone.">The thin layer of soil touching the root is called the rhizosphere. It is crowded with bacteria, fungi and protozoa. They are there for a reason.</p>
+      <p data-t="The rhizosphere" data-h="In the rhizosphere: a trade for sugar." data-sum="5" data-no="05">Roots feed the microbes around them sugar, and the microbes free up nutrients in return. Algae are food for those microbes, so more of that work can get done.</p>
+    <p data-t="The rhizosphere" data-h="A plant does not feed alone.">The thin layer of soil touching the root is called the rhizosphere. It is crowded with bacteria, fungi and protozoa. They are there for a reason.</p>
       <p data-t="The rhizosphere" data-h="It is a trade.">Roots feed those microbes sugars. In return the microbes free up nitrogen, phosphorus and other nutrients the plant could not reach alone. The trade only works if the microbes are fed.</p>
       <p data-t="Feeding the soil" data-h="So the microbes need feeding too.">The more active that community is, the more nutrients reach the root. On hard-worked ground it often runs short of food. That is the second job algae do.</p>
       <p data-t="Feeding the soil" data-h="Algae feed that community.">Algae are food for the microbes around the root: proteins, lipids and carbohydrates. Fed microbes multiply. And more microbes means more work done for the root.</p>
@@ -484,7 +491,8 @@
     <div class="stick"><article class="card">
       <span class="tag">06 · Soil structure and carbon</span>
       <h2>Carbon that stays in your soil.</h2>
-      <p data-t="Soil structure" data-h="Fed microbes also build soil.">While microbes digest algal biomass they produce sticky extracellular polysaccharides. Think of it as glue. Here is what that glue does.</p>
+      <p data-t="Soil structure and carbon" data-h="In the soil: one product, two jobs." data-sum="6" data-no="06">Fed microbes glue soil into crumbs that hold air and water. So microalgae feed the plant and feed the soil. The next step is seeing it on your own crop. <a href="#" data-open="book" style="color:var(--green);font-weight:700;white-space:nowrap">Book a call</a></p>
+    <p data-t="Soil structure" data-h="Fed microbes also build soil.">While microbes digest algal biomass they produce sticky extracellular polysaccharides. Think of it as glue. Here is what that glue does.</p>
       <p data-t="Soil structure" data-h="Glue turns dust into crumbs.">It binds soil particles into crumbs. That opens pores for air, lets water soak in and helps the soil hold it. Some of what they build lasts much longer.</p>
       <p data-t="Soil carbon" data-h="Carbon that stays in your soil.">Part of that carbon ends up as stable soil organic matter that can stay in the ground for decades. And it started as CO₂ in the air, captured by the algae as they grew. Now put the two halves together.</p>
       <p data-t="The whole story" data-h="One product, two jobs.">It feeds the plant: amino acids for chlorophyll, for stress defence and for roots. And it feeds the soil: food for the microbes that free up nutrients and build structure. The next step is seeing it on your own ground.</p>
@@ -957,7 +965,7 @@ const leadForm=where=>LEAD_FORM_URL+'?src='+encodeURIComponent(((new URLSearchPa
     gauge.forEach((g,i)=>g.classList.toggle('on',i===idx));roD.textContent=READ[idx][0];roM.textContent=READ[idx][1];
     scenes.forEach((s,i)=>{const el=CARDS[i];const r=s.getBoundingClientRect(),q=clamp((mid-r.top)/r.height,-1,2);
       const a=i===0?1-ease(clamp((q-.45)/.25)):ease(clamp((q-.08)/.14))*(1-ease(clamp((q-.62)/.1)));
-      SLOTS[i].style.opacity=a;SLOTS[i].style.visibility=a>.01?'visible':'hidden';el.style.pointerEvents=a>.5?'auto':'none';});
+      SLOTS[i].style.opacity=a;if(a<=.01&&el.__sl&&el.__sl.i()>0)el.__sl.to(0,true);SLOTS[i].style.visibility=a>.01?'visible':'hidden';el.style.pointerEvents=a>.5?'auto':'none';});
   }
   function frame(now){
     measure();
@@ -1104,7 +1112,7 @@ if(new URLSearchParams(location.search).get('book'))openModal('book');
     const dots=document.createElement('div');dots.className='dots';track.after(dots);
     const api={n:items.length,i:()=>Math.round(track.scrollLeft/Math.max(1,track.clientWidth)),to:(j,now)=>track.scrollTo({left:j*track.clientWidth,behavior:now?'instant':'smooth'})};
     items.forEach((_,j)=>{const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Part '+(j+1)+' of '+items.length);d.onclick=()=>api.to(j);dots.append(d);});
-    const mark=()=>{[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===api.i()));const tg=card.querySelector('.tag');if(tg){const e=track.children[api.i()].firstElementChild;if(e&&e.dataset.t){if(!e.dataset.no){window.__sn=window.__sn||0;[...track.children].forEach(s=>{const x=s.firstElementChild;if(x&&x.dataset.t&&!x.dataset.no)x.dataset.no=String(++window.__sn).padStart(2,'0');});}tg.textContent=e.dataset.no+' · '+e.dataset.t;}}const h2=card.querySelector('h2');if(h2){let nh='';for(let j=api.i();j>=0&&!nh;j--){const e=track.children[j].firstElementChild;nh=(e&&e.dataset.h)||'';}if(nh&&h2.textContent!==nh)h2.textContent=nh;}const cs=track.children[api.i()];if(cs&&cs.offsetHeight)track.style.height=cs.offsetHeight+'px';const nb=card.querySelector('.stepnav .next');if(nb){if(dots.parentNode!==nb.parentNode)nb.parentNode.prepend(dots);if(!nb.dataset.fin)nb.dataset.fin=nb.textContent;nb.textContent=api.i()<api.n-1?'Next':nb.dataset.fin;}};api.mark=mark;track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);setTimeout(mark,300);setTimeout(mark,1500);mark();card.__sl=api;return api;}
+    const mark=()=>{[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===api.i()));const tg=card.querySelector('.tag');if(tg){const e=track.children[api.i()].firstElementChild;if(e&&e.dataset.t){tg.textContent=e.dataset.sum?e.dataset.no+' · '+e.dataset.t:'The detail · '+e.dataset.t;}}const h2=card.querySelector('h2');if(h2){let nh='';for(let j=api.i();j>=0&&!nh;j--){const e=track.children[j].firstElementChild;nh=(e&&e.dataset.h)||'';}if(nh&&h2.textContent!==nh)h2.textContent=nh;}const cs=track.children[api.i()];if(cs&&cs.offsetHeight)track.style.height=cs.offsetHeight+'px';const nb=card.querySelector('.stepnav .next');if(nb){if(dots.parentNode!==nb.parentNode)nb.parentNode.prepend(dots);if(!nb.dataset.fin)nb.dataset.fin=nb.textContent;nb.textContent=api.i()<api.n-1?(api.i()===0?'More detail':'Next'):nb.dataset.fin;}};api.mark=mark;track.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);setTimeout(mark,300);setTimeout(mark,1500);mark();card.__sl=api;return api;}
   function go(i){if(i<=0){to(0,1600);return;}if(i>=scenes.length){to(document.querySelector('.solid').getBoundingClientRect().top+scrollY,1400);return;}const r=scenes[i].getBoundingClientRect();to(r.top+scrollY+r.height*.36-innerHeight/2,2000);}
   scenes.forEach((s,i)=>{if(!i)return;const nav=document.createElement('div');nav.className='stepnav';
     const sl=makeSlides(window.__cards[i]);const b=document.createElement('button');b.type='button';b.textContent='Back';b.onclick=()=>{if(sl&&sl.i()>0)sl.to(sl.i()-1);else go(i-1);};
