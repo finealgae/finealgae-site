@@ -1,0 +1,21 @@
+{
+  "topic": "Your yield is decided where you can't see",
+  "status": "draft",
+  "scenes": [
+    {"id":"hook","visual":"descend","props":{"from":0,"to":0.45,"reveal":true},"headline":"Your yield is decided where you <em>can't see.</em>","size":108,
+     "say":"Your yield is decided where you can't see."},
+    {"id":"roots","visual":"descend","props":{"from":0.45,"to":1,"water":true},"headline":"It comes in through the roots",
+     "say":"Nearly all the water your crop drinks comes in through its roots."},
+    {"id":"rhizo","visual":"rhizosphere","props":{"microbes":0.8,"halo":1},"headline":"The rhizosphere","serif":true,"size":112,
+     "say":"Around each root is a thin layer of soil, packed with microbes."},
+    {"id":"trade","visual":"rhizosphere","props":{"microbes":1,"sugar":1,"ions":[0,1]},"headline":"Sugar out. <em>Nutrients in.</em>",
+     "say":"Roots feed them sugar. In return, they free up nitrogen and phosphorus."},
+    {"id":"hungry","visual":"rhizosphere","props":{"microbes":[0.9,0.05]},"headline":"Hard-worked soil runs short of food",
+     "say":"But in hard-worked soil, those microbes often go hungry."},
+    {"id":"algae","visual":"rhizosphere","props":{"microbes":[0.05,1],"algae":[0,1]},"headline":"Microalgae is <em>food for them</em>",
+     "say":"Microalgae is food for them. That's the idea behind Pure CV.","speak":"Microalgae is food for them. That's the idea behind Pure C V."},
+    {"id":"cta","visual":"cta","props":{"line":"Pure CV™ · OMRI Listed® biostimulant"},"captions":false,
+     "say":"See how it works at finealgae.com.","speak":"See how it works, at fine algae dot com."}
+  ],
+  "caption": "Most of what decides your yield happens in a few millimeters of soil you never see.\n\nRoots feed the microbes around them sugar. The microbes free up nitrogen, phosphorus and other nutrients in return. Microalgae is food for those microbes.\n\nWhat does your soil look like when you dig up a root? Tell us below.\n\nPure CV™ is a microalgae biostimulant, OMRI Listed® for use in organic production. It is not a fertilizer. More at finealgae.com.\n\n#soilhealth #rhizosphere #regenerativeagriculture #farming #microalgae"
+}

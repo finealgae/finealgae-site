@@ -1,0 +1,13 @@
+{
+  "name": "Fine Algae",
+  "product": "Pure CV™",
+  "url": "finealgae.com",
+  "colors": {
+    "bg": "#020806", "green": "#22c55e", "ink": "#eaf7ee",
+    "amber": "#ffc46b", "cyan": "#6fd3ff", "muted": "#9db8a6"
+  },
+  "fonts": { "main": "Inter", "accent": "Source Serif 4" },
+  "voice": { "engine": "kokoro", "id": "am_michael", "speed": 1.05 },
+  "tone": "Calm, plain-spoken, evidence-first. Short sentences. Talk to a grower, not a scientist.",
+  "footnote": "Illustration, not microscope footage"
+}
