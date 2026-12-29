@@ -25,7 +25,7 @@
   :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
   /* one screen: header, slides, tabs */
-  .app{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  .app{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
   header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut)}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
   .logo img{width:30px;height:30px;border-radius:8px}
@@ -37,11 +37,19 @@
   .track::-webkit-scrollbar{display:none}
   .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center;padding:12px var(--gut)}
   h1,h2{font-size:clamp(36px,4.3vw,60px)}
+  /* the cells sit behind everything; the product slides dim them */
+  .cells{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#06170e}
+  .cells img{width:100%;height:100%;object-fit:cover;display:block}
+  .cells::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,10,.78),rgba(4,18,10,.35) 48%,transparent 72%),linear-gradient(rgba(4,18,10,.8),transparent 20%,transparent 70%,rgba(4,18,10,.85))}
+  .cells i{position:absolute;inset:0;background:rgba(6,26,16,.86);opacity:0;transition:opacity .5s}
+  .app.dim .cells i{opacity:1}
+  .hero{grid-template-columns:minmax(0,760px)}
+  .hero h1{font-size:clamp(44px,6.4vw,92px)}
+  .hero p{color:#e4efe8;font-size:20px;margin-top:22px}
   .text p{color:var(--soft);font-size:18px;margin-top:16px;max-width:34em}
   .text .btn{margin-top:26px}
   .text .fine{font-size:15px;margin-top:14px}
   .pic{display:block;width:100%;height:min(62vh,560px);object-fit:cover;border-radius:18px;background:#06170e}
-  video.pic{height:auto;aspect-ratio:16/9;object-fit:contain}
   .sizes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
   .sizes button{min-height:48px;padding:8px 18px;border-radius:12px;font-weight:650;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
   .sizes button:hover{background:var(--mint);color:var(--ink);box-shadow:none}
@@ -50,14 +58,13 @@
   .steps b{display:block;color:#fff}
   .two{display:flex;flex-wrap:wrap;gap:0 12px}
 
-  nav{display:flex;justify-content:center;gap:6px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}
+  nav{display:flex;justify-content:center;gap:6px;padding:10px 12px}
   nav button{white-space:nowrap;min-height:44px;padding:6px 18px;border-radius:999px;font-weight:650;color:var(--soft)}
   nav button:hover{color:#fff}
   nav [aria-current]{background:var(--mint);color:var(--ink)!important}
   nav #auto{font-weight:500;font-size:15px}
 
-  footer{font-size:13.5px;color:var(--soft);padding:22px var(--gut) 32px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:8px}
-  footer p{max-width:110ch}
+  footer{font-size:11px;line-height:1.45;color:#a9bfb3;padding:0 var(--gut) max(12px,env(safe-area-inset-bottom));text-align:center}
 
   dialog{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border:0;padding:26px;border-radius:20px;background:#fff;color:var(--ink);color-scheme:light;overflow:auto}
   dialog::backdrop{background:rgba(3,14,8,.72)}
@@ -85,6 +92,11 @@
     .slide{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-block:0 6px}
     h1,h2{font-size:clamp(29px,7.6vw,44px)}
     .text p,.steps{font-size:16.5px}
+    .hero{justify-content:flex-end;padding-bottom:22px}
+    .hero h1{font-size:clamp(40px,11.6vw,72px)}
+    .hero p{margin-top:14px;font-size:17px}
+    .cells::after{background:linear-gradient(rgba(4,18,10,.7),transparent 18%,transparent 34%,rgba(4,18,10,.88) 72%)}
+    footer{font-size:10px;line-height:1.35}
     .text p{margin-top:10px}
     .text .btn{margin-top:16px;width:100%}
     .text .ask{margin-top:16px}
@@ -92,30 +104,32 @@
     .steps{gap:8px;margin-top:12px}
     .two .btn{flex:1;width:auto}
     .pic{flex:1 1 180px;min-height:110px;height:0}
-    video.pic{flex:none;height:auto}
     nav{gap:0;justify-content:space-between}
     nav button{padding:6px 11px;font-size:15px}
     nav #auto{font-size:14px}
   }
-  /* phones: the vertical video (the script uses the same test) */
-  @media (max-width:600px){video.pic{flex:1 1 300px;min-height:180px;height:0;aspect-ratio:auto;background:none;border-radius:0}.sizes{gap:8px}.sizes button{padding:8px 13px;font-size:15.5px}
+  @media (max-width:600px){.sizes{gap:8px}.sizes button{padding:8px 13px;font-size:15.5px}
     dialog{padding:20px;margin:auto 0 0;border-radius:20px 20px 0 0}}
-  @media (prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+  @media (prefers-reduced-motion:no-preference){
+    .track{scroll-behavior:smooth}
+    .cells img{animation:drift 40s ease-in-out infinite alternate}
+    @keyframes drift{to{transform:scale(1.1) translate(-1.5%,1.5%)}}
+  }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="app">
+<div class="cells"><picture><source media="(max-aspect-ratio:9/10)" srcset="slides/cells-tall.webp"><img src="slides/cells-wide.webp" alt="" fetchpriority="high"></picture><i></i></div>
 <header>
   <a class="logo" href="/"><img src="icon-180.png" alt="">Fine Algae</a>
   <div class="side"><a class="tel" href="tel:+16029356424">602-935-6424</a><button class="btn" data-ask="book">Book a call</button></div>
 </header>
 
 <main class="track" id="track" aria-label="Fine Algae products" tabindex="-1">
-  <section class="slide" id="pure-cv" aria-label="Pure CV">
-    <video class="pic" id="film" controls muted playsinline preload="metadata" aria-label="How Pure CV microalgae works, from the leaf down to the soil"></video>
+  <section class="slide hero" id="pure-cv" aria-label="Pure CV">
     <div class="text">
-      <h1>Microalgae that feeds your crop and your soil.</h1>
-      <p>Pure CV™ is an OMRI Listed® biostimulant. Amino acids for the plant, food for the soil microbes, through the irrigation you already have.</p>
+      <h1>Your yield is decided where you can't see.</h1>
+      <p>Pure CV™ is microalgae that feeds your crop and the microbes in your soil, through the irrigation you already have. OMRI Listed®.</p>
       <button class="btn" data-ask="book">Book a free 15-minute call</button>
     </div>
   </section>
@@ -168,12 +182,10 @@
   <button data-to="pure-cv">Pure CV</button><button data-to="grow">Grow</button><button data-to="row">Row</button><button data-to="hydro">Hydro</button><button data-to="call">Book</button>
   <button id="auto" hidden>Pause</button>
 </nav>
+
+<footer>Fine Algae · <a href="tel:+16029356424">602-935-6424</a> · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a>. Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product. Pictures are illustrations, not microscope photos, and not to scale.</footer>
 </div>
 
-<footer>
-  <p>Fine Algae · <a href="tel:+16029356424">602-935-6424</a> · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
-  <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product. The video and pictures are illustrations, not microscope footage, and are not to scale.</p>
-</footer>
 
 <dialog id="ask" aria-labelledby="ask-title">
   <button class="x" id="close" aria-label="Close">×</button>
@@ -207,9 +219,8 @@
   /* ===== SETTINGS ===== */
   const TILFULLY = 'https://www.tilfully.com';
   const LINK = 'b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';   // the lead form link made in Tilfully
-  const VIDEO = {wide:'video/wide', tall:'video/tall'};   // each needs a .mp4 and a .webp cover picture
   const SIZES = [['1gal','1 gal'],['2-5gal','2.5 gal'],['55gal','55 gal drum'],['275gal','275 gal tote'],['unsure','Not sure']];
-  const SECONDS = 7;   // how long each product stays up while the slides move by themselves
+  const SECONDS = 7;   // how long each slide stays up while the slides move by themselves
   /* ==================== */
   const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
   const LIVE = /(^|\.)finealgae\.com$/.test(location.hostname);   // anywhere else is a preview: the form works but sends nothing
@@ -224,7 +235,7 @@
   });
 
   /* ---------- Slides ---------- */
-  const track = $('track'), slides = [...track.children], tabs = [...document.querySelectorAll('[data-to]')], film = $('film');
+  const track = $('track'), slides = [...track.children], tabs = [...document.querySelectorAll('[data-to]')];
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let now = -1, timer = 0, auto = !still;
   const go = i => track.scrollTo({left: i * track.clientWidth});
@@ -235,9 +246,9 @@
     now = i; clearTimeout(timer);
     slides.forEach((s, n) => s.inert = n !== i);
     tabs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
-    if (i === 0) { if (!still) film.play().catch(() => {}); } else film.pause();
+    $('app').classList.toggle('dim', i > 0);
     if (i === slides.length - 1) stop();
-    if (auto && i > 0) timer = setTimeout(next, SECONDS * 1000);
+    if (auto) timer = setTimeout(next, SECONDS * 1000);
   };
   track.addEventListener('scroll', () => show(Math.round(track.scrollLeft / track.clientWidth)), {passive:true});
   addEventListener('resize', () => track.scrollTo({left: now * track.clientWidth, behavior:'instant'}));
@@ -246,15 +257,10 @@
   track.addEventListener('pointerdown', stop); track.addEventListener('wheel', stop, {passive:true});
   addEventListener('keydown', e => {
     stop();
-    if ($('ask').open || /INPUT|SELECT|VIDEO/.test(e.target.tagName)) return;
+    if ($('ask').open || /INPUT|SELECT/.test(e.target.tagName)) return;
     if (e.key === 'ArrowRight') go(Math.min(now + 1, slides.length - 1));
     if (e.key === 'ArrowLeft') go(Math.max(now - 1, 0));
   });
-  film.addEventListener('ended', next);
-
-  const phone = matchMedia('(max-width:600px)');
-  const load = () => { const f = phone.matches ? VIDEO.tall : VIDEO.wide; film.poster = f + '.webp'; film.src = f + '.mp4'; if (!still && now <= 0) film.play().catch(() => {}); };
-  phone.addEventListener('change', load); load();
   $('auto').hidden = !auto;
   const first = Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));   // finealgae.com/#row opens on CV Row
   if (first) { stop(); track.scrollTo({left: first * track.clientWidth, behavior:'instant'}); }
@@ -275,7 +281,7 @@
   const freshPass = () => pass && Date.now() - pass.at < 90 * 60e3 ? Promise.resolve() : getPass();
 
   const open = b => {
-    stop(); film.pause();
+    stop();
     want = {tag: b.dataset.ask, what: b.dataset.what || ''};
     const book = want.tag === 'book';
     $('ask-title').textContent = book ? 'Book a free call' : want.what;
