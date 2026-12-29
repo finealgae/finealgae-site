@@ -55,10 +55,10 @@
   .opts.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opts button{min-height:54px;padding:8px 18px;border-radius:14px;text-align:left;font-weight:700;line-height:1.3;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}
   .opts.two-up button{text-align:center;padding-inline:8px}
-  .opts small{font-weight:450;font-size:14.5px;opacity:.8;margin-left:8px}
-  @media (hover:hover){.opts button:hover,.sizes button:hover{background:var(--cream);color:var(--ink);box-shadow:none}}
-  .opts button:active,.sizes button:active{background:var(--cream);color:var(--ink)}
-  .also{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap}
+  .opts small{display:block;font-weight:450;font-size:14.5px;opacity:.8}
+  @media (hover:hover){.opts button:hover{background:var(--cream);color:var(--ink);box-shadow:none}}
+  .opts button:active{background:var(--cream);color:var(--ink)}
+  .also{display:flex;align-items:center;justify-content:center;gap:8px}
   .also .btn{min-height:48px;padding:8px 24px}
   .more{min-height:44px;padding:6px 14px;font-weight:600;color:#e4efe8;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px}
   .more:hover{text-decoration-color:#fff}
@@ -98,10 +98,7 @@
   details[open] summary::after{content:"–"}
   .in{padding:8px 20px 24px}
   .in p{font-size:17px;line-height:1.55;color:var(--soft)}
-  .in .ask{margin-top:24px;color:#fff;font-weight:700}
-  .sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-  .sizes button{min-height:54px;padding:8px 12px;border-radius:14px;font-weight:650;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px var(--line)}
-  .sizes button:last-child{grid-column:1/-1}
+  .in .btn{width:100%;margin-top:20px}
 
   @media (max-width:820px){
     .side .btn{display:none}
@@ -114,6 +111,8 @@
     .home .quiz{background:none;padding:0;border-radius:0}
     .quiz h2{font-size:25px}
     .also{justify-content:flex-start;margin-top:8px}
+    .also .btn{padding-inline:20px}
+    .more{padding-inline:12px}
     .cells::after{background:linear-gradient(rgba(4,18,10,.72),rgba(4,18,10,.42) 24%,rgba(4,18,10,.6) 44%,rgba(4,18,10,.86) 74%)}
     footer{font-size:10px;line-height:1.35}
   }
@@ -140,7 +139,7 @@
   </div>
   <div class="home">
     <div id="home"><div class="quiz" id="quiz"></div></div>
-    <div class="also"><button class="btn" data-ask="book">Book a call</button><button class="more" id="more">See our products</button></div>
+    <div class="also" id="also"><button class="btn" data-ask="book">Book a free call</button><button class="more" id="more">See our products</button></div>
   </div>
 </main>
 
@@ -156,17 +155,17 @@
     <details name="product" id="grow">
       <summary><img src="slides/grow.webp" alt="" style="object-position:60% 40%"><span><b>CV Grow</b><small>Specialty crops in soil and greenhouses</small></span></summary>
       <div class="in"><p>Brings amino acids to the plant and food to the microbes around its roots. In an independent 21-day study, treated lettuce averaged 2.3× the fresh weight of untreated. Your results will vary.</p>
-      <p class="ask">Which size interests you?</p><div class="sizes" data-product="grow" data-name="CV Grow"></div></div>
+      <button class="btn" data-ask="book-grow" data-what="CV Grow">Book a free call</button></div>
     </details>
     <details name="product" id="row">
       <summary><img src="slides/row.webp" alt="" style="object-position:50% 30%"><span><b>CV Row</b><small>Row crops like corn and soybeans</small></span></summary>
       <div class="in"><p>Works in the soil, feeding the microbes that free up nutrients, and supports the crop itself as it grows.</p>
-      <p class="ask">Which size interests you?</p><div class="sizes" data-product="row" data-name="CV Row"></div></div>
+      <button class="btn" data-ask="book-row" data-what="CV Row">Book a free call</button></div>
     </details>
     <details name="product" id="hydro">
       <summary><img src="slides/hydro.webp" alt="" style="object-position:58% 45%"><span><b>CV Hydro</b><small>Hydroponics</small></span></summary>
       <div class="in"><p>Goes into the nutrient solution you already run, so the amino acids go straight to the roots. No new equipment.</p>
-      <p class="ask">Which size interests you?</p><div class="sizes" data-product="hydro" data-name="CV Hydro"></div></div>
+      <button class="btn" data-ask="book-hydro" data-what="CV Hydro">Book a free call</button></div>
     </details>
   </div>
   <div id="pop"></div>
@@ -181,7 +180,7 @@
     <label class="tick" id="consent" hidden><input id="f-consent" name="consent" type="checkbox"><span></span></label>
     <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
     <p id="msg" role="alert"></p>
-    <button class="btn" id="send">Send</button>
+    <button class="btn" id="send">Contact me</button>
   </form>
 </template>
 <template id="t-book">
@@ -197,53 +196,47 @@
   /* ===== SETTINGS ===== */
   const TILFULLY = 'https://www.tilfully.com';
   const LINK = 'b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';   // the lead form link made in Tilfully
-  const SIZES = [['1gal','1 gal'],['2-5gal','2.5 gal'],['55gal','55 gal drum'],['275gal','275 gal tote'],['unsure','Not sure']];
   /* ==================== */
   const $ = id => document.getElementById(id), el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }, wait = ms => new Promise(r => setTimeout(r, ms));
   const LIVE = /(^|\.)finealgae\.com$/.test(location.hostname);   // anywhere else is a preview: the form works but sends nothing
 
-  document.querySelectorAll('.sizes').forEach(box => {
-    for (const [tag, name] of SIZES) {
-      const b = document.createElement('button');
-      b.textContent = name; b.dataset.ask = box.dataset.product + '-' + tag;
-      b.dataset.what = box.dataset.name + (tag === 'unsure' ? '' : ', ' + name);
-      box.append(b);
-    }
-  });
-
   /* ---------- The questions: one tap each, contact details last ---------- */
-  const PRODUCT = {row:'CV Row', grow:'CV Grow', hydro:'CV Hydro'};
-  const CROP = {row:'Row crops', grow:'Specialty crops', hydro:'Hydroponics'};
+  const CROP = {row:'Row crops', field:'Specialty crops, outdoors', house:'Greenhouse', hydro:'Hydroponics'};
+  const PRODUCT = {row:'CV Row', field:'CV Grow', house:'CV Grow', hydro:'CV Hydro'};
+  const same = list => list.map(x => [x, x.replace(' sq ft', '\u00a0sq\u00a0ft')]), FEET = same(['Under 1,000 sq ft', '1,000 to 5,000 sq ft', '5,000 to 20,000 sq ft', '20,000+ sq ft']);
   const ASK = {
     grower: {q:'Are you a grower?', two:true, a:[['yes','Yes'],['no','No']]},
     who:    {q:'What describes you best?', a:[['distributor','Distributor or dealer'],['enthusiast','Interested or learning'],['other','Something else']]},   // the ids are Tilfully's own
-    crop:   {q:'What do you grow?', a:[['row',CROP.row,'Corn, soybeans'],['grow',CROP.grow,'Soil, greenhouse'],['hydro',CROP.hydro,'No soil']]},
-    size:   {q:'How big is your operation?', two:true, a:[['Garden','Garden'],['Under 20 acres','Under 20 acres'],['20 to 100 acres','20 to 100 acres'],['100+ acres','100+ acres']]},
-    system: {q:'How big is your system?', a:[['Home setup','Home setup'],['Small commercial','Small commercial'],['Large commercial','Large commercial']]}
+    crop:   {q:'What do you grow?', two:true, a:[['row','Row crops','Corn, soybeans'],['field','Specialty crops','Outdoors, in soil'],['house','Greenhouse','In soil'],['hydro','Hydroponics','No soil']]},
+    size:   {q:'How much do you grow?', two:true, a:{   // each crop gets its own ranges
+      row: same(['Under 20 acres', '20 to 100 acres', '100 to 500 acres', '500+ acres']),
+      field: same(['Garden', 'Under 20 acres', '20 to 100 acres', '100+ acres']),
+      house: FEET, hydro: FEET}}
   };
   const quiz = $('quiz'), box = $('ask');
   const from = (new URLSearchParams(location.search).get('for') || 'site').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'site';   // ?for=NAME on a link you share shows up on the lead
   let said = {}, past = [], want = {}, pass = null, name = '';
 
-  const step = () => !said.grower ? 'grower' : said.grower === 'no' ? (said.who ? '' : 'who') : !said.crop ? 'crop' : said.crop === 'hydro' ? (said.system ? '' : 'system') : said.size ? '' : 'size';
+  const step = () => !said.grower ? 'grower' : said.grower === 'no' ? (said.who ? '' : 'who') : !said.crop ? 'crop' : said.size ? '' : 'size';
   const LAST = 2;   // after the taps: the name, then a phone or email
 
   const head = (text, focus) => { const h = el('h2', {textContent: text, tabIndex: -1}); if (focus) setTimeout(() => h.focus({preventScroll:true})); return h; };
   const drawBook = () => {
-    quiz.replaceChildren(head('Book a call'), el('p', {textContent: "Free, about 15 minutes. We'll confirm the time with you."}), $('t-contact').content.cloneNode(true));
+    quiz.replaceChildren(head('Book a free call'), el('p', {textContent: "About 15 minutes, no pressure. We'll confirm the time with you."}), $('t-contact').content.cloneNode(true));
     const form = quiz.querySelector('#lead'), extra = $('t-book').content.cloneNode(true), [who, when] = extra.querySelectorAll('fieldset');
     form.prepend(extra.querySelector('#b-name')); $('consent').before(who, when);
     $('send').textContent = 'Request my call'; form.addEventListener('submit', send); consent();
   };
   const draw = focus => {
-    if (want.tag === 'book') return drawBook();
+    if (want.book) return drawBook();
+    if (!box.open) $('also').hidden = !step();   // the last two steps have one button of their own
     const key = step(), taps = said.grower === 'no' ? 2 : 3, total = taps + LAST, left = key === 'grower' ? total - 1 : key === 'crop' ? 3 : key ? 2 : said.name ? 0 : 1;
     const bar = el('div', {className:'bar'}); for (let i = 0; i < total; i++) bar.append(el('i', {className: i < total - left ? 'on' : ''}));
     if (past.length) { const b = el('button', {type:'button', className:'back', textContent:'‹'}); b.setAttribute('aria-label', 'Back'); b.addEventListener('click', () => { delete said[past.pop()]; draw(true); }); bar.prepend(b); }
     const out = [bar];
     if (key) {
       const list = el('div', {className: 'opts' + (ASK[key].two ? ' two-up' : '')});
-      for (const [value, label, more] of ASK[key].a) {
+      for (const [value, label, more] of ASK[key].a[said.crop] || ASK[key].a) {
         const b = el('button', {type:'button'}, label, ...(more ? [el('small', {textContent: more})] : []));
         b.addEventListener('click', () => { said[key] = value; past.push(key); if (LIVE) freshPass().catch(() => {}); draw(true); });
         list.append(b);
@@ -261,12 +254,11 @@
   };
   const reset = () => { said = {}; past = []; want = {}; draw(); };
 
-  /* The buttons around the page open the same questions in a popup, with what we already know filled in */
+  /* Every Book button opens the short booking form in a popup */
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-ask]'); if (!b) return;
     reset();
-    if (b.dataset.what) { said = {grower:'yes', crop: b.dataset.ask.split('-')[0]}; want = {tag: b.dataset.ask, what: b.dataset.what}; }
-    else want = {tag: b.dataset.ask};
+    want = {book: true, tag: b.dataset.ask, what: b.dataset.what || ''};
     if (LIVE) freshPass().catch(() => {});
     $('list').hidden = true; box.classList.remove('wide'); $('pop').append(quiz); draw(); if (!box.open) box.showModal(); box.scrollTop = 0; quiz.querySelector('h2').focus();
   });
@@ -292,9 +284,9 @@
   const deliver = async (F, retry) => {
     await freshPass();
     await wait(Math.max(0, pass.at + 4000 - Date.now()));
-    const book = want.tag === 'book', grower = said.grower === 'yes';
-    const about = [book && 'Asked for a call', book && 'Best time: ' + F.when.value, want.what ? 'Interested in ' + want.what : grower && 'Matched to ' + PRODUCT[said.crop], said.system && 'System size: ' + said.system];
-    const answers = grower ? Object.assign({crops: CROP[said.crop]}, said.size && {acres: said.size}) : {};
+    const book = want.book, grower = said.grower === 'yes';
+    const about = [book && 'Asked for a call', book && 'Best time: ' + F.when.value, want.what ? 'Interested in ' + want.what : grower && 'Matched to ' + PRODUCT[said.crop], grower && /sq ft/.test(said.size) && 'Size: ' + said.size];
+    const answers = grower ? Object.assign({crops: CROP[said.crop]}, !/sq ft/.test(said.size) && {acres: said.size}) : {};
     const r = await fetch(TILFULLY + '/api/lead-form/submit', {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({
       l: LINK, key: pass.key, issued: pass.issued, ticket: pass.ticket, src: from + '-' + (want.tag || 'quiz-' + (said.crop || said.who)), category: book ? F.who.value : grower ? 'farmer' : said.who,
       name: book ? F.name.value.trim() : said.name, phone: F.phone.value.trim(), email: F.email.value.trim(), message: about.filter(Boolean).join('. '),
