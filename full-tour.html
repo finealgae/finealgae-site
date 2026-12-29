@@ -380,7 +380,7 @@
 
 <header class="nav">
   <a class="logo" href="#top"><i></i>Fine Algae</a>
-  <div class="navr"><a class="tel" href="tel:+16029356424">602-935-6424</a><a class="btn btn-primary" href="#" data-open="book">Book a call</a><button class="menu-btn" id="menu-btn" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div>
+  <div class="navr"><a class="tel" href="tel:+15188518955">518-851-8955</a><a class="btn btn-primary" href="#" data-open="book">Book a call</a><button class="menu-btn" id="menu-btn" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div>
 </header>
 <div class="drawer-bg" id="drawer"><nav class="drawer" aria-label="Menu">
   <button class="x" type="button" data-dclose aria-label="Close menu">×</button>
@@ -394,7 +394,7 @@
   <a href="scenarios.html#lockout">Fed, but hungry</a>
   <a href="scenarios.html#transplant">Transplant shock</a>
   <a href="scenarios.html#hydro">A hydroponic root zone</a>
-  <a href="tel:+16029356424">Call 602-935-6424</a>
+  <a href="tel:+15188518955">Call 518-851-8955</a>
   <a class="btn btn-primary" href="#" data-open="book">Book a call</a>
 </nav></div>
 
@@ -665,7 +665,7 @@
         <a class="btn btn-primary" href="#" data-open="book">Book my free call</a>
         <a class="btn btn-ghost" href="#" data-open="question">Ask a question first</a>
       </div>
-      <p class="callus">Or call <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
+      <p class="callus">Or call <a class="tel" href="tel:+15188518955">518-851-8955</a></p>
     </div>
   </section>
 </div>
@@ -673,7 +673,7 @@
 
 <footer>
   <div class="wrap">
-    <p class="callus">Fine Algae · <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
+    <p class="callus">Fine Algae · <a class="tel" href="tel:+15188518955">518-851-8955</a></p>
     <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product.</p>
     <p>The animations on this page are illustrations, not microscope footage, and are not to scale.</p>
     <p>© <span id="yr"></span> Fine Algae · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
@@ -893,7 +893,7 @@ const lead={source:'chat'};let step='start';
 function say(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
 function chips(opts){const c=document.createElement('div');c.className='qchips';opts.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{c.remove();say(label,'me');fn();};c.appendChild(b);});msgs.appendChild(c);msgs.scrollTop=msgs.scrollHeight;}
 const prompts={question:'Sure. What would you like to know?',name:"What's your name?",email:'Thanks. Your email?',phone:'And the best phone number to reach you?',crop:'Last one: what do you grow, and roughly how many acres?'};
-function handoff(){step=null;say('The fastest way to reach us is a short form. A person on the team reads every one. You can also call 602-935-6424.');chips([['Open the form',()=>window.open(leadForm('chat'),'_blank','noopener')]]);}
+function handoff(){step=null;say('The fastest way to reach us is a short form. A person on the team reads every one. You can also call 518-851-8955.');chips([['Open the form',()=>window.open(leadForm('chat'),'_blank','noopener')]]);}
 function ask(s){if(s==='name'||s==='question'){handoff();return;}step=s;say(prompts[s]);chatIn.focus();}
 function start(){
   say("Hi, I'm the Fine Algae assistant. How can I help?");
