@@ -3,1061 +3,179 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#020806">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Fine Algae">
+<title>Fine Algae</title>
+<meta name="claude:search" content="Landing page for Fine Algae, a microalgae biostimulant for farms and hydroponic growers. A visitor watches a short video, picks a product and size to ask about, or books a call. Dark green with a mint product section.">
+<meta name="description" content="Pure CV is an OMRI Listed microalgae biostimulant that runs through the irrigation you already have. Book a call with Fine Algae.">
+<meta name="theme-color" content="#0a2417">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
-<link rel="preload" as="image" type="image/webp" href="hero/d-hero.webp" media="(min-aspect-ratio:9/10)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="hero/m-hero.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
-<title>Fine Algae | The science of microalgae, from leaf to rhizosphere</title>
-<meta name="description" content="Scroll from the leaf down into the rhizosphere and see what freshwater microalgae biostimulants do at every level of the plant. Book a call with Fine Algae.">
 <style>
-  :root{
-    --bg:#020806; --ink:#eaf7ee; --muted:#9db8a6; --green:#a9d3c1; --cyan:#6fd3ff; --amber:#ffc46b;
-    --line:rgba(255,255,255,.1); --glass:rgba(4,18,13,.62);
-    --display:"Segoe UI Variable Display","SF Pro Display","Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
-    --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,Menlo,monospace;
-  }
-  *{box-sizing:border-box}
+  :root{--deep:#0a2417;--ink:#0d2318;--mint:#a9d3c1;--cream:#f5efe4;--soft:#c5d8cd}
+  *{box-sizing:border-box;min-width:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{overscroll-behavior-y:none}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:var(--green)}
-  #world,#macro{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
-  #macro{opacity:0;transition:opacity .7s}#macro.in{opacity:1}
-  .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.3) 100%)}
+  body{margin:0;color-scheme:dark;background:var(--deep);color:#fff;font:17px/1.5 "Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  h1,h2,p,ul,fieldset{margin:0;padding:0;border:0}
+  h1,h2{line-height:1.05;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+  a{color:inherit}
+  .in{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
+  .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+  .btn.dark{background:var(--ink);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  :focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .shop :focus-visible{outline-color:var(--ink)}
 
-  /* Nav */
-  header.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:linear-gradient(rgba(2,8,6,.75),transparent)}
-  .logo{font-weight:700;font-size:1.1rem;letter-spacing:.3px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px}
-  .logo i{width:24px;height:24px;flex:none;border-radius:62% 38% 54% 46%/44% 60% 40% 56%;transform:rotate(-8deg);background:radial-gradient(ellipse 60% 45% at 62% 68%,rgba(190,255,170,.35),transparent 70%),radial-gradient(ellipse 40% 30% at 30% 30%,rgba(255,255,255,.55),transparent 75%),conic-gradient(from 40deg at 45% 45%,#4ade80,#16a34a,#34d399,#15803d,#22c55e,#4ade80);box-shadow:0 0 12px rgba(34,197,94,.45),inset -2px -3px 6px rgba(5,60,25,.45),inset 1px 1px 2px rgba(255,255,255,.35)}
-  .btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:650;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:650;transition:transform .15s,box-shadow .15s}
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{background:var(--green);color:#12211b;box-shadow:0 0 28px rgba(169,211,193,.35)}
-  .btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line)}
-  header.nav .btn{padding:9px 18px;font-size:.95rem}
+  header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
+  .logo img{width:30px;height:30px;border-radius:8px}
+  .tel{font-weight:650;text-decoration:none;padding:10px 0}
 
-  /* Depth gauge */
-  .depth{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:15;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;transition:opacity .4s}
-  .depth ol{list-style:none;margin:0;padding:0;border-right:1px solid var(--line)}
-  .depth li{padding:7px 14px 7px 0;color:rgba(255,255,255,.35);text-align:right;position:relative;transition:color .3s}
-  .depth li::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .3s}
-  .depth li.on{color:var(--green)}
-  .depth li.on::after{background:var(--green);box-shadow:0 0 12px var(--green);transform:scale(1.4)}
-  .readout{margin-top:14px;text-align:right;color:var(--muted);padding-right:14px}
-  .readout b{display:block;color:var(--ink);font-size:.95rem;font-weight:500}
-  @media (max-width:820px){.depth{display:none}}
+  .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center;padding-block:clamp(16px,4vh,52px) clamp(36px,7vh,76px)}
+  h1{font-size:clamp(38px,4.5vw,62px)}
+  .hero p{color:var(--soft);font-size:18px;margin-top:18px;max-width:34em}
+  .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero .hint{font-size:15px;margin-top:14px}
+  video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#06170e}
 
-  /* Journey */
-  #journey{position:relative;z-index:5}
-  .scene{position:relative;height:150vh}
-  .scene.hero{height:140vh}
-  .stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:0 6vw;pointer-events:none}
-  .stick.right{justify-content:flex-end;padding-right:max(6vw,210px)}
-  .card{pointer-events:auto;max-width:460px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:30px 32px;will-change:opacity,transform}
-  .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);display:flex;gap:10px;align-items:center}
-  .tag::before{content:"";width:24px;height:1px;background:var(--green)}
-  .card h2{font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.15;margin:12px 0 12px;letter-spacing:-.01em}
-  .card p{margin:0 0 12px;color:#cfe3d5}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .chips span{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
-  .chips span b{color:var(--ink);font-weight:500}
-  .heroBox{pointer-events:auto;max-width:720px;will-change:opacity,transform}
-  .heroBox h1{font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:1.04;letter-spacing:-.025em;margin:18px 0 20px}
-  .grad{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:1rem;color:#b9d0c0;max-width:30em;margin:0 0 22px}.heroBox .tag{font-size:.66rem;letter-spacing:.12em}@media (max-width:820px){.heroBox h1{font-size:2.05rem;margin:12px 0 14px}.lead{font-size:.95rem}}
-  .ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .geo{font-family:var(--mono);font-size:.82rem;color:var(--amber);border-left:2px solid var(--amber);padding:2px 0 2px 12px;margin:-10px 0 26px;max-width:40em}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media (max-width:760px){.two{grid-template-columns:1fr}}
-  .chain{list-style:none;margin:14px 0 0;padding:0}
-  .chain li{position:relative;padding:0 0 16px 26px;color:#cfe3d5}
-  .chain li::before{content:"";position:absolute;left:5px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--green)}
-  .chain li::after{content:"";position:absolute;left:8px;top:20px;bottom:-6px;width:1px;background:var(--line)}
-  .chain li:last-child::after{display:none}
-  .chain li b{color:var(--ink)}
-  .aminos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  .amino{background:#04110c;padding:22px 24px}
-  .amino h3{margin:0 0 4px;font-size:1.05rem}
-  .amino h3 span{font-family:var(--mono);font-size:.7rem;color:var(--green);letter-spacing:.1em;margin-left:8px;text-transform:uppercase}
-  .amino p{margin:0;color:var(--muted);font-size:.93rem}
-  .pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-  .pain{border-left:2px solid var(--amber);padding:4px 0 4px 18px}
-  .pain summary{font-weight:650;font-size:1.08rem;margin:0 0 6px;list-style:none;cursor:pointer}.pain summary::-webkit-details-marker{display:none}
-  @media (max-width:720px){#pains .sub{display:none}.pains{gap:0}.pain{border-left:0;border-bottom:1px solid var(--line);padding:0}.pain summary{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;margin:0;font-size:1rem;min-height:44px}.pain summary::after{content:'+';color:var(--amber);font-size:1.4rem;line-height:1;flex:none}.pain[open] summary::after{content:'–'}.pain p{padding:0 0 16px}}
-  .pain p{margin:0;color:var(--muted);font-size:.95rem}
-  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
-  .scrollcue::after{content:"";display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--green),transparent);animation:cue 1.8s infinite}
-  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-  @media (max-width:720px){
-    .stick,.stick.right{align-items:flex-end;padding:0 14px 18px;justify-content:center}
-    .scene.hero .stick{align-items:center}
-    .card{padding:20px 20px;max-width:none}
-    .card p{font-size:.95rem}
-  }
+  .shop{background:var(--mint);color:var(--ink)}
+  .shop .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);padding-block:clamp(40px,7vh,72px)}
+  h2{font-size:clamp(30px,3.2vw,42px)}
+  .why{list-style:none;margin-top:24px;display:grid;gap:16px}
+  .why b{display:block}
+  .pick{background:#fff;border-radius:18px;padding:clamp(20px,2.6vw,34px);display:grid;gap:22px;color-scheme:light}
+  legend{font-weight:700;padding:0;margin-bottom:10px}
+  .opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .opts label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #b9cdc2;font-weight:650;line-height:1.3;cursor:pointer}
+  .opts small{font-weight:450;font-size:14.5px;color:#41574b}
+  .five label{text-align:center;padding-inline:6px}
+  .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+  .opts label:has(:checked){background:var(--ink);color:#fff;box-shadow:none}
+  .opts label:has(:checked) small{color:var(--soft)}
+  .opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+  .pick .fine{font-size:15px;color:#41574b;margin-top:-10px}
 
-  /* Solid sections */
-  .solid{position:relative;z-index:6;background:var(--bg)}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-  .solid section{padding:96px 0;border-top:1px solid var(--line)}
-  .solid h2{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.12;letter-spacing:-.02em;margin:12px 0 10px}
-  .sub{color:var(--muted);max-width:44em;margin:0 0 44px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  .stat{background:#04110c;padding:30px 26px}
-  .num{font-size:clamp(2.4rem,4.4vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--green);font-variant-numeric:tabular-nums}
-  .num small{font-size:.45em;color:var(--ink);font-weight:500;margin-left:4px}
-  .stat h3{margin:14px 0 6px;font-size:1.02rem}
-  .stat p{margin:0;color:var(--muted);font-size:.92rem}
-  .note{font-size:.82rem;color:var(--muted);margin-top:18px;max-width:60em}
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-  .tile{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(169,211,193,.05),transparent)}
-  .tile h3{margin:8px 0 8px;font-size:1.15rem}
-  .tile p{margin:0;color:var(--muted)}
-  .k{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--green);text-transform:uppercase}
-  .sizes{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .sizes span{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:8px;padding:3px 10px;color:var(--muted)}
-  .cta{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(169,211,193,.16),transparent 60%)}
-  .cta .sub{margin:0 auto 32px}
-  .cta .ctas{justify-content:center}
-  footer{position:relative;z-index:6;background:#010504;border-top:1px solid var(--line);color:var(--muted);padding:40px 0;font-size:.85rem}
-  footer p{margin:0 0 10px;max-width:70em}
-  footer a{color:var(--ink)}
-  .todo{background:rgba(255,196,107,.14);border:1px dashed var(--amber);color:var(--amber);border-radius:6px;padding:1px 7px;font-size:.8rem}
+  footer{font-size:14px;color:var(--soft)}
+  footer .in{padding-block:32px 40px;display:grid;gap:10px}
+  footer p{max-width:100ch}
+  .bar{display:none}
 
-  /* Text layer: every card sits fixed and vertically centred, and only fades in and out */
-  .cards{position:fixed;inset:0;z-index:5;pointer-events:none}
-  .slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding:calc(84px + env(safe-area-inset-top)) 6vw calc(40px + env(safe-area-inset-bottom));opacity:0}
-  .slot.right{justify-content:flex-end;padding-right:max(6vw,210px)}
-  .slot .card,.slot .heroBox{max-height:100%;overflow-y:auto;scrollbar-width:thin}
-  .tail{height:45vh}
-  @media (max-width:820px){.slot,.slot.right{justify-content:center;padding:calc(76px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom))}}
-  /* Top menu */
-  .navr{display:flex;align-items:center;gap:10px}
-  .menu-btn{width:40px;height:44px;flex:none;border:0;background:none;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;cursor:pointer;padding:0 4px;opacity:.85}.menu-btn i:nth-child(2){width:12px!important}
-  .menu-btn i{display:block;width:18px;height:1.5px;background:var(--ink);border-radius:2px}
-  .drawer-bg{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.6);display:none}
-  .drawer-bg.open{display:block}
-  .drawer{position:absolute;top:0;right:0;bottom:0;width:min(320px,86vw);background:#06140f;border-left:1px solid var(--line);padding:calc(64px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
-  .drawer a:not(.btn){color:var(--ink);text-decoration:none;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600}
-  .drawer span{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:22px 0 4px}
-  .drawer .btn{margin-top:24px;text-align:center}
-  .drawer .x{top:calc(14px + env(safe-area-inset-top));right:18px;font-size:30px}
-
-  /* Step buttons on each level */
-  .stepnav{display:flex;gap:10px;justify-content:space-between;margin-top:18px}
-  .stepnav button{font:inherit;font-weight:650;font-size:.92rem;min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line)}
-  .stepnav button.next{background:var(--green);color:#12211b;border-color:var(--green);flex:1;max-width:260px}
-  /* Phone safe areas (notch, home bar), also used when saved to the home screen */
-  header.nav{padding-top:calc(16px + env(safe-area-inset-top));padding-left:calc(28px + env(safe-area-inset-left));padding-right:calc(28px + env(safe-area-inset-right))}
-  .chat-btn{bottom:calc(20px + env(safe-area-inset-bottom))}
-  .chat{bottom:calc(82px + env(safe-area-inset-bottom))}
-  footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
-  .modal-bg{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
-  @media (max-width:720px){
-    .stick,.stick.right{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-    .card{max-height:calc(100vh - 170px - env(safe-area-inset-top));overflow-y:auto}
-    .card h2{font-size:1.35rem;margin:8px 0}
-    .chips{display:none}
-  }
-
-  /* Details tabs: one panel at a time */
-  .solid{display:flex;flex-direction:column}
-  #pains{order:1}#scenarios{order:2}#details{order:3;padding-bottom:0}.tabbed{order:4;display:none;border-top:0!important;padding-top:40px!important}.tabbed.on{display:block}#contact{order:5}
-  .dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-  .dtabs button{font:inherit;font-weight:600;font-size:.92rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
-  .dtabs button:hover{color:var(--ink)}
-  .dtabs button.on{color:#12211b;background:var(--green);border-color:var(--green)}
-
-  /* Glossary */
-  .term{font:inherit;font-weight:600;color:#e3efe9;background:none;border:0;border-bottom:1px dotted var(--green);padding:0;cursor:help}
-  .term:hover,.term:focus-visible{color:var(--green);outline:none}
-  .tip{position:fixed;z-index:60;width:300px;max-width:calc(100vw - 20px);background:#0a1f17;border:1px solid rgba(169,211,193,.5);border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.5;color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.6);display:none}
-  .tip b{display:block;color:var(--green);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-  .hint{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:14px}
-  .hint i{font-style:normal;border-bottom:1px dotted var(--green);color:#e3efe9}
-  .scen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-  .scen a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;background:linear-gradient(180deg,rgba(255,196,107,.06),transparent);transition:border-color .2s,transform .2s}
-  .scen a:hover{border-color:var(--green);transform:translateY(-2px)}
-  .scen a span{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
-  .scen a h3{margin:6px 0 4px;font-size:1.05rem}
-  .scen a p{margin:0;color:var(--muted);font-size:.88rem}
-
-  /* Lead popup */
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-  .modal-bg.open{display:flex}
-  .modal{background:#06140f;border:1px solid var(--line);border-radius:20px;max-width:440px;width:100%;padding:30px;position:relative;box-shadow:0 30px 90px rgba(0,0,0,.6)}
-  .modal h3{margin:0 0 4px;font-size:1.4rem}
-  .m-sub{margin:0 0 18px;color:var(--muted)}
-  .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--muted)}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px;color:var(--muted)}
-  .field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#020a07;color:var(--ink)}
-  .field input:focus,.field textarea:focus{outline:2px solid var(--green);border-color:transparent}
-  .modal .btn{width:100%;text-align:center;font-size:1rem}
-  .fine{font-size:.78rem;color:var(--muted);margin:10px 0 0}
-
-  /* Chat */
-  .chat-btn{position:fixed;right:20px;bottom:20px;z-index:40;background:#06140f;color:var(--ink);border:1px solid rgba(169,211,193,.5);border-radius:999px;padding:13px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 30px rgba(169,211,193,.25)}
-  .chat{position:fixed;right:20px;bottom:82px;z-index:41;width:340px;max-width:calc(100vw - 40px);height:460px;max-height:calc(100vh - 120px);background:#06140f;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 70px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden}
-  .chat.open{display:flex}
-  .chat-head{padding:14px 16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-  .chat-head small{display:block;font-weight:400;color:var(--muted)}
-  .chat-head button{background:none;border:0;color:var(--ink);font-size:22px;cursor:pointer}
-  .msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-  .msg{max-width:84%;padding:9px 12px;border-radius:14px;font-size:.93rem}
-  .msg.bot{background:rgba(255,255,255,.06);align-self:flex-start;border-bottom-left-radius:4px}
-  .msg.me{background:var(--green);color:#12211b;align-self:flex-end;border-bottom-right-radius:4px}
-  .qchips{display:flex;flex-wrap:wrap;gap:6px}
-  .qchips button{border:1px solid rgba(169,211,193,.5);background:none;color:var(--green);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.86rem}
-  .chat form{display:flex;border-top:1px solid var(--line)}
-  .chat input{flex:1;border:0;padding:14px;font:inherit;background:none;color:var(--ink)}
-  .chat input:focus{outline:none}
-  .chat form button{border:0;background:none;color:var(--green);font-weight:700;padding:0 16px;cursor:pointer}
-  .key{position:fixed;z-index:4;right:24px;bottom:24px;display:flex;flex-direction:column;gap:6px;background:rgba(2,10,7,.72);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:var(--mono);font-size:.72rem;color:#cfe3d5;pointer-events:none}
-  .key:empty{display:none}
-  .key span{display:flex;align-items:center;gap:8px;white-space:nowrap}
-  .key i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--c);box-shadow:0 0 8px var(--c)}
-  .key i.sq{border-radius:2px}.key i.rod{width:14px;height:6px;border-radius:3px}.key i.ring{background:none;border:1.5px solid var(--c)}
-  @media (max-width:820px){.key{left:10px;right:10px;bottom:auto;top:calc(68px + env(safe-area-inset-top));flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:6px 10px;font-size:.64rem;border-radius:10px}}
-  /* Typography: serif headlines, balanced line breaks, italics for emphasis in place of gradient text */
-  :root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Hoefler Text",Georgia,serif}
-  body{font-kerning:normal;font-feature-settings:"kern","liga"}
-  h1,h2,h3,.pain summary{font-family:var(--serif);font-weight:600;letter-spacing:-.008em;text-wrap:balance}
-  .heroBox h1{font-weight:500;line-height:1.08;letter-spacing:-.015em}
-  .card h2{line-height:1.18}
-  p,li{text-wrap:pretty}
-  .grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:var(--green)!important;font-style:italic}
-  .tag{letter-spacing:.09em}
-  .fact b{letter-spacing:.08em}
-  .logo,header.nav .btn{white-space:nowrap}
-  @media (max-width:380px){header.nav{padding-left:14px!important;padding-right:10px!important}header.nav .btn{padding:8px 13px;font-size:.85rem}.logo{font-size:1rem;gap:7px}}
-  /* colour key: floating beside the picture again, but quiet (no box, no glow) */
-  .key{background:rgba(2,10,7,.5);border:0;border-radius:8px;padding:6px 10px;gap:4px;font-size:.64rem;color:rgba(220,235,225,.85)}
-  .key i{width:7px;height:7px;box-shadow:none;opacity:.9}.key i.rod{width:11px;height:4px}
-  @media (max-width:820px){.key{gap:3px 12px;font-size:.6rem}}
-  /* colour key: one readable bar along the bottom of the screen, same on every step */
-  .key{left:50%;right:auto;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 20px;background:rgba(2,10,7,.88);border:1px solid var(--line);border-radius:12px;padding:10px 18px;font-size:.86rem;color:#fff}
-  .key i{width:11px;height:11px;opacity:1}.key i.rod{width:16px;height:6px}
-  .slot{padding-bottom:calc(74px + env(safe-area-inset-bottom))}  @media (max-width:820px){.key{left:10px;right:10px;transform:none;width:auto;max-width:none;bottom:calc(84px + env(safe-area-inset-bottom));gap:4px 14px;padding:8px 10px;font-size:.76rem}.slot,.slot.right{padding-bottom:calc(84px + env(safe-area-inset-bottom))}body:has(.key:not(:empty)) .slot{padding-bottom:calc(136px + env(safe-area-inset-bottom))}}
-  /* each label gets its own bubble; no bar across the screen */
-  .key,.key:not(:empty){background:none!important;border:0!important;padding:0!important;gap:6px 8px!important}
-  .key span{background:rgba(2,10,7,.88);border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
-  /* ===== De-templating pass ===== */
-  /* 3. One flat green, no halos. Amber is for warnings only. */
-  .btn-primary,.stepnav button.next,.logo i,.key i,.acts li::after,.acts li.on::after,.dtabs button.on,.tabs button.on,.menu-btn{box-shadow:none!important}
-  .fact{border-left:2px solid rgba(234,247,238,.5);background:rgba(255,255,255,.05);color:#dfece3}
-  .fact b{color:var(--ink)}
-  .geo{color:#cfe3d5!important;border-color:var(--green)!important}
-  .cta,.solid section{background:none!important}
-  /* 2. Sections stop mirroring each other: left-aligned, different widths, one runs edge to edge. */
-  .solid section{text-align:left!important}
-  .solid h2{max-width:15em}
-  .solid .sub{margin-left:0!important;margin-right:0!important;max-width:36em}
-  .cta .ctas,.solid .ctas,.solid .more{justify-content:flex-start!important}
-  .solid .tag{justify-content:flex-start!important}
-  @media (min-width:900px){
-    #pains .wrap{max-width:900px;margin-left:max(24px,8vw)}
-    #scenarios .wrap{max-width:none;padding:0 max(24px,4vw)}
-    #contact .wrap,.solid>section:last-of-type .wrap{max-width:820px;margin-left:max(24px,18vw)}
-    .field{margin-left:0!important}
-  }
-  /* 5. The trial numbers are the design: big plain figures, one line of source under each. */
-  .stats{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px 64px;background:none;border:0;border-radius:0;overflow:visible}
-  .stat{background:none;padding:18px 0 0;border-top:1px solid rgba(234,247,238,.35)}
-  .num{font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,9vw,7.5rem);letter-spacing:-.03em;color:var(--ink)}
-  .num small{font-size:.32em;font-style:italic;color:var(--green)}
-  .stat h3{font-family:inherit;font-weight:650;font-size:1rem;margin:10px 0 4px}
-  .stat p{font-size:.88rem;max-width:30em}
-  .key{z-index:7}
-  @media (max-width:820px){.key{font-size:.74rem!important;gap:4px 6px!important}.key span{padding:3px 9px!important}.card .stepnav{position:sticky;bottom:-18px;background:rgba(6,20,15,.96);padding:8px 0 10px;margin-top:10px}}
-  .key .term{pointer-events:auto;font:inherit;font-weight:inherit;color:#fff;background:none;border:0;border-bottom:1px dotted var(--green);padding:0;cursor:help}
-  .tel{color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap}
-  .nav .tel{font-size:.95rem;margin-right:14px}
-  .tel:hover{color:var(--green)}
-  .callus{margin:22px 0 0;color:var(--muted)}
-  footer .callus{margin:0 0 14px;color:var(--ink)}
-  @media (max-width:820px){.nav .tel{display:none}}
-  /* Calmer first screen */
-  .heroBox .tag::before{display:none}
-  .heroBox h1{font-weight:700!important;font-size:clamp(2.7rem,6.4vw,5.2rem)!important;line-height:1.03!important;letter-spacing:-.022em!important;margin:16px 0 22px!important}
-  .heroBox .geo{font-family:inherit!important;font-size:1.12rem!important;line-height:1.45;border:0!important;padding:0!important;margin:0 0 28px!important;max-width:30em;color:#d6e8db!important}
-  .heroBox .start{background:var(--green);color:#12211b;border-color:var(--green);font-size:1.02rem;padding:14px 26px}
-  .chat-btn{width:46px;height:46px;padding:0!important;display:grid;place-items:center;border-color:rgba(234,247,238,.22)!important;background:rgba(6,20,15,.72)!important;color:#cfe3d5!important;opacity:.85}
-  .chat-btn:hover{opacity:1;border-color:var(--green)!important}
-  @media (max-width:820px){.heroBox h1{font-size:2.6rem!important;margin:10px 0 16px!important}.heroBox .geo{font-size:1.02rem!important;margin-bottom:22px!important}}
-  /* Slides: one idea at a time, swipe or tap Next */
-  .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -6px}
-  .slides::-webkit-scrollbar{display:none}
-  .slide{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:0 6px;scroll-snap-align:start;scroll-snap-stop:always}
-  .slide>p{font-size:1.14rem!important;line-height:1.5;margin:0!important;color:#e3f0e7!important}
-  .slide .chips{margin-top:14px}
-  .slide .fact{margin:0!important;font-size:1.05rem!important;line-height:1.5}
-  .dots{display:flex;gap:6px;margin:16px 0 0}
-  .dots button{flex:0 0 26px;height:16px;padding:6px 0;border:0;background:rgba(234,247,238,.24);background-clip:content-box;cursor:pointer;border-radius:2px}
-  .dots button.on{background-color:var(--green)}
-  @media (max-width:820px){.slide>p{font-size:1.1rem!important}.card h2{font-size:1.5rem!important}}
-  /* Bigger, cleaner text */
-  @media (min-width:821px){.card{max-width:560px!important;padding:34px 38px!important}.card h2{font-size:clamp(2rem,3vw,2.7rem)!important}.slide>p,.card>p{font-size:1.34rem!important;line-height:1.48!important}.slide .fact{font-size:1.2rem!important}}
-  @media (max-width:820px){.slide>p,.card>p{font-size:1.16rem!important;line-height:1.48!important}.card h2{font-size:1.6rem!important}.card{padding:22px 20px!important}}
-  /* Quiet controls: no words, no box */
-  .card .stepnav{position:static!important;background:none!important;padding:0!important;margin-top:18px!important;justify-content:flex-end!important;align-items:center;gap:8px!important}
-  .card .stepnav .count{display:none}
-  .card .stepnav .dots{margin:0 auto 0 0}
-  .card .stepnav>button{width:44px;height:44px;min-height:0;padding:0!important;flex:none!important;max-width:none!important;font-size:0!important;border-radius:50%;background:rgba(255,255,255,.07)!important;border:1px solid rgba(234,247,238,.2)!important;color:var(--ink)!important;display:grid;place-items:center}
-  .card .stepnav>button::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:-3px}
-  .card .stepnav>button:not(.next)::before{transform:rotate(135deg);margin-left:3px}
-  .card .stepnav>button.next{background:var(--green)!important;color:#12211b!important;border-color:var(--green)!important}
-  /* Colour key: one quiet label at a time */
-  .key{background:none!important;border:0!important;padding:0!important;display:grid!important;place-items:center;pointer-events:none!important}
-  .key span{grid-area:1/1;opacity:0;transition:opacity .7s;background:rgba(2,10,7,.5)!important;border:0!important;padding:4px 12px!important;font-size:.72rem!important;color:rgba(234,247,238,.82)!important}
-  .key span.on{opacity:1}
-  .key .term{border-bottom:0!important;cursor:default!important;pointer-events:none!important;color:inherit!important}
-  .snd{width:34px;height:44px;flex:none;border:0;background:none;color:var(--ink);opacity:.7;cursor:pointer;padding:0;display:grid;place-items:center}
-  .snd:hover{opacity:1}.snd.off{opacity:.38}.snd.off .wave{display:none}
-  .card .stepnav .dots button{min-height:0!important;width:auto!important;height:16px!important;flex:0 0 24px!important;padding:6px 0!important;border:0!important;border-radius:2px!important;font-size:0!important;background:rgba(234,247,238,.24)!important;background-clip:content-box!important}
-  .card .stepnav .dots button.on{background-color:var(--green)!important}
-  .card .stepnav>button{position:relative;display:block!important;line-height:0}
-  .card .stepnav>button::before{position:absolute;left:50%;top:50%;margin:0!important;transform:translate(-70%,-50%) rotate(-45deg)!important}
-  .card .stepnav>button:not(.next)::before{transform:translate(-30%,-50%) rotate(135deg)!important}
-  .slides{align-items:flex-start;transition:height .35s ease}
-  @media (min-width:821px){.card{padding:28px 32px!important}.card .stepnav{margin-top:14px!important}}
-  /* First screen: plain, high-contrast type */
-  .heroBox h1{font-family:var(--display)!important;font-weight:750!important;letter-spacing:-.03em!important;line-height:1.06!important;color:#fff!important;text-shadow:0 2px 24px rgba(2,12,8,.75)}
-  .heroBox h1 .grad{font-style:normal!important;color:#a9d3c1!important}
-  .heroBox .tag{font-size:.78rem!important;letter-spacing:.1em!important;color:#c3e2d5!important;text-shadow:0 1px 10px rgba(2,12,8,.9)}
-  .heroBox .geo,.heroBox .lead{color:#f1f8f3!important;font-weight:500;text-shadow:0 1px 14px rgba(2,12,8,.9)}
-  @media (min-width:821px){.heroBox{position:relative}.heroBox::before{content:"";position:absolute;inset:-60px -140px -60px -6vw;z-index:-1;background:radial-gradient(ellipse at 30% 50%,rgba(2,14,9,.72),rgba(2,14,9,.35) 55%,transparent 75%);pointer-events:none}}
-  @media (max-width:820px){.heroBox{position:relative}.heroBox::before{content:"";position:absolute;inset:-40px -24px;z-index:-1;background:radial-gradient(ellipse at 50% 50%,rgba(2,14,9,.74),rgba(2,14,9,.4) 60%,transparent 82%);pointer-events:none}.heroBox h1{font-size:2.45rem!important}}
-  .heroBox::before{display:none!important}
-  .heroBox h1{text-shadow:0 2px 6px rgba(2,12,8,.7),0 0 40px rgba(2,12,8,.85)!important}
-  /* labels: bottom centre on phones, level with the chat button; desktop keeps its bottom-centre bar */
-  @media (max-width:820px){.key{left:0!important;right:0!important;margin:0 auto!important;bottom:calc(30px + env(safe-area-inset-bottom))!important;top:auto!important;transform:none!important;width:max-content!important;max-width:calc(100vw - 150px)!important;justify-items:center!important}}
-  .gl{color:rgba(234,247,238,.68);font-size:.92em}
-  /* text stays white and grey; green is for buttons only */
-  .heroBox h1 .grad,.grad{color:#fff!important;-webkit-text-fill-color:#fff!important}
-  .heroBox h1 .grad{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.07em;text-underline-offset:.14em}
-  .tag,.heroBox .tag,.card .tag{color:rgba(234,247,238,.72)!important}
-  .tag::before{background:rgba(234,247,238,.4)!important}
-  .card p a[data-open]{color:#fff!important;text-decoration:underline;text-underline-offset:.18em}
-  .simlink{display:block;width:fit-content;margin:14px auto 0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
-  /* first screen: one leaf, one headline, one button */
-  a[href="lettuce.html"]{display:none!important}
-  .slot:has(.heroBox) .heroBox .start{font-size:1.1rem;font-weight:700;padding:17px 32px}
   @media (max-width:820px){
-  .slot:has(.heroBox){align-items:center;justify-content:flex-start;padding:env(safe-area-inset-top) 22px env(safe-area-inset-bottom)}
-  .slot:has(.heroBox) .heroBox{width:100%;text-align:left}
-  .slot:has(.heroBox) .heroBox h1{font-size:clamp(2.7rem,13vw,3.7rem)!important;line-height:1.02!important;font-weight:800!important;margin:14px 0 24px!important}
-  .slot:has(.heroBox) .heroBox .tag{font-size:.7rem!important}
-  .slot:has(.heroBox) .ctas{display:block}
-  .slot:has(.heroBox) .ctas .start{display:block;width:100%;box-sizing:border-box;text-align:center}
-  .slot:has(.heroBox) .scrollcue{display:none}
-  body.at-hero .chat-btn{display:none}
+    .hero .in,.shop .in{grid-template-columns:minmax(0,1fr)}
+    .hero .in{padding-top:12px}
+    .shop .in>div{display:contents}.why{order:2;margin-top:0}
+    .go .btn{flex:1 1 100%}
+    .opts.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .five label:last-child{grid-column:1/-1}
+    .bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--deep);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+    .bar.on{transform:none;visibility:visible}
+    .bar .btn{flex:1;min-height:50px;padding-inline:12px}
+    footer .in{padding-bottom:100px}
   }
-  .slot:has(.heroBox) .heroBox{max-width:860px}
-  .slot:has(.heroBox) .heroBox h1{font-size:clamp(3.4rem,8.2vw,7.4rem)!important;line-height:.98!important;font-weight:800!important;letter-spacing:-.04em!important}
-  .slot:has(.heroBox) .heroBox h1 .grad{display:block;color:#a9d3c1!important;-webkit-text-fill-color:#a9d3c1!important;text-decoration:none!important}
-  @media (max-width:820px){.slot:has(.heroBox) .heroBox h1{font-size:clamp(2.9rem,13.7vw,4.4rem)!important;line-height:.97!important}}
-  @media (max-height:700px){.slot:has(.heroBox) .heroBox h1{font-size:clamp(2.6rem,min(8.2vw,10.5vh),5rem)!important;margin:10px 0 18px!important}}
-  @media (max-width:820px){.cards .slot:not(:has(.heroBox)){align-items:center;padding-top:calc(84px + env(safe-area-inset-top))!important;padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}.cards .slot .card{margin-top:0!important;margin-bottom:0!important}}
-  @media (max-width:820px){.slot:has(.heroBox) .ctas .start{display:inline-block;width:auto;font-size:1rem!important;padding:12px 26px!important}}
-  p[data-sum]::after{content:"Scroll for the next step, or use the arrow for the detail.";display:block;margin-top:14px;font:400 .68rem var(--mono);letter-spacing:.04em;line-height:1.5;color:rgba(234,247,238,.5)}
-  p[data-sum="6"]::after{content:"That is the whole story in six steps. Use the arrow for the detail."}
-  /* the depth gauge now sits over photographs */
-  .depth li,.readout,.readout span{color:rgba(255,255,255,.86);text-shadow:0 0 3px #02100a,0 1px 8px #02100a,0 0 16px #02100a}.depth li.on{color:#c3e2d5}
+  /* phones held upright get the vertical video (same test as in the script) */
+  @media (max-width:600px){video{aspect-ratio:9/16;max-height:78vh;max-height:78svh}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
-<link rel="stylesheet" href="live.css">
 </head>
 <body>
+<header><div class="in">
+  <a class="logo" href="/"><img src="icon-180.png" alt="">Fine Algae</a>
+  <a class="tel" href="tel:+16029356424">602-935-6424</a>
+</div></header>
 
-<canvas id="macro" aria-hidden="true"></canvas>
-<canvas id="world" aria-hidden="true"></canvas>
-<div class="vignette"></div>
-
-<header class="nav">
-  <a class="logo" href="#top"><i></i>Fine Algae</a>
-  <div class="navr"><a class="tel" href="tel:+16029356424">602-935-6424</a><a class="btn btn-primary" href="#" data-open="book">Book a call</a><button class="menu-btn" id="menu-btn" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div>
-</header>
-<div class="drawer-bg" id="drawer"><nav class="drawer" aria-label="Menu">
-  <button class="x" type="button" data-dclose aria-label="Close menu">×</button>
-  <a href="lettuce.html">Virtual lettuce simulator</a>
-  <a href="#top">Home: the dive from leaf to soil</a>
-  <a href="#details">The details</a>
-  <span>Stress stories</span>
-  <a href="scenarios.html#drought">A week without water</a>
-  <a href="scenarios.html#heat">Three days of extreme heat</a>
-  <a href="scenarios.html#salt">Salt in the root zone</a>
-  <a href="scenarios.html#lockout">Fed, but hungry</a>
-  <a href="scenarios.html#transplant">Transplant shock</a>
-  <a href="scenarios.html#hydro">A hydroponic root zone</a>
-  <a href="tel:+16029356424">Call 602-935-6424</a>
-  <a class="btn btn-primary" href="#" data-open="book">Book a call</a>
-</nav></div>
-
-<aside class="depth" id="depth" aria-hidden="true">
-  <ol>
-    <li>Canopy</li><li>Leaf</li><li>Stem</li><li>Crown</li><li>Root</li><li>Rhizosphere</li><li>Soil carbon</li>
-  </ol>
-  <div class="readout"><b id="ro-depth">+40 cm</b><span id="ro-mag">1×</span></div>
-</aside>
-
-<main id="top">
-<div id="journey">
-
-  <section class="scene hero">
-    <div class="stick">
-      <div class="heroBox">
-        <span class="tag">Pure CV™ · OMRI Listed® biostimulant</span>
-        <h1>Your yield is decided where <span class="grad">you can't see.</span></h1>
-        <p class="geo" id="geo" hidden></p>
-        <div class="ctas">
-          <a class="btn btn-ghost start" href="#s1">Start the descent</a>
-      <a class="simlink" href="lettuce.html">Try the virtual lettuce simulator</a>
-        </div>
-      </div>
-      <div class="scrollcue">Scroll</div>
+<main>
+<section class="hero"><div class="in">
+  <div>
+    <h1>Microalgae that feeds your crop and your soil.</h1>
+    <p>Pure CV™ is an OMRI Listed® biostimulant that runs through the irrigation you already have. Tell us what you grow and we'll suggest a rate and a trial size.</p>
+    <div class="go" id="go">
+      <a class="btn" data-book href="tel:+16029356424">Book a free 15-minute call</a>
+      <a class="btn line" href="#products">See products and sizes</a>
     </div>
-  </section>
+    <p class="hint" id="hint">Leave your number or email and we'll set up a time.</p>
+  </div>
+  <video id="film" controls muted loop playsinline preload="metadata" aria-label="How Pure CV microalgae works, from the leaf down to the soil"></video>
+</div></section>
 
-  <section class="scene" id="s1">
-    <div class="stick"><article class="card">
-      <span class="tag">01 · Inside the leaf</span>
-      <h2>You are what you eat.</h2>
-      <p data-t="Inside the leaf" data-h="At the leaf: sugar is made." data-sum="1" data-no="01">Each leaf cell turns light, water and CO₂ into sugar, and that sugar builds your crop. The machinery that makes it is built from amino acids, which microalgae supply ready-made.</p>
-    <p data-t="The idea" data-h="You are what you eat.">Plants are no different. A well-fed plant produces more and holds up better under stress. So the first question is simple: what does a plant eat?</p>
-      <p data-t="Inside the leaf" data-h="A plant makes its own food.">It does not eat the way we do. Each leaf cell is packed with chloroplasts. They take light, water and the CO₂ that enters through the stomata, and turn them into sugar. And that sugar is where your crop comes from.</p>
-      <p data-t="Inside the leaf" data-h="That sugar builds your crop.">Sugar is the plant's fuel and its raw material. Every leaf, root and kernel is built from it. The more sugar a plant makes, the more crop it can grow. But first the plant has to build the machinery that makes it.</p>
-      <p data-t="What the leaf needs" data-h="But the machinery has to be built first.">Sugar is made by chlorophyll, and chlorophyll does not come free. The plant builds it from amino acids, mainly glutamic acid and glycine, and normally has to make those from scratch. Unless something supplies them.</p>
-      <p data-t="What microalgae add" data-h="Microalgae bring those parts ready-made.">Microalgae are rich in protein, so they carry those same amino acids with them, along with vitamins and trace minerals. That gives the plant a head start on chlorophyll.</p>
-      <p data-t="What microalgae add" data-h="More chlorophyll, more sugar.">Research on microalgae biostimulants links them to higher chlorophyll content and photosynthetic rate. Give the plant the parts, and it can make more of its own food. Next, that food has to travel.</p>
-      <div class="chips"><span><b>Glutamic acid</b> chlorophyll</span><span><b>Glycine</b> chlorophyll, antioxidants</span><span><b>Foliar</b> application</span></div>
-
-    </article></div>
-  </section>
-
-  <section class="scene" id="s2">
-    <div class="stick right"><article class="card">
-      <span class="tag">02 · Down the stem</span>
-      <h2>The plant's plumbing.</h2>
-      <p data-t="Down the stem" data-h="In the stem: sugar is sent where it's needed." data-sum="2" data-no="02">Phloem carries the sugar down and xylem lifts water up. Plant hormones steer where it goes, and they respond to outside signals. Compounds released by algae are one signal a plant can read.</p>
-    <p data-t="Down the stem" data-h="Sugar has to get where it is needed.">It is made in the leaf, but it is used everywhere. Phloem carries it down the stem. Xylem vessels pull water and minerals up from the roots. Where it all goes is not left to chance.</p>
-      <p data-t="Down the stem" data-h="Something has to direct the traffic.">A plant cannot grow everything at once. Plant hormones decide which parts get the sugar and how fast each one grows. And hormones take their cues from outside.</p>
-      <p data-t="The signal" data-h="Those decisions depend on signals.">Plants read chemical signals from what is around them, and adjust their growth to match. Algae are one source of those signals.</p>
-      <p data-t="The signal" data-h="Algae send signals a plant can read.">Algae are close relatives of plants. As algae cells break down they release compounds a plant recognises. Studies report these include natural signalling molecules, betaines and polyamines. Here is what the plant does with them.</p>
-      <p data-t="The response" data-h="The message: grow.">Their polysaccharides, such as β-glucan, appear to act on receptors in the plant's cell membranes that regulate genes for cell expansion. The plant gets the message and puts its resources into growth. That works until conditions change.</p>
-      <div class="chips"><span><b>Blue</b> water rising in xylem</span><span><b>Amber</b> sugar moving in phloem</span></div>
-    </article></div>
-  </section>
-
-  <section class="scene" id="s3">
-    <div class="stick"><article class="card">
-      <span class="tag">03 · The crown, at the soil line</span>
-      <h2>Stress hits here before you see it above.</h2>
-      <p data-t="The crown, at the soil line" data-h="At the crown: stress hits first." data-sum="3" data-no="03">Drought, salt, heat and cold damage a plant before it wilts. Its defence is built from amino acids such as proline and glycine, which microalgae supply. Research links them to better stress tolerance.</p>
-    <p data-t="At the soil line" data-h="Then the weather turns.">Every season brings drought, salt, heat or cold. This is where a crop loses yield, and it starts well before you can see it. Here is what happens inside.</p>
-      <p data-t="At the soil line" data-h="Stress hits before a leaf wilts.">Under stress, reactive oxygen species build up inside the plant. They damage the photosynthetic machinery and upset the plant's ion balance long before anything shows above ground. But the plant does not just take it.</p>
-      <p data-t="The plant's defence" data-h="The plant has its own defence.">It builds up proline to protect its cells and hold water. It makes glutathione, one of its main antioxidants, to clear the damage. Both have the same starting material.</p>
-      <p data-t="The plant's defence" data-h="That defence is built from amino acids.">Proline is an amino acid. Glycine goes into glutathione. Building them costs energy at the moment the plant has least to spare. A plant that already has them is ahead.</p>
-      <p data-t="What microalgae add" data-h="A well-fed plant is ready for it.">Microalgae supply both. Research on microalgae biostimulants reports better tolerance of stress and faster recovery afterwards. Which stress comes first depends on where you farm.</p>
-      <p id="geo-stress" data-t="Your region" data-h="Where you grow." hidden></p>
-      <div class="chips"><span><b>Proline</b> water balance</span><span><b>Glycine</b> antioxidants</span><span><b>Stress</b> drought · salt · heat · cold</span></div>
-    </article></div>
-  </section>
-
-  <section class="scene" id="s4">
-    <div class="stick right"><article class="card">
-      <span class="tag">04 · The root system</span>
-      <h2>More root means more reach.</h2>
-      <p data-t="The root system" data-h="In the roots: more reach." data-sum="4" data-no="04">A plant can only use what its roots touch. In an independent 21-day lettuce study, plants given CV Grow had 1.12× the root weight and 2.34× the fresh weight of untreated plants.</p>
-    <p data-t="The root system" data-h="Everything comes in through the roots.">Every drop of water and every nutrient ion enters the plant through its roots and their hairs. What the roots cannot reach, the plant cannot use. So the size of the root system sets the limit.</p>
-      <p data-t="The root system" data-h="More root means more reach.">A bigger, finer root system explores more soil. It finds more water and more nutrients, which matters most when either one is short. And roots, like leaves, have to be built from something.</p>
-      <p data-t="What roots are made of" data-h="Roots are built from amino acids too.">Arginine, another amino acid in microalgae, is the starting material for polyamines, which are involved in cell division and root development. A trial put a number on it.</p>
-      <p data-t="The proof" data-h="What a trial measured.">In an independent 21-day lettuce study, plants treated with CV Grow averaged 1.12× the root weight of the control (32.98 g against 29.28 g) and 2.34× the fresh weight. But roots do not work alone.</p>
-      <div class="chips"><span><b>1.12×</b> root weight</span><span><b>2.34×</b> fresh weight</span></div>
-    </article></div>
-  </section>
-
-  <section class="scene" id="s5">
-    <div class="stick right"><article class="card">
-      <span class="tag">05 · The rhizosphere</span>
-      <h2>A few millimetres of soil that run the farm.</h2>
-      <p data-t="The rhizosphere" data-h="In the rhizosphere: a trade for sugar." data-sum="5" data-no="05">Roots feed the microbes around them sugar, and the microbes free up nutrients in return. Algae are food for those microbes, so more of that work can get done.</p>
-    <p data-t="The rhizosphere" data-h="A plant does not feed alone.">The thin layer of soil touching the root is called the rhizosphere. It is crowded with bacteria, fungi and protozoa. They are there for a reason.</p>
-      <p data-t="The rhizosphere" data-h="It is a trade.">Roots feed those microbes sugars. In return the microbes free up nitrogen, phosphorus and other nutrients the plant could not reach alone. The trade only works if the microbes are fed.</p>
-      <p data-t="Feeding the soil" data-h="So the microbes need feeding too.">The more active that community is, the more nutrients reach the root. On hard-worked ground it often runs short of food. That is the second job algae do.</p>
-      <p data-t="Feeding the soil" data-h="Algae feed that community.">Algae are food for the microbes around the root: proteins, lipids and carbohydrates. Fed microbes multiply. And more microbes means more work done for the root.</p>
-      <p data-t="The payoff" data-h="Fed microbes feed the plant.">They break down organic matter and release bound nutrients in a form the plant can take up. And their partnerships with roots, such as mycorrhizal fungi and nitrogen-fixing bacteria, are supported. Their work does not stop at nutrients.</p>
-      <div class="chips"><span><b>Green</b> algae cells</span><span><b>Rods</b> bacteria</span><span><b>Threads</b> fungal hyphae</span><span><b>N · P · K</b> nutrient ions</span></div>
-    </article></div>
-  </section>
-
-  <section class="scene" id="s6">
-    <div class="stick"><article class="card">
-      <span class="tag">06 · Soil structure and carbon</span>
-      <h2>Carbon that stays in your soil.</h2>
-      <p data-t="Soil structure and carbon" data-h="In the soil: one product, two jobs." data-sum="6" data-no="06">Fed microbes glue soil into crumbs that hold air and water. So microalgae feed the plant and feed the soil. The next step is seeing it on your own crop. <a href="#" data-open="book" style="color:var(--green);font-weight:700;white-space:nowrap">Book a call</a></p>
-    <p data-t="Soil structure" data-h="Fed microbes also build soil.">While microbes digest algal biomass they produce sticky extracellular polysaccharides. Think of it as glue. Here is what that glue does.</p>
-      <p data-t="Soil structure" data-h="Glue turns dust into crumbs.">It binds soil particles into crumbs. That opens pores for air, lets water soak in and helps the soil hold it. Some of what they build lasts much longer.</p>
-      <p data-t="Soil carbon" data-h="Carbon that stays in your soil.">Part of that carbon ends up as stable soil organic matter that can stay in the ground for decades. And it started as CO₂ in the air, captured by the algae as they grew. Now put the two halves together.</p>
-      <p data-t="The whole story" data-h="One product, two jobs.">It feeds the plant: amino acids for chlorophyll, for stress defence and for roots. And it feeds the soil: food for the microbes that free up nutrients and build structure. The next step is seeing it on your own ground.</p>
-      <p data-t="Your field" data-h="See it on your own crop.">Whether you grow in a field or a hydroponic system, a 15-minute call covers your crop, your system and a rate to trial. <a href="#" data-open="book" style="color:var(--green);font-weight:700;white-space:nowrap">Book a call</a></p>
-      <div class="chips"><span><b>Aggregation</b> porosity · water</span><span><b>Carbon</b> stored in soil</span></div>
-    </article></div>
-  </section>
-
-</div>
-
-<div class="solid">
-  <section id="details">
-    <div class="wrap">
-      <span class="tag">The details</span>
-      <h2>The details.</h2>
-      <div class="dtabs" id="dtabs" role="tablist">
-        <button data-tab="two" class="on">How it works</button>
-        <button data-tab="aminos">Amino acids</button>
-        <button data-tab="evidence">Trial results</button>
-        <button data-tab="hydro">Hydroponics</button>
-        <button data-tab="apply">Products</button>
-        <button data-tab="grown">How it's grown</button>
+<section class="shop" id="products"><div class="in">
+  <div>
+    <h2>Find your product and size</h2>
+    <ul class="why">
+      <li><b>Feeds the plant</b>Amino acids for leaves, roots and handling stress.</li>
+      <li><b>Feeds the soil</b>Food for the microbes that free up nutrients.</li>
+      <li><b>2.3× the fresh weight</b>Lettuce treated with CV Grow against untreated, in an independent 21-day study. Your results will vary.</li>
+    </ul>
+  </div>
+  <form class="pick" id="pick">
+    <fieldset><legend>What are you growing in?</legend>
+      <div class="opts">
+        <label><input type="radio" name="product" id="p-grow" value="grow" data-name="CV Grow" checked>CV Grow<small>Soil, field, orchard, greenhouse</small></label>
+        <label><input type="radio" name="product" id="p-hydro" value="hydro" data-name="CV Hydro">CV Hydro<small>Hydroponics, vertical farms, microgreens</small></label>
       </div>
-    </div>
-  </section>
-  <section id="two">
-    <div class="wrap">
-      <span class="tag">Cause and effect</span>
-      <h2>One product, two jobs.</h2>
-      <p class="sub">Algae is food. Some of it feeds the soil and some of it feeds the plant. Follow each chain from the top.</p>
-      <div class="two">
-        <div class="tile"><span class="k">Job 1 · It feeds the soil</span><h3>Healthy microbes do the work for you</h3>
-          <ul class="chain">
-            <li><b>Algae adds carbon and protein</b> to the root zone.</li>
-            <li><b>Soil microbes eat it</b> and their numbers and activity go up.</li>
-            <li><b>They release bound nutrients</b> from the soil and organic matter, so more of what you already applied reaches the plant.</li>
-            <li><b>They glue soil into crumbs</b>, which improves air, water infiltration and water holding.</li>
-            <li><b>Less nutrient is lost</b> to the environment, and carbon builds up in the soil.</li>
-          </ul></div>
-        <div class="tile"><span class="k">Job 2 · It feeds the plant</span><h3>A well-fed plant performs</h3>
-          <ul class="chain">
-            <li><b>Algae supplies amino acids</b>, the building blocks of every protein and enzyme in the plant.</li>
-            <li><b>The plant spends less energy</b> making them and more on growth.</li>
-            <li><b>Signalling compounds</b> released as algae breaks down are read by the plant.</li>
-            <li><b>Roots and leaf area grow</b>, so nutrient and water uptake improve.</li>
-            <li><b>The plant tolerates stress better</b> and recovers faster, which protects yield.</li>
-          </ul></div>
+    </fieldset>
+    <fieldset><legend>What size?</legend>
+      <div class="opts five">
+        <label><input type="radio" name="size" id="s-1" value="1gal" data-name="1 gal">1 gal</label>
+        <label><input type="radio" name="size" id="s-2" value="2-5gal" data-name="2.5 gal">2.5 gal</label>
+        <label><input type="radio" name="size" id="s-55" value="55gal" data-name="55 gal drum">55 gal drum</label>
+        <label><input type="radio" name="size" id="s-275" value="275gal" data-name="275 gal tote">275 gal tote</label>
+        <label><input type="radio" name="size" id="s-any" value="unsure" data-name="" checked>Not sure</label>
       </div>
-    </div>
-  </section>
-
-  <section id="aminos">
-    <div class="wrap">
-      <span class="tag">What's in the food</span>
-      <h2>Six amino acids, six jobs.</h2>
-      <p class="sub">Microalgae are rich in protein. These are the amino acids in it that matter most to a crop, and what each one is used for.</p>
-      <div class="aminos">
-        <div class="amino"><h3>Glutamic acid<span>Nitrogen use</span></h3><p>Central to how a plant handles nitrogen, and a precursor for chlorophyll. Supports nutrient assimilation and overall vigour.</p></div>
-        <div class="amino"><h3>Arginine<span>Roots</span></h3><p>High in nitrogen and the precursor to polyamines, which are involved in cell division, root development and stress response.</p></div>
-        <div class="amino"><h3>Aspartic acid<span>Metabolism</span></h3><p>A building block for several other amino acids, and part of the plant's energy metabolism.</p></div>
-        <div class="amino"><h3>Glycine<span>Photosynthesis</span></h3><p>Used to make chlorophyll and glutathione, one of the plant's most important antioxidants.</p></div>
-        <div class="amino"><h3>Proline<span>Stress</span></h3><p>Plants accumulate it during drought, salinity and temperature extremes to protect cells and keep their water balance.</p></div>
-        <div class="amino"><h3>Alanine<span>Recovery</span></h3><p>A reserve of carbon and nitrogen that contributes to energy metabolism and recovery after stress.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pains">
-    <div class="wrap">
-      <span class="tag">Sound familiar?</span>
-      <h2>What growers call us about.</h2>
-      <p class="sub" id="geo-pain">Most of them come back to the same two things: a hungry plant or tired soil.</p>
-      <div class="pains">
-        <details class="pain"><summary>Input costs keep rising, yields don't</summary><p>Nutrients you paid for stay locked in the soil. Active microbes release more of them to the crop.</p></details>
-        <details class="pain"><summary>One hot, dry or salty stretch sets the crop back</summary><p>Stressed plants stop growing. Well-fed plants tolerate stress better and recover sooner.</p></details>
-        <details class="pain"><summary>Soil that crusts, compacts or won't hold water</summary><p>Low organic matter and little biology. Feeding microbes rebuilds structure over time.</p></details>
-        <details class="pain"><summary>Slow or uneven crops in hydroponics</summary><p>With no soil to buffer it, the plant depends on what is in the solution. Amino acids go straight to the roots.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="scenarios">
-    <div class="wrap">
-      <span class="tag">Watch it happen</span>
-      <h2>Six bad weeks, from the plant's side.</h2>
-      <p class="sub">Each story shows what a healthy plant normally does, what goes wrong under stress, what happens inside, and where microalgae fit in.</p>
-      <div class="scen">
-        <a href="scenarios.html#drought"><i class="ph"><img src="cards/dry.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 1</span><h3>A week without water</h3><p>Stomata close, growth stops, leaves wilt.</p></a>
-        <a href="scenarios.html#heat"><i class="ph"><img src="cards/grass.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 2</span><h3>Three days of extreme heat</h3><p>The leaf loses its cooling.</p></a>
-        <a href="scenarios.html#salt"><i class="ph"><img src="cards/roots.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 3</span><h3>Salt in the root zone</h3><p>Surrounded by water it can't drink.</p></a>
-        <a href="scenarios.html#lockout"><i class="ph"><img src="cards/microbes.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 4</span><h3>Fed, but hungry</h3><p>Nutrients are there, but locked up.</p></a>
-        <a href="scenarios.html#transplant"><i class="ph"><img src="cards/crown.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 5</span><h3>Transplant shock</h3><p>Leaves outrun a damaged root system.</p></a>
-        <a href="scenarios.html#hydro"><i class="ph"><img src="cards/water.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Scenario 6</span><h3>A hydroponic root zone</h3><p>No soil to fall back on.</p></a>
-        <a href="scenarios.html#deficit"><i class="ph"><img src="cards/soil.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>The background</span><h3>The algae your soil used to have</h3><p>Soil has its own algae. Much of it is gone.</p></a>
-        <a href="scenarios.html#made"><i class="ph"><img src="cards/cells.webp" alt="" loading="lazy" decoding="async" width="480" height="264"></i><span>Our process</span><h3>How it is made</h3><p>Grown sealed, fed in-house, tested, shipped nationwide.</p></a>
-<a href="lettuce.html"><span>Try it yourself</span><h3>Virtual lettuce</h3><p>Change light, water and nutrients and watch one plant respond.</p></a>
-      </div>
-    </div>
-  </section>
-
-  <section id="hydro">
-    <div class="wrap">
-      <span class="tag">Hydroponics</span>
-      <h2>Why hydroponic growers use it.</h2>
-      <p class="sub">A hydroponic system has no soil, so everything the plant gets comes through the nutrient solution. That makes the plant-feeding side of the product count for more.</p>
-      <div class="grid3">
-        <div class="tile"><span class="k">Direct to the roots</span><h3>Nothing in the way</h3><p>Amino acids and signalling compounds are in the water the roots sit in, so the plant meets them right away.</p></div>
-        <div class="tile"><span class="k">Clean culture</span><h3>Made for closed systems</h3><p>Grown in closed photobioreactors with filtered inputs, and tested batch by batch.</p></div>
-        <div class="tile"><span class="k">No new equipment</span><h3>Add it to your reservoir</h3><p>CV Hydro goes into the nutrient solution you already run. No change to your schedule.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="evidence">
-    <div class="wrap">
-      <span class="tag">The evidence</span>
-      <h2>What the trials measured.</h2>
-      <p class="sub">Numbers from Pure Future's trial summaries for the product Fine Algae supplies.</p>
-      <div class="stats">
-        <div class="stat"><div class="num" data-count="2.34" data-dec="2">0<small>×</small></div><h3>Lettuce fresh weight</h3><p>Independent 21-day study by an agricultural distributor. 51.98 g treated against 22.14 g control.</p></div>
-        <div class="stat"><div class="num" data-count="291" data-dec="0">0<small>%</small></div><h3>Lettuce yield against control</h3><p>February 2024 lettuce trial with CV Grow at 7 ml per gallon.</p></div>
-        <div class="stat"><div class="num" data-count="59" data-dec="0">0<small>days</small></div><h3>Tomato shelf life</h3><p>In one study, up from 14 days on the control. The grower also reported better taste and colour.</p></div>
-        <div class="stat"><div class="num" data-count="1.12" data-dec="2">0<small>×</small></div><h3>Lettuce root weight</h3><p>Same independent 21-day study. 32.98 g treated against 29.28 g control.</p></div>
-      </div>
-      <p class="note">These are results from individual trials. Yours will depend on crop, rate, timing and growing conditions.</p>
-    </div>
-  </section>
-
-  <section id="grown">
-    <div class="wrap">
-      <span class="tag">How it's grown</span>
-      <h2>A clean culture, grown under control.</h2>
-      <p class="sub">The microalgae are grown by Pure Future in closed photobioreactors, so every batch is the same.</p>
-      <div class="grid3">
-        <div class="tile"><span class="k">Controlled</span><h3>Closed photobioreactors</h3><p>Grown indoors in sealed vessels, with temperature and light held steady through the growth cycle.</p></div>
-        <div class="tile"><span class="k">Filtered</span><h3>Clean inputs</h3><p>Water, nutrients and gases are filtered before they reach the culture.</p></div>
-        <div class="tile"><span class="k">Tested</span><h3>Consistent batches</h3><p>Each batch is tested, so what you apply this month matches what you applied last month.</p></div>
-      </div>
-      <p style="margin-top:28px"><a class="btn btn-ghost" href="scenarios.html#made">Watch how it is made</a></p>
-    </div>
-  </section>
-
-  <section id="apply">
-    <div class="wrap">
-      <span class="tag">How you use it</span>
-      <h2>It goes through the system you already run.</h2>
-      <p class="sub">No changes to your watering methods or schedule. Indoor, greenhouse or field. OMRI Listed® for use in organic production.</p>
-      <div class="grid3">
-        <div class="tile"><span class="k">Soil and field</span><h3>CV Grow</h3><p>For row crops, hay, orchards, greenhouse and soil-grown crops. Apply by drip, drench or foliar spray.</p><div class="sizes"><span>1 gal</span><span>2.5 gal</span><span>55 gal drum</span><span>275 gal tote</span></div></div>
-        <div class="tile"><span class="k">Hydroponics</span><h3>CV Hydro</h3><p>For hydroponic, vertical-farm and microgreen systems. Add it to your nutrient solution.</p><div class="sizes"><span>1 gal</span><span>2.5 gal</span><span>55 gal drum</span><span>275 gal tote</span></div></div>
-        <div class="tile"><span class="k">Methods</span><h3>Four ways to apply</h3><p>Drip irrigation, drench irrigation, hydroponics and foliar application. We'll match the rate to your program on a call.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="cta">
-    <div class="wrap">
-      <span class="tag" style="justify-content:center">Next step</span>
-      <h2>See it on your own crop.</h2>
-      <p class="sub">Book a free 15-minute call. Tell us your crop and acreage, and we'll suggest a product, a rate and a trial size.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#" data-open="book">Book my free call</a>
-        <a class="btn btn-ghost" href="#" data-open="question">Ask a question first</a>
-      </div>
-      <p class="callus">Or call <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
-    </div>
-  </section>
-</div>
+    </fieldset>
+    <a class="btn dark" id="ask" href="tel:+16029356424">I'm interested in CV Grow</a>
+    <p class="fine">Leave your name and a number or email. We'll follow up with pricing. No payment on this site.</p>
+  </form>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p class="callus">Fine Algae · <a class="tel" href="tel:+16029356424">602-935-6424</a></p>
-    <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product.</p>
-    <p>The animations on this page are illustrations, not microscope footage, and are not to scale.</p>
-    <p>© <span id="yr"></span> Fine Algae · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
-  </div>
-</footer>
+<footer><div class="in">
+  <p>Fine Algae · <a href="tel:+16029356424">602-935-6424</a> · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
+  <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product. The video is an illustration, not microscope footage, and is not to scale.</p>
+</div></footer>
 
-<!-- Lead popup -->
-<div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-  <div class="modal">
-    <button class="x" data-close aria-label="Close">×</button>
-    <form id="lead-form">
-      <h3 id="m-title">Book your free call</h3>
-      <p class="m-sub" id="m-sub">Leave your details and we'll get you on the calendar.</p>
-      <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
-      <div class="field"><label for="f-q" id="f-q-label">What do you grow? (optional)</label><textarea id="f-q" name="message" rows="3"></textarea></div>
-      <input type="hidden" name="intent" id="f-intent" value="book">
-      <button class="btn btn-primary" type="submit" id="f-submit">Continue to pick a time</button>
-      <p class="fine">We'll only use your details to follow up about Fine Algae.</p>
-    </form>
-    <div id="lead-done" hidden>
-      <h3>Thanks. You're all set.</h3>
-      <p class="m-sub" id="done-msg">We'll reach out shortly.</p>
-    </div>
-  </div>
-</div>
+<nav class="bar" id="bar" aria-label="Contact">
+  <a class="btn line" href="tel:+16029356424">Call us</a>
+  <a class="btn" data-book href="tel:+16029356424">Book a call</a>
+</nav>
 
-<!-- Chat assistant -->
-<button class="chat-btn" id="chat-btn" aria-controls="chat" aria-label="Questions? Chat with us" title="Questions? Chat with us"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.5-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg></button>
-<div class="chat" id="chat" aria-label="Chat with Fine Algae">
-  <div class="chat-head"><div>Fine Algae<small>We usually reply within a day</small></div><button id="chat-x" aria-label="Close chat">×</button></div>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
-  <form id="chat-form"><input id="chat-in" placeholder="Type a message…" autocomplete="off" aria-label="Message"><button>Send</button></form>
-</div>
-
-<script src="macro.js"></script>
-<script src="reading.js"></script>
 <script>
-/* ===== SETTINGS: fill these in before going live ===== */
-const BOOKING_URL   = '';  // your Google Calendar booking page or Calendly link
-const LEAD_ENDPOINT = '';
-/* Every 'Book a call' and 'Ask a question' button, and the chat, hand people to this Tilfully form. src says where on the site they came from. */
-const LEAD_FORM_URL = 'https://www.tilfully.com/l/b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';
-const leadForm=where=>LEAD_FORM_URL+'?src='+encodeURIComponent(((new URLSearchParams(location.search).get('for'))||'site')+'-'+where);  // where leads are sent (set up in the hosting step)
-/* ===================================================== */
+{
+  /* ===== SETTINGS ===== */
+  const BOOKING_URL = '';   // paste a booking calendar link here; until then "Book" opens the Tilfully lead form
+  const LEAD_FORM_URL = 'https://www.tilfully.com/l/b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';
+  const VIDEO = {wide:'video/wide', tall:'video/tall'};   // each needs a .mp4 and a .webp cover picture
+  /* ==================== */
+  const $ = id => document.getElementById(id);
 
-/* ---------- Scroll journey ---------- */
-(function(){
-  const cv=document.getElementById('world'), main=cv.getContext('2d');let ctx=main;
-  const off=document.createElement('canvas'), octx=off.getContext('2d');
-  const HM=Macro({scenes:[1,2,3,4,5,6]});
-  const grain=document.createElement('canvas');grain.width=grain.height=220;(function(){const g=grain.getContext('2d'),im=g.createImageData(220,220);for(let i=0;i<im.data.length;i+=4){const v=90+Math.random()*76;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}g.putImageData(im,0,0);})();
-  let grainPat=null;
-  const scenes=[...document.querySelectorAll('.scene')];
-  const gauge=[...document.querySelectorAll('#depth li')], depthEl=document.getElementById('depth');
-  /* lift every text card out of the scrolling page into a fixed, centred layer */
-  const layer=document.createElement('div');layer.className='cards';document.body.appendChild(layer);
-  const tail=document.createElement('div');tail.className='tail';document.getElementById('journey').appendChild(tail);
-  const SLOTS=[],CARDS=scenes.map(s=>{const st=s.querySelector('.stick'),el=st.querySelector('.card,.heroBox'),slot=document.createElement('div');slot.className='slot'+(st.classList.contains('right')?' right':'');slot.append(el);const cue=st.querySelector('.scrollcue');if(cue)slot.append(cue);layer.append(slot);st.remove();SLOTS.push(slot);return el;});
-  window.__cards=CARDS;
-  const roD=document.getElementById('ro-depth'), roM=document.getElementById('ro-mag');
-  const READ=[['+40 cm','1×'],['+38 cm','400×'],['+15 cm','200×'],['0 cm','1×'],['−12 cm','20×'],['−12 cm','1,000×'],['−30 cm','5×']];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W=0,H=0,U=0;
-  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t*t*(3-2*t), lerp=(a,b,t)=>a+(b-a)*t, TAU=Math.PI*2;
-  const hash=(i,j)=>{const s=Math.sin(i*127.1+j*311.7)*43758.5453;return s-Math.floor(s);};
-  function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-  function resize(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;U=Math.min(W,H);cv.width=off.width=W*d;cv.height=off.height=H*d;main.setTransform(d,0,0,d,0,0);octx.setTransform(d,0,0,d,0,0);grainPat=main.createPattern(grain,'repeat');HM.size(W,H);}
-  addEventListener('resize',resize);resize();
+  /* The tag tells Tilfully which button, product and size a lead came from. ?for=NAME on a link you share replaces "site". Tilfully takes letters, digits and dashes, 40 at most. */
+  const from = (new URLSearchParams(location.search).get('for') || 'site').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'site';
+  const lead = what => LEAD_FORM_URL + '?src=' + from + '-' + what;
+  const out = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
 
-  function dot(x,y,r,c,a){ctx.fillStyle=c;ctx.globalAlpha=a*.22;ctx.beginPath();ctx.arc(x,y,r*3,0,TAU);ctx.fill();ctx.globalAlpha=a;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.globalAlpha=1;}
-  function grad(x0,y0,x1,y1,stops){const g=ctx.createLinearGradient(x0,y0,x1,y1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g;}
-  function rgrad(x,y,r0,r1,stops){const g=ctx.createRadialGradient(x,y,r0,x,y,r1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g;}
+  document.querySelectorAll('[data-book]').forEach(a => out(a, BOOKING_URL || lead('book')));
+  if (BOOKING_URL) $('hint').textContent = 'Pick a time that works for you.';
 
-  /* ---- the photoreal scenes (macro.js), plus the small things that move on top of them ---- */
-  const dewP=p=>{const p0=H*.5/Math.max(H,scenes[0].getBoundingClientRect().height);return clamp((p-p0)/(.7-p0));};
-  const dewZoom=p=>1+.55*ease(dewP(p)), dewCalm=p=>1-ease(dewP(p));
-  const wideV=()=>W/H>=.9;
-  /* every level pushes in and sinks a little with the scroll */
-  const shot=(i,p)=>({z:1+.34*clamp(p/.7),pan:lerp(i===4?0:-1,1,clamp(p/.85)),f:wideV()?FOCUS[i]:[.5,FOCUS[i][1]]});
-  function bead(x,y,r,c,a){const g=ctx.createRadialGradient(x-r*.3,y-r*.35,r*.05,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+a+')');g.addColorStop(.28,c.replace('A',a*.85));g.addColorStop(.8,c.replace('A',a*.35));g.addColorStop(1,c.replace('A',0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();}
-  /* vessels in the stem picture: kind (0 xylem, 1 phloem), centre and half-width in cm */
-  const COLS=[[1,-6.51,.53],[0,-4.21,1.12],[0,-1.55,.73],[1,-.23,.59],[0,2.06,.91],[1,4.21,.54]];
-  const IONS=Array.from({length:22},(_,i)=>({s:hash(i,3),y:hash(i,5),l:'NPK'[i%3],v:.5+hash(i,7)}));
-  const DROPS=Array.from({length:26},(_,i)=>({x:hash(i,11),s:hash(i,12),v:.4+hash(i,13)}));
-  const over={
-    2(t,p,o){const w=wideV(),half=w?5.6:2.197,cx=w?0:-.1;COLS.forEach((c,ci)=>{for(let k=0;k<(c[0]?9:12);k++){const h=hash(ci,k),y=c[0]?(((h*2+t*.035*(1+h)+p*.35)%1)+1)%1:(((h*2-t*.07*(1+h)-p*.5)%1)+1)%1;
-      const u=.5+(c[1]-cx+(hash(k,ci)-.5)*c[2]*1.1)/(2*half);if(u<0||u>1)continue;const q=HM.project(2,o,u,y);bead(q[0],q[1],U*(.006+h*.008)*o.z,c[0]?'rgba(255,186,84,A)':'rgba(150,226,255,A)',.85*Math.min(1,y*8,(1-y)*8));}});},
-    4(t,p,o){DROPS.forEach((d,i)=>{const q=(t*.07*d.v+d.s)%1,b=HM.project(4,o,lerp(d.x,.5+(d.x-.5)*.55,q),hash(i,2)*.9+.05);bead(b[0]+Math.sin(q*9+i)*8,b[1],U*.007,'rgba(150,216,255,A)',Math.sin(q*Math.PI)*.8);});},
-    5(t,p,o){ctx.font=`600 ${Math.max(10,U*.014)}px ui-monospace,Consolas,monospace`;ctx.textAlign='center';ctx.textBaseline='middle';const wall=wideV()?.13:.16;
-      IONS.forEach(n=>{const q=(((n.s-t*.03*n.v-p*.5)%1)+1)%1,b=HM.project(5,o,lerp(wall,1,q),n.y),x=b[0],y=b[1]+Math.sin(q*9+n.s*9)*12,c=n.l==='N'?'#9fe6ff':n.l==='P'?'#ffcf7a':'#ffa6c9',r=U*.013+3;
-        ctx.globalAlpha=clamp(q*6)*.95;ctx.fillStyle='rgba(8,6,3,.62)';ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fill();ctx.strokeStyle=c;ctx.lineWidth=1.3;ctx.stroke();ctx.fillStyle=c;ctx.fillText(n.l,x,y+.5);ctx.globalAlpha=1;});},
-    6(t,p,o){DROPS.forEach((d,i)=>{const q=(t*.06*d.v+d.s)%1,b=HM.project(6,o,d.x,q);bead(b[0]+Math.sin(q*14+d.s*9)*14,b[1],U*.007,'rgba(160,222,255,A)',Math.sin(q*Math.PI)*.75);});}
+  const sync = () => {
+    const p = document.querySelector('[name=product]:checked'), s = document.querySelector('[name=size]:checked');
+    $('ask').textContent = "I'm interested in " + p.dataset.name + (s.dataset.name ? ', ' + s.dataset.name : '');
+    out($('ask'), lead(p.value + '-' + s.value));
   };
-  const level=i=>(t,p)=>{const o=shot(i,p);HM.paintScene(ctx,i,t,o);if(over[i])over[i](t,p,o);};
-  const DRAW=[(t,p)=>HM.paint(ctx,t,dewZoom(p),dewCalm(p)),1,2,3,4,5,6].map((d,i)=>i?level(i):d);
-  const FOCUS=[[.74,.3],[.62,.5],[.36,.5],[.68,.52],[.30,.6],[.45,.5],[.62,.5]];
-  function render(i,t,p,z,fx,fy,rot){ctx.save();ctx.translate(fx,fy);if(rot)ctx.rotate(rot);ctx.scale(z,z);ctx.translate(-fx,-fy);DRAW[i](t,p);ctx.restore();}
-  let cur=0,prog=0,visible=true;
-  function measure(){
-    const mid=H*.5;let idx=0,p=0;
-    scenes.forEach((s,i)=>{const r=s.getBoundingClientRect();if(r.top<=mid){idx=i;p=clamp((mid-r.top)/r.height);}});
-    cur=idx;prog=p;document.body.classList.toggle('at-hero',idx===0&&p<.5);
-    const last=scenes[scenes.length-1].getBoundingClientRect();visible=last.bottom>-50;
-    depthEl.style.opacity=last.bottom<H*.5?0:1;
-    gauge.forEach((g,i)=>g.classList.toggle('on',i===idx));roD.textContent=READ[idx][0];roM.textContent=READ[idx][1];
-    scenes.forEach((s,i)=>{const el=CARDS[i];const r=s.getBoundingClientRect(),q=clamp((mid-r.top)/r.height,-1,2);
-      const a=i===0?1-ease(clamp((q-.45)/.25)):ease(clamp((q-.08)/.14))*(1-ease(clamp((q-.62)/.1)));
-      SLOTS[i].style.opacity=a;if(a<=.01&&el.__sl&&el.__sl.i()>0)el.__sl.to(0,true);SLOTS[i].style.visibility=a>.01?'visible':'hidden';el.style.pointerEvents=a>.5?'auto':'none';});
-  }
-  function frame(now){
-    measure();
-    if(visible){
-      const t=reduce?0:now/1000, p=prog, i=cur;
-      /* Dive transition: the current level zooms in on its focus point while the next level
-         opens out of that point through a soft-edged iris, so there is never a blank frame. */
-      const lastI=DRAW.length-1, k=i<lastI?clamp((p-.7)/.3):0, ZP=14;
-      const f=FOCUS[i], hf=i===0?HM.focus():null, fx=hf?hf[0]:(W>820?f[0]:.5)*W, fy=hf?hf[1]:f[1]*H;
-      const o=i?shot(i,p):null, live=k===0&&(i?HM.liveScene(i,t,o,now):HM.live(t,dewZoom(p),dewCalm(p),now));HM.show(live);
-      if(live){ /* the picture is drawn straight to the page; this canvas only carries what moves on top */
-        ctx=main;main.clearRect(0,0,W,H);if(over[i])over[i](t,p,o);
-        if(i===lastI){const a=ease(clamp((p-.88)/.12));if(a>0){main.fillStyle=`rgba(2,8,6,${a})`;main.fillRect(0,0,W,H);}}
-        if(!reduce)requestAnimationFrame(frame);return;}
-      ctx=main;render(i,t,p,Math.pow(ZP,k),fx,fy,k*k*.55);
-      if(k>0){
-        const kk=clamp(k/.8), zn=Math.pow(ZP,kk-1), diag=Math.hypot(W,H);
-        const r=kk<1?zn*U*.5:lerp(U*.5,diag*.64,ease((k-.8)/.2));
-        ctx=octx;octx.clearRect(0,0,W,H);render(i+1,t,0,zn,W/2,H/2,-(1-kk)*(1-kk)*.6);
-        octx.globalCompositeOperation='destination-in';octx.fillStyle=rgrad(W/2,H/2,r*.55,r,[[0,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']]);octx.fillRect(0,0,W,H);octx.globalCompositeOperation='source-over';
-        ctx=main;const m=1-ease(kk), cx=W/2+(fx-W/2)*m, cy=H/2+(fy-H/2)*m, I=Math.sin(Math.PI*k);
-        main.globalAlpha=ease(clamp(k/.2));main.drawImage(off,cx-W/2,cy-H/2,W,H);
-        /* radial motion blur: the frame is drawn back over itself, slightly larger each pass */
-        for(let j=1;j<=4;j++){const sc=1+I*.045*j;main.globalAlpha=.2;main.drawImage(cv,cx-cx*sc,cy-cy*sc,W*sc,H*sc);}
-        main.globalAlpha=1;main.save();main.globalCompositeOperation='lighter';main.lineCap='round';
-        for(let j=0;j<70;j++){const a=hash(j,77)*TAU,r0=U*(.1+hash(j,78)*.55)*(.35+k*1.2),len=U*(.04+hash(j,79)*.32)*I,c=Math.cos(a),s=Math.sin(a);main.strokeStyle=`rgba(205,255,225,${.11*I})`;main.lineWidth=1+hash(j,80)*1.6;main.beginPath();main.moveTo(cx+c*r0,cy+s*r0);main.lineTo(cx+c*(r0+len),cy+s*(r0+len));main.stroke();}
-        main.fillStyle=rgrad(cx,cy,0,U*.6,[[0,`rgba(220,255,230,${.28*I*I*I})`],[1,'rgba(220,255,230,0)']]);main.fillRect(0,0,W,H);main.restore();
-      }
-      if(i===lastI){const a=ease(clamp((p-.88)/.12));if(a>0){main.fillStyle=`rgba(2,8,6,${a})`;main.fillRect(0,0,W,H);}}
-      if(grainPat){main.save();main.globalCompositeOperation='overlay';main.globalAlpha=.16;main.fillStyle=grainPat;const gx=reduce?0:(Math.random()*220|0),gy=reduce?0:(Math.random()*220|0);main.translate(-gx,-gy);main.fillRect(0,0,W+220,H+220);main.restore();}
-    }
-    if(!reduce)requestAnimationFrame(frame);
-  }
-  HM.onready=()=>{if(reduce)frame(0);};
-  if(reduce){addEventListener('scroll',()=>frame(0),{passive:true});frame(0);}else requestAnimationFrame(frame);
-})();
+  $('pick').addEventListener('change', sync);
+  $('pick').addEventListener('submit', e => e.preventDefault());
+  sync();
 
-/* ---------- Region-aware copy ----------
-   Uses the visitor's time zone (no tracking, no network call) to pick a broad region.
-   Test any version by adding ?region=az|west|mountain|central|east to the address. */
-(function(){
-  const COPY={
-    az:{hero:'Growing in Arizona? Heat, salty irrigation water and low-organic-matter soil are the stresses this page is about.',stress:'In the desert Southwest, heat and salinity are a normal part of most seasons.',pain:'In Arizona, heat, salty water and low organic matter are behind most of them.'},
-    west:{hero:'Growing on the West Coast? Tight water and rising salinity put crops under stress most seasons.',stress:'On the West Coast, limited water and salt build-up are the usual causes.',pain:'On the West Coast, water limits and salinity are behind many of them.'},
-    mountain:{hero:'Growing in the Mountain West? Short seasons and big temperature swings leave little room for a setback.',stress:'In the Mountain West, cold snaps and wide day-to-night swings are common causes.',pain:'In the Mountain West, a short season makes every setback cost more.'},
-    central:{hero:'Growing in the Midwest, the Plains or Texas? When input prices are high, every pound of nutrient has to reach the crop.',stress:'Across the central states, summer heat and dry spells are the usual causes.',pain:'In the central states, input costs and summer dry spells are behind many of them.'},
-    east:{hero:'Growing in the East? Wet springs, compacted soil and a short window make early root growth matter.',stress:'In the East, cold wet springs and waterlogged, compacted soils are common causes.',pain:'In the East, compaction and wet springs are behind many of them.'}
+  const film = $('film'), phone = matchMedia('(max-width:600px)');
+  const load = () => {
+    const f = phone.matches ? VIDEO.tall : VIDEO.wide;
+    film.poster = f + '.webp'; film.src = f + '.mp4';
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) film.play().catch(() => {});
   };
-  const TZ={'America/Phoenix':'az','America/Los_Angeles':'west','America/Denver':'mountain','America/Boise':'mountain','America/Chicago':'central','America/Menominee':'central','America/New_York':'east','America/Detroit':'east'};
-  let r=new URLSearchParams(location.search).get('region');
-  if(!COPY[r]){let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-    r=TZ[tz]||(/^America\/(Indiana|Kentucky)\//.test(tz)?'east':/^America\/North_Dakota\//.test(tz)?'central':null);}
-  /* Ad landing: add ?for=hydro|soil|row|specialty to the link in an ad. It tailors the hero line and
-     adds a button that jumps to the matching section. Add #hydro (or any section id) to land there directly. */
-  const AD={
-    hydro:{hero:'Growing hydroponically? With no soil to buffer the plant, what is in your solution matters more.',btn:'See it for hydroponics',to:'#hydro'},
-    soil:{hero:'Growing in soil? The biology around your roots decides how much of your fertility program reaches the crop.',btn:'See what it does in soil',to:'#two'},
-    row:{hero:'Running row crops? When input prices are high, every pound of nutrient has to reach the crop.',btn:'See the cause and effect',to:'#two'},
-    specialty:{hero:'Growing specialty crops? Quality, shelf life and consistency are where the margin is.',btn:'See the trial results',to:'#evidence'}
-  };
-  const ad=AD[new URLSearchParams(location.search).get('for')];
-  if(ad){const g=document.getElementById('geo');g.textContent=ad.hero;g.hidden=false;const b=document.querySelector('.heroBox .btn-ghost');b.textContent=ad.btn;b.setAttribute('href',ad.to);document.documentElement.dataset.ad='1';}
-  if(!r)return;const c=COPY[r];
-  const g=document.getElementById('geo');
-  const s=document.getElementById('geo-stress');s.textContent=c.stress;s.hidden=false;
-  document.getElementById('geo-pain').textContent='Most of them come back to a hungry plant or tired soil. '+c.pain;
-  document.documentElement.dataset.region=r;
-})();
+  phone.addEventListener('change', load); load();
 
-/* ---------- Counters ---------- */
-(function(){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,end=+el.dataset.count,dec=+el.dataset.dec,unit=el.querySelector('small').outerHTML,t0=performance.now();
-    (function tick(n){const q=Math.min(1,(n-t0)/1400),v=end*(1-Math.pow(1-q,3));el.innerHTML=v.toFixed(dec)+unit;if(q<1)requestAnimationFrame(tick);})(t0);}),{threshold:.4});
-  document.querySelectorAll('[data-count]').forEach(n=>io.observe(n));
-})();
-
-/* ---------- Leads, popup, chat ---------- */
-async function saveLead(lead){
-  lead.page=location.href;lead.at=new Date().toISOString();
-  if(!LEAD_ENDPOINT){console.info('Lead (not sent yet: no endpoint set):',lead);return;}
-  try{await fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({page:location.pathname+location.hash},lead))});}catch(e){console.warn('Lead send failed',e);}
+  const seen = new IntersectionObserver(([e]) => $('bar').classList.toggle('on', !e.isIntersecting));
+  seen.observe($('go'));
 }
-function goBook(){if(!BOOKING_URL)return false;window.open(BOOKING_URL,'_blank','noopener');return true;}
-
-const modal=document.getElementById('modal'),form=document.getElementById('lead-form'),done=document.getElementById('lead-done');
-function openModal(kind){
-  form.hidden=false;done.hidden=true;form.reset();
-  document.getElementById('f-intent').value=kind;const q=kind==='question';
-  document.getElementById('m-title').textContent=q?'Ask us anything':'Book your free call';
-  document.getElementById('m-sub').textContent=q?"Send your question and we'll get back to you, usually within a day.":"Leave your details and we'll get you on the calendar.";
-  document.getElementById('f-q-label').textContent=q?'Your question':'What do you grow? (optional)';
-  document.getElementById('f-q').required=q;
-  document.getElementById('f-submit').textContent=q?'Send my question':'Continue to pick a time';
-  modal.classList.add('open');setTimeout(()=>document.getElementById('f-name').focus(),50);
-}
-document.querySelectorAll('[data-open]').forEach(b=>{b.href=leadForm(b.dataset.open);b.target='_blank';b.rel='noopener';});
-modal.addEventListener('click',e=>{if(e.target===modal||e.target.hasAttribute('data-close'))modal.classList.remove('open');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
-form.addEventListener('submit',async e=>{
-  e.preventDefault();const lead=Object.fromEntries(new FormData(form));lead.source='popup';await saveLead(lead);
-  form.hidden=true;done.hidden=false;const booked=lead.intent==='book'&&goBook();
-  document.getElementById('done-msg').textContent=booked?'Pick a time in the tab that just opened.':(lead.intent==='book'?"We'll text or email you shortly to set up a time.":"We got your question and will reply shortly.");
-});
-
-const chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),chatIn=document.getElementById('chat-in');
-const lead={source:'chat'};let step='start';
-function say(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
-function chips(opts){const c=document.createElement('div');c.className='qchips';opts.forEach(([label,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{c.remove();say(label,'me');fn();};c.appendChild(b);});msgs.appendChild(c);msgs.scrollTop=msgs.scrollHeight;}
-const prompts={question:'Sure. What would you like to know?',name:"What's your name?",email:'Thanks. Your email?',phone:'And the best phone number to reach you?',crop:'Last one: what do you grow, and roughly how many acres?'};
-function handoff(){step=null;say('The fastest way to reach us is a short form. A person on the team reads every one. You can also call 602-935-6424.');chips([['Open the form',()=>window.open(leadForm('chat'),'_blank','noopener')]]);}
-function ask(s){if(s==='name'||s==='question'){handoff();return;}step=s;say(prompts[s]);chatIn.focus();}
-function start(){
-  say("Hi, I'm the Fine Algae assistant. How can I help?");
-  chips([['Book a call',()=>{lead.intent='book';ask('name');}],['I have a question',()=>{lead.intent='question';ask('question');}],['Pricing and sizes',()=>{lead.intent='pricing';say('CV Grow (soil and field) and CV Hydro (hydroponics) come in 1 gal, 2.5 gal, 55 gal and 275 gal sizes. Pricing depends on volume, so a quick call is the fastest way to a quote.');chips([['Book a call',()=>{lead.intent='book';ask('name');}],['Email me a quote',()=>ask('name')]]);}]]);
-}
-async function finish(){
-  step='done';await saveLead({...lead});
-  if(lead.intent==='book'&&BOOKING_URL){say(`Thanks, ${lead.name}. Pick a time that works for you:`);chips([['Open the calendar',()=>goBook()]]);}
-  else say(`Thanks, ${lead.name}. We have your details and will reach out at ${lead.phone} or ${lead.email}.`);
-}
-document.getElementById('chat-form').addEventListener('submit',e=>{
-  e.preventDefault();const v=chatIn.value.trim();if(!v)return;chatIn.value='';say(v,'me');
-  if(step==='question'){lead.question=v;say("Good question. So we can get back to you:");ask('name');}
-  else if(step==='name'){lead.name=v;ask('email');}
-  else if(step==='email'){if(!/^\S+@\S+\.\S+$/.test(v)){say("That email doesn't look right. Could you check it?");return;}lead.email=v;ask('phone');}
-  else if(step==='phone'){if(v.replace(/\D/g,'').length<10){say('Could you include the full number with area code?');return;}lead.phone=v;ask('crop');}
-  else if(step==='crop'){lead.crop=v;finish();}
-  else if(step==='done'){say("Got it. I've added that to your note for the team.");lead.extra=(lead.extra?lead.extra+' | ':'')+v;saveLead({...lead});}
-  else{lead.question=v;lead.intent='question';say("Good question. So we can get back to you:");ask('name');}
-});
-let started=false;
-function toggleChat(open){chat.classList.toggle('open',open);if(open&&!started){started=true;start();}}
-document.getElementById('chat-btn').addEventListener('click',()=>toggleChat(!chat.classList.contains('open')));
-document.getElementById('chat-x').addEventListener('click',()=>toggleChat(false));
-document.getElementById('yr').textContent=new Date().getFullYear();
-if(new URLSearchParams(location.search).get('book'))openModal('book');
-
-/* ---------- Step buttons: move through the levels without scrolling ---------- */
-(function(){
-  const scenes=[...document.querySelectorAll('.scene')],NAMES=['Canopy','Leaf','Stem','Crown','Roots','Rhizosphere','Soil'];let anim=0;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function to(y,ms){cancelAnimationFrame(anim);if(still){scrollTo({top:y,behavior:'instant'});return;}const y0=scrollY,d=y-y0,t0=performance.now();
-    (function step(n){const q=Math.min(1,Math.max(0,(n-t0)/ms)),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;scrollTo({top:y0+d*e,behavior:'instant'});if(q<1)anim=requestAnimationFrame(step);})(t0);}
-  function go(i){if(i<=0){to(0,1600);return;}if(i>=scenes.length){to(document.querySelector('.solid').getBoundingClientRect().top+scrollY,1400);return;}const r=scenes[i].getBoundingClientRect();to(r.top+scrollY+r.height*.36-innerHeight/2,2000);}
-  scenes.forEach((s,i)=>{if(i)Reading.slides(window.__cards[i]);});Reading.dock({to,at:.36});
-  /* top menu */
-  const dr=document.getElementById('drawer');document.getElementById('menu-btn').onclick=()=>dr.classList.add('open');
-  dr.addEventListener('click',e=>{if(e.target===dr||e.target.closest('[data-dclose],a'))dr.classList.remove('open');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('open');});
-  document.querySelector('.heroBox .btn-ghost').addEventListener('click',e=>{if(e.currentTarget.getAttribute('href')==='#s1'){e.preventDefault();go(1);}});
-  ['wheel','touchmove'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(anim),{passive:true}));
-})();
-
-/* ---------- Details tabs ---------- */
-(function(){
-  const ids=[...document.querySelectorAll('#dtabs button')].map(b=>b.dataset.tab);
-  ids.forEach(id=>document.getElementById(id).classList.add('tabbed'));
-  function show(id,scroll){if(!ids.includes(id))return false;ids.forEach(i=>document.getElementById(i).classList.toggle('on',i===id));document.querySelectorAll('#dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));if(scroll)document.getElementById('details').scrollIntoView();return true;}
-  document.getElementById('dtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab,false);});
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&show(a.getAttribute('href').slice(1),true))e.preventDefault();});
-  addEventListener('hashchange',()=>show(location.hash.slice(1),true));
-  if(!show(location.hash.slice(1),false))show('two',false);else setTimeout(()=>document.getElementById('details').scrollIntoView(),60);
-})();
 </script>
-<div class="tip" id="tip" role="tooltip"></div>
-<script>
-/* ---------- Glossary: click an underlined word for a definition ---------- */
-const GLOSSARY=[
- ['Chloroplast','The small green compartment inside a leaf cell where photosynthesis happens.','chloroplasts'],
- ['Chlorophyll','The green pigment that captures light energy for photosynthesis.'],
- ['Stomata','Tiny pores on the leaf that open to let CO₂ in and water vapour out, and close to save water.','stoma'],
- ['Photosynthesis','How a plant uses light, water and CO₂ to make sugar, its source of energy and building material.','photosynthetic'],
- ['Photosystem II','The first step of the light-capturing machinery in a chloroplast. It is easily damaged by heat and stress.'],
- ['Xylem','The tubes that carry water and minerals up from the roots.'],
- ['Phloem','The tubes that carry sugar from the leaves to wherever the plant needs it.'],
- ['Amino acids','The building blocks of proteins. A plant can make its own, but that costs energy and nitrogen.','amino acid'],
- ['Polyamines','Small molecules made from amino acids that are involved in cell division, root growth and stress response.'],
- ['Polysaccharides','Long chains of sugars. Some act as signals to the plant; in soil they act as a glue between particles.'],
- ['β-glucan','A polysaccharide found in algae cell walls that plants can detect.'],
- ['Reactive oxygen species','Unstable oxygen molecules that build up under stress and damage membranes, proteins and DNA.'],
- ['Antioxidants','Molecules and enzymes that neutralise reactive oxygen species before they do damage.','antioxidant'],
- ['Glutathione','One of the main antioxidants a plant makes for itself. Glycine is one of its three parts.'],
- ['Proline','An amino acid plants accumulate under drought, salt and temperature stress to protect cells and hold water.'],
- ['Betaines','Small compounds that help cells keep their water balance under salt and drought stress.'],
- ['Turgor','The water pressure inside plant cells that keeps leaves and stems firm. When it drops, the plant wilts.'],
- ['Osmosis','The movement of water across a membrane from a weaker solution to a stronger one. It is how roots take in water.','osmotic'],
- ['Enzymes','Proteins that run the chemical reactions in a cell. Each one works best in a narrow temperature range.','enzyme'],
- ['Rhizosphere','The few millimetres of soil around a root, where roots and microbes trade sugars for nutrients.'],
- ['Mycorrhizal fungi','Fungi that attach to roots and extend their reach, trading water and phosphorus for sugar.'],
- ['Nitrogen-fixing bacteria','Bacteria that turn nitrogen gas from the air into a form plants can use.'],
- ['Root hairs','Microscopic extensions of root cells that do most of the water and nutrient uptake.','root hair'],
- ['Organic matter','Decomposed plant, animal and microbial material in soil. It holds water and nutrients and feeds soil life.'],
- ['Microalgae','Microscopic single-celled algae. Like plants they photosynthesise, and they are rich in protein.'],
- ['Biostimulant','A product that supports a plant’s own natural processes, such as nutrient uptake and stress tolerance. It is not a fertilizer or a pesticide.','biostimulants'],
- ['Photobioreactors','Closed, lit vessels for growing algae under controlled temperature, light and nutrients.','photobioreactor'],
- ['Salinity','The amount of dissolved salt in soil or water.']
-];
-const SHORT={'Chloroplast':'the green parts of a cell that catch light','Chlorophyll':'the green pigment that captures light','Stomata':'leaf pores','Photosynthesis':'making sugar from light','Xylem':'the water pipes','Phloem':'the sugar pipes','Amino acids':'the building blocks of protein','Polyamines':'growth compounds made from amino acids','Polysaccharides':'long chains of sugar','Reactive oxygen species':'unstable oxygen that damages cells','Antioxidants':'the plant\'s damage control','Betaines':'compounds that help cells hold water','Turgor':'the water pressure that keeps leaves firm','Enzymes':'the proteins that run a cell\'s chemistry','Mycorrhizal fungi':'fungi that extend the roots\' reach','Organic matter':'decayed plant and microbe material','Photobioreactors':'sealed, lit tanks','Cyanobacteria':'bacteria that photosynthesise','Salinity':'salt level'};
-function glossInline(){const seen=new Set();document.querySelectorAll('.card p .term,.card .fact .term').forEach(b=>{const k=b.dataset.term,g=SHORT[k];if(!g||seen.has(k)||/^(photosynthetic|osmotic)$/i.test(b.textContent))return;const nx=b.nextSibling,after=nx&&nx.nodeType===3?nx.textContent:'';if(/^(,| \() ?(the|a|an|one)\b/.test(after)||/^ \(/.test(after))return;seen.add(k);const s=document.createElement('span');s.className='gl';s.textContent=' ('+g+')';b.after(s);});}
-function wrapTerms(root){
-  const alias={},defs={};GLOSSARY.forEach(g=>{defs[g[0]]=g[1];[g[0]].concat(g.slice(2)).forEach(a=>alias[a.toLowerCase()]=g[0]);});
-  window.__defs=defs;
-  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const re=new RegExp('(^|[^\\p{L}])('+Object.keys(alias).sort((a,b)=>b.length-a.length).map(esc).join('|')+')(?![\\p{L}])','giu');
-  (root||document).querySelectorAll('.card p:not(.hint),.solid p,.chain li,.lead').forEach(el=>{
-    const seen=new Set(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
-    nodes.forEach(n=>{if(n.parentElement.closest('.term,a,button,.todo'))return;const txt=n.nodeValue;let last=0,frag=null,m;re.lastIndex=0;
-      while((m=re.exec(txt))){const key=alias[m[2].toLowerCase()];if(!key||seen.has(key))continue;seen.add(key);frag=frag||document.createDocumentFragment();const st=m.index+m[1].length;frag.append(txt.slice(last,st));const b=document.createElement('button');b.type='button';b.className='term';b.dataset.term=key;b.textContent=m[2];frag.append(b);last=st+m[2].length;}
-      if(frag){frag.append(txt.slice(last));n.replaceWith(frag);}});
-  });
-}
-(function(){
-  const tip=document.getElementById('tip');let open=null;
-  function hide(){tip.style.display='none';open=null;}
-  document.addEventListener('click',e=>{const b=e.target.closest('.term');if(!b){if(!e.target.closest('#tip'))hide();return;}
-    if(open===b){hide();return;}open=b;tip.innerHTML='';const h=document.createElement('b');h.textContent=b.dataset.term;tip.append(h,window.__defs[b.dataset.term]);tip.style.display='block';
-    const r=b.getBoundingClientRect(),w=tip.offsetWidth,ht=tip.offsetHeight;tip.style.left=Math.max(10,Math.min(r.left,innerWidth-w-10))+'px';tip.style.top=(r.bottom+8+ht>innerHeight?r.top-ht-8:r.bottom+8)+'px';});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide();});
-  addEventListener('scroll',hide,{passive:true});
-  wrapTerms();glossInline();
-})();
-</script>
-<div class="key" id="key" aria-label="Colour key"></div>
-<script>
-/* colour key for the level on screen */
-(function(){const K=[[],[['#74b88f','Chloroplasts']],[['#6fd3ff','Water rising in the xylem'],['#ffc46b','Sugar moving in the phloem']],[],[],[['#74b88f','Microalgae cells'],['#ddd3a0','Bacteria','rod'],['#e9e2cf','Fungal threads','rod'],['#ffcf7a','Nutrients (N, P, K)','ring']],[]];
-  const KD={'Chloroplasts':'The green parts inside a leaf cell where light, water and CO₂ are turned into sugar.','Water rising in the xylem':'Xylem is the set of tubes that carries water and minerals up from the roots.','Sugar moving in the phloem':'Phloem is the set of tubes that carries sugar from the leaves to wherever the plant is growing.','Microalgae cells':'Microalgae applied to the soil. As they break down they release amino acids and feed soil microbes.','Bacteria':'Single-celled soil microbes. Many free up nutrients the plant could not reach alone.','Fungal threads':'Fine threads of soil fungi that extend the reach of the roots.','Nutrients (N, P, K)':'Nitrogen, phosphorus and potassium, the three nutrients crops use most.'};const el=document.getElementById('key');let cur=-1;
-  function upd(){const s=[...document.querySelectorAll('.cards .slot')];let i=s.findIndex(x=>+x.style.opacity>.5);if(document.querySelector('.solid').getBoundingClientRect().top<innerHeight*.6)i=0;if(i<0||i===cur)return;cur=i;el.innerHTML='';(K[i]||[]).forEach(x=>{const sp=document.createElement('span'),d=document.createElement('i'),b=document.createElement('button');d.style.setProperty('--c',x[0]);if(x[2])d.className=x[2];b.type='button';b.className='term';b.dataset.term=x[1];b.textContent=x[1];try{defs[x[1]]=KD[x[1]]||'';}catch(e){}sp.append(d,b);el.append(sp);});}
-  addEventListener('scroll',upd,{passive:true});setInterval(upd,400);})();
-</script>
-<script>if(matchMedia('(min-width:721px)').matches)document.querySelectorAll('details.pain').forEach(d=>d.open=true);</script>
-<script>
-/* ---------- Quiet extras: rotating key label, swipe and arrow keys, soft background sound ---------- */
-(function(){
-  const key=document.getElementById('key');let ki=0;
-  if(key){const show=()=>{const s=[...key.children];if(!s.length)return;ki%=s.length;s.forEach((e,j)=>e.classList.toggle('on',j===ki));};
-    new MutationObserver(()=>{ki=0;show();}).observe(key,{childList:true});setInterval(()=>{ki++;show();},2800);show();}
-  const live=()=>{const s=[...document.querySelectorAll('.slot')].find(e=>+getComputedStyle(e).opacity>.6);return s&&s.querySelector('.card');};
-  const press=next=>{const c=live();if(!c)return;const b=c.querySelector(next?'.stepnav>button.next':'.stepnav>button:not(.next)');if(b)b.click();};
-  addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')press(true);else if(e.key==='ArrowLeft')press(false);});
-  /* soft generated pad: nothing is downloaded */
-  const btn=document.createElement('button');btn.type='button';btn.className='snd';btn.setAttribute('aria-label','Sound on or off');
-  btn.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
-  const mb=document.getElementById('menu-btn');if(mb)mb.before(btn);
-  let ctx=null,master=null,timer=0,on=false,want=true;try{want=localStorage.getItem('fa-sound')!=='off';}catch(e){}
-  btn.classList.toggle('off',!want);
-  const MOODS=[
-    {n:'Calm',lp:1500,len:13,gap:9000,bp:.75,arp:0,ch:[[146.83,220,293.66,369.99],[123.47,185,293.66,440],[98,146.83,246.94,369.99],[110,164.81,277.18,369.99]],bell:[587.33,659.25,739.99,880,987.77,1174.66]},
-    {n:'Deep',lp:700,len:18,gap:12000,bp:.3,arp:0,ch:[[73.42,110,146.83,174.61],[65.41,98,130.81,196],[58.27,87.31,116.54,174.61],[55,82.41,110,164.81]],bell:[293.66,349.23,440]},
-    {n:'Bright',lp:2600,len:10,gap:7000,bp:.95,arp:0,ch:[[261.63,392,523.25,659.25],[220,329.63,523.25,659.25],[174.61,261.63,440,523.25],[196,293.66,493.88,587.33]],bell:[783.99,880,1046.5,1174.66,1318.51,1567.98]},
-    {n:'Pulse',lp:1800,len:9,gap:8000,bp:.4,arp:1,ch:[[110,164.81,220,261.63],[87.31,130.81,174.61,261.63],[130.81,196,261.63,329.63],[98,146.83,196,293.66]],bell:[523.25,659.25,783.99]}];
-  let ci=0,mi=1;
-  const tip=document.createElement('span');tip.style.cssText='position:fixed;top:calc(64px + env(safe-area-inset-top));right:14px;z-index:60;font:500 .78rem/1 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:#fff;background:rgba(2,10,7,.85);border-radius:999px;padding:7px 12px;opacity:0;transition:opacity .3s;pointer-events:none';document.body.append(tip);let tipT=0;
-  const say=s=>{tip.textContent=s;tip.style.opacity=1;clearTimeout(tipT);tipT=setTimeout(()=>tip.style.opacity=0,1800);};
-  function pluck(f,t){const o=ctx.createOscillator(),v=ctx.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.035,t+.015);v.gain.exponentialRampToValueAtTime(.0005,t+.9);o.connect(v);v.connect(master.pre);o.start(t);o.stop(t+1);}
-  function note(f,t,len,g,type){const o=ctx.createOscillator(),o2=ctx.createOscillator(),v=ctx.createGain();o.type=o2.type=type||'sine';o.frequency.value=f;o2.frequency.value=f*1.004;
-    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+len*.35);v.gain.linearRampToValueAtTime(0,t+len);o.connect(v);o2.connect(v);v.connect(master.pre);o.start(t);o2.start(t);o.stop(t+len+.1);o2.stop(t+len+.1);}
-  function bell(f,t){const o=ctx.createOscillator(),v=ctx.createGain();o.type='sine';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.05,t+.04);v.gain.exponentialRampToValueAtTime(.0006,t+4.5);o.connect(v);v.connect(master.pre);o.start(t);o.stop(t+4.6);}
-  function tick(){if(!on)return;const M=MOODS[mi],t=ctx.currentTime+.1,c=M.ch[ci++%M.ch.length];master.lp.frequency.setTargetAtTime(M.lp,t,.5);c.forEach((f,j)=>note(f,t+j*.25,M.len,j?.05:.07,j>1?'triangle':'sine'));
-    for(let k=0;k<2;k++)if(Math.random()<M.bp)bell(M.bell[Math.floor(Math.random()*M.bell.length)],t+2+Math.random()*(M.gap/1000-3));
-    if(M.arp){const st=M.gap/16000;for(let k=0;k<16;k++)pluck(c[[0,1,2,3,2,1][k%6]]*2,t+k*st);}timer=setTimeout(tick,M.gap);}
-  function start(){if(on)return;try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();const out=ctx.createGain(),pre=ctx.createGain(),lp=ctx.createBiquadFilter(),dl=ctx.createDelay(1.5),fb=ctx.createGain();
-        lp.type='lowpass';lp.frequency.value=1500;dl.delayTime.value=.55;fb.gain.value=.38;pre.connect(lp);lp.connect(out);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(out);out.connect(ctx.destination);out.gain.value=0;master={out,pre,lp};}
-      ctx.resume();on=true;master.out.gain.cancelScheduledValues(ctx.currentTime);master.out.gain.linearRampToValueAtTime(.55,ctx.currentTime+4);tick();}catch(e){on=false;}}
-  function stop(){if(!on)return;on=false;clearTimeout(timer);master.out.gain.cancelScheduledValues(ctx.currentTime);master.out.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);setTimeout(()=>{if(!on&&ctx)ctx.suspend();},1000);}
-  btn.addEventListener('click',e=>{e.stopPropagation();want=!on;want?start():stop();say(want?'Music on':'Music off');try{localStorage.setItem('fa-sound',want?'on':'off');}catch(_){}btn.classList.toggle('off',!want);});
-  const first=e=>{if(e.target.closest&&e.target.closest('.snd'))return;removeEventListener('pointerdown',first,true);if(want)start();};addEventListener('pointerdown',first,true);
-  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume();});
-})();
-</script>
-<script>
-/* shorter button label on phones */
-(()=>{const b=document.querySelector('.heroBox .start'),mq=matchMedia('(max-width:820px)');if(!b||b.textContent.trim()!=='Start the descent')return;
-const set=()=>{b.textContent=mq.matches?'Descend':'Start the descent';};mq.addEventListener('change',set);set();})();
-</script>
-<script src="live.js"></script>
 </body>
 </html>
