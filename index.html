@@ -46,6 +46,7 @@
   .pick{background:#fff;border-radius:18px;padding:clamp(20px,2.6vw,34px);display:grid;gap:22px;color-scheme:light}
   legend{font-weight:700;padding:0;margin-bottom:10px}
   .opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
   .opts label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #b9cdc2;font-weight:650;line-height:1.3;cursor:pointer}
   .opts small{font-weight:450;font-size:14.5px;color:#41574b}
@@ -73,8 +74,8 @@
     .bar .btn{flex:1;min-height:50px;padding-inline:12px}
     footer .in{padding-bottom:100px}
   }
-  /* phones held upright get the vertical video (same test as in the script) */
-  @media (max-width:600px){video{aspect-ratio:9/16;max-height:78vh;max-height:78svh}}
+  /* phones: stacked products, and the vertical video (same test as in the script) */
+  @media (max-width:600px){.opts.three{grid-template-columns:minmax(0,1fr)}video{aspect-ratio:9/16;max-height:78vh;max-height:78svh}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
 </style>
 </head>
@@ -108,10 +109,11 @@
     </ul>
   </div>
   <form class="pick" id="pick">
-    <fieldset><legend>What are you growing in?</legend>
-      <div class="opts">
-        <label><input type="radio" name="product" id="p-grow" value="grow" data-name="CV Grow" checked>CV Grow<small>Soil, field, orchard, greenhouse</small></label>
-        <label><input type="radio" name="product" id="p-hydro" value="hydro" data-name="CV Hydro">CV Hydro<small>Hydroponics, vertical farms, microgreens</small></label>
+    <fieldset><legend>What do you grow?</legend>
+      <div class="opts three">
+        <label><input type="radio" name="product" id="p-grow" value="grow" data-name="CV Grow" checked>CV Grow<small>Specialty crops in soil, greenhouses</small></label>
+        <label><input type="radio" name="product" id="p-row" value="row" data-name="CV Row">CV Row<small>Row crops like corn and soybeans</small></label>
+        <label><input type="radio" name="product" id="p-hydro" value="hydro" data-name="CV Hydro">CV Hydro<small>Hydroponics</small></label>
       </div>
     </fieldset>
     <fieldset><legend>What size?</legend>
