@@ -76,7 +76,9 @@
   .opts button{min-height:56px;padding:10px 18px;border-radius:13px;text-align:left;font-weight:700;font-size:17px;line-height:1.3;box-shadow:inset 0 0 0 1.5px #a9beb2}
   .opts button:hover{background:var(--ink);color:#fff;box-shadow:none}
   .opts small{display:block;font-weight:450;font-size:14.5px;opacity:.75}
-  .back{min-height:44px;margin:8px 0 -12px -8px;padding:0 8px;font-weight:600;font-size:15px;color:#41574b}
+  .bar{align-items:center;min-height:32px;margin-bottom:8px}
+  .back{width:44px;height:44px;margin:-6px 0 -6px -14px;font-size:30px;line-height:1;color:#41574b}
+  .home{min-height:380px;display:grid;align-items:center}
   dialog{width:min(480px,100%);max-width:100%;max-height:100dvh;margin:auto;border:0;padding:0;border-radius:20px;background:#fff;color:var(--ink);overflow:auto}
   dialog::backdrop{background:rgba(3,14,8,.72)}
   dialog .bar{margin-right:52px}
@@ -104,18 +106,20 @@
     .hero{justify-content:flex-end;padding-bottom:22px}
     .hero h1{font-size:clamp(40px,11.6vw,72px)}
     .hero>.text p{margin-top:12px;font-size:16.5px}
-    .quiz{padding:18px}
+    .quiz{padding:14px 18px 18px}
     .quiz h2{font-size:24px}
-    .bar{margin-bottom:14px}
+    .bar{margin-bottom:4px}
+    .home{align-items:start}
     .opts{margin-top:14px;gap:8px}
-    .opts button{min-height:52px}
+    .opts button{min-height:50px;padding-block:6px}
+    .opts small{display:inline;margin-left:8px}
     .opts.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
     .opts.two-up button{text-align:center}
-    /* once someone starts answering, the headline makes room */
-    .started .hero h1{font-size:30px}
-    .started .hero>.text p{display:none}
-    .started:not(.dim) .cells i{opacity:.55}
-    .cells::after{background:linear-gradient(rgba(4,18,10,.7),transparent 18%,transparent 34%,rgba(4,18,10,.88) 72%)}
+    /* room for the tallest question, so the headline never moves between steps */
+    .home{min-height:308px}
+    .quiz form{margin-top:12px;gap:11px}
+    .quiz form input:not([type=checkbox]){min-height:46px}
+    .cells::after{background:linear-gradient(rgba(4,18,10,.72),rgba(4,18,10,.5) 22%,rgba(4,18,10,.66) 42%,rgba(4,18,10,.9) 72%)}
     footer{font-size:10px;line-height:1.35}
     .text p{margin-top:10px}
     .text .btn{margin-top:16px;width:100%}
@@ -209,7 +213,6 @@
 
 <template id="t-contact">
   <form id="lead" novalidate>
-    <label>Name<input id="f-name" name="name" autocomplete="name" maxlength="120"></label>
     <div class="pair">
       <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
       <label>Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="200"></label>
@@ -269,39 +272,42 @@
   const ASK = {
     grower: {q:'Are you a grower?', two:true, a:[['yes','Yes'],['no','No']]},
     who:    {q:'What describes you best?', a:[['distributor','Distributor or dealer'],['enthusiast','Interested or learning'],['other','Something else']]},   // the ids are Tilfully's own
-    crop:   {q:'What do you grow?', a:[['row',CROP.row,'Corn, soybeans and similar'],['grow',CROP.grow,'In soil or a greenhouse'],['hydro',CROP.hydro,'Any soilless system']]},
+    crop:   {q:'What do you grow?', a:[['row',CROP.row,'Corn, soybeans'],['grow',CROP.grow,'Soil, greenhouse'],['hydro',CROP.hydro,'No soil']]},
     size:   {q:'How big is your operation?', two:true, a:[['Garden','Garden'],['Under 20 acres','Under 20 acres'],['20 to 100 acres','20 to 100 acres'],['100+ acres','100+ acres']]},
     system: {q:'How big is your system?', a:[['Home setup','Home setup'],['Small commercial','Small commercial'],['Large commercial','Large commercial']]}
   };
   const quiz = $('quiz'), box = $('ask');
   const from = (new URLSearchParams(location.search).get('for') || 'site').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'site';   // ?for=NAME on a link you share shows up on the lead
-  let said = {}, past = [], want = {}, pass = null;
+  let said = {}, past = [], want = {}, pass = null, name = '';
 
   const step = () => !said.grower ? 'grower' : said.grower === 'no' ? (said.who ? '' : 'who') : !said.crop ? 'crop' : said.crop === 'hydro' ? (said.system ? '' : 'system') : said.size ? '' : 'size';
+  const LAST = 2;   // after the taps: the name, then a phone or email
 
   const head = (text, focus) => { const h = el('h2', {textContent: text, tabIndex: -1}); if (focus) setTimeout(() => h.focus({preventScroll:true})); return h; };
   const draw = focus => {
-    const key = step(), total = said.grower === 'no' ? 3 : 4, left = key === 'grower' ? 3 : key === 'crop' ? 2 : key ? 1 : 0;
+    const key = step(), taps = said.grower === 'no' ? 2 : 3, total = taps + LAST, left = key === 'grower' ? total - 1 : key === 'crop' ? 3 : key ? 2 : said.name ? 0 : 1;
     const bar = el('div', {className:'bar'}); for (let i = 0; i < total; i++) bar.append(el('i', {className: i < total - left ? 'on' : ''}));
-    bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Step ' + (total - left) + ' of ' + total);
+    if (past.length) { const b = el('button', {type:'button', className:'back', textContent:'‹'}); b.setAttribute('aria-label', 'Back'); b.addEventListener('click', () => { delete said[past.pop()]; draw(true); }); bar.prepend(b); }
     const out = [bar];
     if (key) {
       const list = el('div', {className: 'opts' + (ASK[key].two ? ' two-up' : '')});
       for (const [value, label, more] of ASK[key].a) {
         const b = el('button', {type:'button'}, label, ...(more ? [el('small', {textContent: more})] : []));
-        b.addEventListener('click', () => { said[key] = value; past.push(key); $('app').classList.add('started'); if (LIVE) freshPass().catch(() => {}); draw(true); });
+        b.addEventListener('click', () => { said[key] = value; past.push(key); if (LIVE) freshPass().catch(() => {}); draw(true); });
         list.append(b);
       }
       out.push(head(ASK[key].q, focus), list);
-    } else {
-      const fit = PRODUCT[said.crop];
-      out.push(head(fit ? fit + ' is made for you.' : 'How can we reach you?', focus), el('p', {textContent: "Leave your name and a phone or email. We'll reach out to talk it through."}), $('t-contact').content.cloneNode(true));
-    }
-    if (past.length) { const b = el('button', {type:'button', className:'back', textContent:'‹ Back'}); b.addEventListener('click', () => { delete said[past.pop()]; if (!past.length && !box.open) $('app').classList.remove('started'); draw(true); }); out.push(b); }
+    } else if (!said.name) {
+      const fit = PRODUCT[said.crop], input = el('input', {id:'f-name', name:'name', autocomplete:'name', maxLength:120, value: name}), msg = el('p', {id:'msg'});
+      input.setAttribute('aria-label', 'Your name'); msg.setAttribute('role', 'alert');
+      const form = el('form', {noValidate:true}, input, msg, el('button', {className:'btn', textContent:'Next'}));
+      form.addEventListener('submit', e => { e.preventDefault(); name = input.value.trim(); if (!name) { msg.textContent = 'Please add your name.'; input.focus(); return; } said.name = name; past.push('name'); draw(true); });
+      out.push(head((fit ? fit + ' is made for you. ' : '') + "What's your name?", focus), form);
+    } else out.push(head('Where can we reach you?', focus), $('t-contact').content.cloneNode(true));
     quiz.replaceChildren(...out);
-    const form = quiz.querySelector('form'); if (form) { form.addEventListener('submit', send); consent(); }
+    const form = quiz.querySelector('#lead'); if (form) { form.addEventListener('submit', send); consent(); }
   };
-  const reset = () => { said = {}; past = []; want = {}; $('app').classList.remove('started'); draw(); };
+  const reset = () => { said = {}; past = []; want = {}; draw(); };
 
   /* Every button outside the first slide opens the same questions in a popup, with what we already know filled in */
   document.addEventListener('click', e => {
@@ -334,7 +340,7 @@
     const answers = grower ? Object.assign({crops: CROP[said.crop]}, said.size && {acres: said.size}) : {};
     const r = await fetch(TILFULLY + '/api/lead-form/submit', {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({
       l: LINK, key: pass.key, issued: pass.issued, ticket: pass.ticket, src: from + '-' + (want.tag || 'quiz-' + (said.crop || said.who)), category: grower ? 'farmer' : said.who,
-      name: F.name.value.trim(), phone: F.phone.value.trim(), email: F.email.value.trim(), message: about.filter(Boolean).join('. '),
+      name: said.name, phone: F.phone.value.trim(), email: F.email.value.trim(), message: about.filter(Boolean).join('. '),
       answers, consent: F.consent.checked, website: F.website.value})});
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok) { pass = null; return ''; }
@@ -347,7 +353,6 @@
     e.preventDefault();
     const F = e.target.elements, msg = $('msg'), go = $('send');
     const say = (text, field) => { msg.textContent = text; field?.focus(); };
-    if (!F.name.value.trim()) return say('Please add your name.', F.name);
     if (!F.phone.value.trim() && !F.email.value.trim()) return say('Please add a phone number or an email.', F.phone);
     if (F.email.value.trim() && !F.email.checkValidity()) return say('Please check your email address.', F.email);
     say(''); go.disabled = true; go.textContent = 'Sending…';
