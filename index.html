@@ -4,179 +4,326 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fine Algae</title>
-<meta name="claude:search" content="Landing page for Fine Algae, a microalgae biostimulant for farms and hydroponic growers. A visitor watches a short video, picks a product and size to ask about, or books a call. Dark green with a mint product section.">
-<meta name="description" content="Pure CV is an OMRI Listed microalgae biostimulant that runs through the irrigation you already have. Book a call with Fine Algae.">
+<meta name="description" content="Pure CV is an OMRI Listed microalgae biostimulant for specialty crops, row crops and hydroponics. Book a call with Fine Algae.">
 <meta name="theme-color" content="#0a2417">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-180.png">
 <style>
-  :root{--deep:#0a2417;--ink:#0d2318;--mint:#a9d3c1;--cream:#f5efe4;--soft:#c5d8cd}
+  :root{--deep:#0a2417;--ink:#0d2318;--mint:#a9d3c1;--cream:#f5efe4;--soft:#c5d8cd;--gut:max(20px,calc((100vw - 1240px)/2),env(safe-area-inset-left),env(safe-area-inset-right))}
   *{box-sizing:border-box;min-width:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%}
   body{margin:0;color-scheme:dark;background:var(--deep);color:#fff;font:17px/1.5 "Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  h1,h2,p,ul,fieldset{margin:0;padding:0;border:0}
-  h1,h2{line-height:1.05;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+  h1,h2,p,ul{margin:0;padding:0}
+  h1,h2{line-height:1.06;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
   a{color:inherit}
-  .in{max-width:1240px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  button,input,select{font:inherit;color:inherit}
+  button{border:0;background:none;cursor:pointer}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 26px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;text-decoration:none;text-align:center}
   .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
-  .btn.dark{background:var(--ink);color:#fff}
   .btn:hover{filter:brightness(1.08)}
   :focus-visible{outline:3px solid #fff;outline-offset:3px}
-  .shop :focus-visible{outline-color:var(--ink)}
 
-  header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+  /* one screen: header, slides, tabs */
+  .app{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--gut)}
   .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none}
   .logo img{width:30px;height:30px;border-radius:8px}
+  .side{display:flex;align-items:center;gap:22px}
   .tel{font-weight:650;text-decoration:none;padding:10px 0}
+  .side .btn{min-height:46px;padding:8px 22px}
 
-  .hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center;padding-block:clamp(16px,4vh,52px) clamp(36px,7vh,76px)}
-  h1{font-size:clamp(38px,4.5vw,62px)}
-  .hero p{color:var(--soft);font-size:18px;margin-top:18px;max-width:34em}
-  .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-  .hero .hint{font-size:15px;margin-top:14px}
-  video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#06170e}
+  .track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(28px,4vw,60px);align-items:center;padding:12px var(--gut)}
+  h1,h2{font-size:clamp(36px,4.3vw,60px)}
+  .text p{color:var(--soft);font-size:18px;margin-top:16px;max-width:34em}
+  .text .btn{margin-top:26px}
+  .text .fine{font-size:15px;margin-top:14px}
+  .pic{display:block;width:100%;height:min(62vh,560px);object-fit:cover;border-radius:18px;background:#06170e}
+  video.pic{height:auto;aspect-ratio:16/9;object-fit:contain}
+  .sizes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .sizes button{min-height:48px;padding:8px 18px;border-radius:12px;font-weight:650;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+  .sizes button:hover{background:var(--mint);color:var(--ink);box-shadow:none}
+  .text .ask{color:#fff;font-weight:700;font-size:17px;margin-top:24px}
+  .steps{list-style:none;display:grid;gap:12px;margin-top:20px;font-size:18px;color:var(--soft)}
+  .steps b{display:block;color:#fff}
+  .two{display:flex;flex-wrap:wrap;gap:0 12px}
 
-  .shop{background:var(--mint);color:var(--ink)}
-  .shop .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);padding-block:clamp(40px,7vh,72px)}
-  h2{font-size:clamp(30px,3.2vw,42px)}
-  .why{list-style:none;margin-top:24px;display:grid;gap:16px}
-  .why b{display:block}
-  .pick{background:#fff;border-radius:18px;padding:clamp(20px,2.6vw,34px);display:grid;gap:22px;color-scheme:light}
-  legend{font-weight:700;padding:0;margin-bottom:10px}
-  .opts{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .opts.five{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .opts label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:10px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px #b9cdc2;font-weight:650;line-height:1.3;cursor:pointer}
-  .opts small{font-weight:450;font-size:14.5px;color:#41574b}
-  .five label{text-align:center;padding-inline:6px}
-  .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-  .opts label:has(:checked){background:var(--ink);color:#fff;box-shadow:none}
-  .opts label:has(:checked) small{color:var(--soft)}
-  .opts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
-  .pick .fine{font-size:15px;color:#41574b;margin-top:-10px}
+  nav{display:flex;justify-content:center;gap:6px;padding:10px 12px max(14px,env(safe-area-inset-bottom))}
+  nav button{white-space:nowrap;min-height:44px;padding:6px 18px;border-radius:999px;font-weight:650;color:var(--soft)}
+  nav button:hover{color:#fff}
+  nav [aria-current]{background:var(--mint);color:var(--ink)!important}
+  nav #auto{font-weight:500;font-size:15px}
 
-  footer{font-size:14px;color:var(--soft)}
-  footer .in{padding-block:32px 40px;display:grid;gap:10px}
-  footer p{max-width:100ch}
-  .bar{display:none}
+  footer{font-size:13.5px;color:var(--soft);padding:22px var(--gut) 32px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:8px}
+  footer p{max-width:110ch}
 
+  dialog{width:min(520px,100%);max-width:100%;max-height:100dvh;margin:auto;border:0;padding:26px;border-radius:20px;background:#fff;color:var(--ink);color-scheme:light;overflow:auto}
+  dialog::backdrop{background:rgba(3,14,8,.72)}
+  dialog h2{font-size:28px;padding-right:44px}
+  dialog p{margin-top:8px;color:#41574b}
+  dialog :focus-visible{outline-color:var(--ink)}
+  form{display:grid;gap:14px;margin-top:18px}
+  form label{display:grid;gap:5px;font-weight:650;font-size:15.5px}
+  form small{font-weight:450;color:#41574b;font-size:14px}
+  form input:not([type=checkbox]),form select{width:100%;min-height:48px;padding:10px 13px;font-size:16px;border:1.5px solid #9fb6aa;border-radius:11px;background:#fff}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  form .tick{grid-template-columns:22px minmax(0,1fr);gap:10px;font-weight:450;font-size:15px}
+  .tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+  form .btn,#done .btn{background:var(--ink);color:#fff}
+  .btn:disabled{opacity:.6;cursor:default}
+  .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1}
+  #msg{margin:0;color:#a3200d;font-weight:600}
+  #msg:empty{display:none}
+  .trap{position:absolute;left:-9999px}
+  [hidden]{display:none!important}
+
+  /* tablets and phones: picture on top, words and button under it */
   @media (max-width:820px){
-    .hero .in,.shop .in{grid-template-columns:minmax(0,1fr)}
-    .hero .in{padding-top:12px}
-    .shop .in>div{display:contents}.why{order:2;margin-top:0}
-    .go .btn{flex:1 1 100%}
-    .opts.five{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .five label:last-child{grid-column:1/-1}
-    .bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:var(--deep);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
-    .bar.on{transform:none;visibility:visible}
-    .bar .btn{flex:1;min-height:50px;padding-inline:12px}
-    footer .in{padding-bottom:100px}
+    .side .btn{display:none}
+    .slide{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding-block:0 6px}
+    h1,h2{font-size:clamp(29px,7.6vw,44px)}
+    .text p,.steps{font-size:16.5px}
+    .text p{margin-top:10px}
+    .text .btn{margin-top:16px;width:100%}
+    .text .ask{margin-top:16px}
+    .text .fine{font-size:14px;margin-top:10px}
+    .steps{gap:8px;margin-top:12px}
+    .two .btn{flex:1;width:auto}
+    .pic{flex:1 1 180px;min-height:110px;height:0}
+    video.pic{flex:none;height:auto}
+    nav{gap:0;justify-content:space-between}
+    nav button{padding:6px 11px;font-size:15px}
+    nav #auto{font-size:14px}
   }
-  /* phones: stacked products, and the vertical video (same test as in the script) */
-  @media (max-width:600px){.opts.three{grid-template-columns:minmax(0,1fr)}video{aspect-ratio:9/16;max-height:78vh;max-height:78svh}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+  /* phones: the vertical video (the script uses the same test) */
+  @media (max-width:600px){video.pic{flex:1 1 300px;min-height:180px;height:0;aspect-ratio:auto;background:none;border-radius:0}.sizes{gap:8px}.sizes button{padding:8px 13px;font-size:15.5px}
+    dialog{padding:20px;margin:auto 0 0;border-radius:20px 20px 0 0}}
+  @media (prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<header><div class="in">
+<div class="app">
+<header>
   <a class="logo" href="/"><img src="icon-180.png" alt="">Fine Algae</a>
-  <a class="tel" href="tel:+16029356424">602-935-6424</a>
-</div></header>
+  <div class="side"><a class="tel" href="tel:+16029356424">602-935-6424</a><button class="btn" data-ask="book">Book a call</button></div>
+</header>
 
-<main>
-<section class="hero"><div class="in">
-  <div>
-    <h1>Microalgae that feeds your crop and your soil.</h1>
-    <p>Pure CV™ is an OMRI Listed® biostimulant that runs through the irrigation you already have. Tell us what you grow and we'll suggest a rate and a trial size.</p>
-    <div class="go" id="go">
-      <a class="btn" data-book href="tel:+16029356424">Book a free 15-minute call</a>
-      <a class="btn line" href="#products">See products and sizes</a>
+<main class="track" id="track" aria-label="Fine Algae products" tabindex="-1">
+  <section class="slide" id="pure-cv" aria-label="Pure CV">
+    <video class="pic" id="film" controls muted playsinline preload="metadata" aria-label="How Pure CV microalgae works, from the leaf down to the soil"></video>
+    <div class="text">
+      <h1>Microalgae that feeds your crop and your soil.</h1>
+      <p>Pure CV™ is an OMRI Listed® biostimulant. Amino acids for the plant, food for the soil microbes, through the irrigation you already have.</p>
+      <button class="btn" data-ask="book">Book a free 15-minute call</button>
     </div>
-    <p class="hint" id="hint">Leave your number or email and we'll set up a time.</p>
-  </div>
-  <video id="film" controls muted loop playsinline preload="metadata" aria-label="How Pure CV microalgae works, from the leaf down to the soil"></video>
-</div></section>
+  </section>
 
-<section class="shop" id="products"><div class="in">
-  <div>
-    <h2>Find your product and size</h2>
-    <ul class="why">
-      <li><b>Feeds the plant</b>Amino acids for leaves, roots and handling stress.</li>
-      <li><b>Feeds the soil</b>Food for the microbes that free up nutrients.</li>
-      <li><b>2.3× the fresh weight</b>Lettuce treated with CV Grow against untreated, in an independent 21-day study. Your results will vary.</li>
-    </ul>
-  </div>
-  <form class="pick" id="pick">
-    <fieldset><legend>What do you grow?</legend>
-      <div class="opts three">
-        <label><input type="radio" name="product" id="p-grow" value="grow" data-name="CV Grow" checked>CV Grow<small>Specialty crops in soil, greenhouses</small></label>
-        <label><input type="radio" name="product" id="p-row" value="row" data-name="CV Row">CV Row<small>Row crops like corn and soybeans</small></label>
-        <label><input type="radio" name="product" id="p-hydro" value="hydro" data-name="CV Hydro">CV Hydro<small>Hydroponics</small></label>
-      </div>
-    </fieldset>
-    <fieldset><legend>What size?</legend>
-      <div class="opts five">
-        <label><input type="radio" name="size" id="s-1" value="1gal" data-name="1 gal">1 gal</label>
-        <label><input type="radio" name="size" id="s-2" value="2-5gal" data-name="2.5 gal">2.5 gal</label>
-        <label><input type="radio" name="size" id="s-55" value="55gal" data-name="55 gal drum">55 gal drum</label>
-        <label><input type="radio" name="size" id="s-275" value="275gal" data-name="275 gal tote">275 gal tote</label>
-        <label><input type="radio" name="size" id="s-any" value="unsure" data-name="" checked>Not sure</label>
-      </div>
-    </fieldset>
-    <a class="btn dark" id="ask" href="tel:+16029356424">I'm interested in CV Grow</a>
-    <p class="fine">Leave your name and a number or email. We'll follow up with pricing. No payment on this site.</p>
-  </form>
-</div></section>
+  <section class="slide" id="grow" aria-label="CV Grow">
+    <img class="pic" src="slides/grow.webp" alt="A plant with its roots spreading through soil" style="object-position:58% 60%">
+    <div class="text">
+      <h2>CV Grow</h2>
+      <p>For specialty crops in soil and greenhouses. In an independent 21-day study, treated lettuce averaged 2.3× the fresh weight of untreated. Your results will vary.</p>
+      <p class="ask">Which size are you interested in?</p>
+      <div class="sizes" data-product="grow" data-name="CV Grow"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="row" aria-label="CV Row">
+    <img class="pic" src="slides/row.webp" alt="Crumbly field soil with young shoots at the surface" loading="lazy">
+    <div class="text">
+      <h2>CV Row</h2>
+      <p>For row crops like corn and soybeans. It feeds the plant, and it feeds the soil microbes that free up nutrients for your crop.</p>
+      <p class="ask">Which size are you interested in?</p>
+      <div class="sizes" data-product="row" data-name="CV Row"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="hydro" aria-label="CV Hydro">
+    <img class="pic" src="slides/hydro.webp" alt="A plant in a net cup with its roots in water" loading="lazy" style="object-position:58% 50%">
+    <div class="text">
+      <h2>CV Hydro</h2>
+      <p>For hydroponics. Add it to the nutrient solution you already run, so the amino acids go straight to the roots. No new equipment.</p>
+      <p class="ask">Which size are you interested in?</p>
+      <div class="sizes" data-product="hydro" data-name="CV Hydro"></div>
+    </div>
+  </section>
+
+  <section class="slide" id="call" aria-label="Your call">
+    <img class="pic" src="slides/call.webp" alt="Healthy soil held together in crumbs" loading="lazy">
+    <div class="text">
+      <h2>Tell us what you grow.</h2>
+      <ul class="steps">
+        <li><b>We learn about your operation</b>Your field, greenhouse or hydroponic system.</li>
+        <li><b>We suggest a fit</b>A product, a rate and a trial size.</li>
+        <li><b>You try it on your own crop</b>And see how it does.</li>
+      </ul>
+      <div class="two"><button class="btn" data-ask="book">Book a call</button><a class="btn line" href="tel:+16029356424">Call now</a></div>
+    </div>
+  </section>
 </main>
 
-<footer><div class="in">
-  <p>Fine Algae · <a href="tel:+16029356424">602-935-6424</a> · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
-  <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product. The video is an illustration, not microscope footage, and is not to scale.</p>
-</div></footer>
-
-<nav class="bar" id="bar" aria-label="Contact">
-  <a class="btn line" href="tel:+16029356424">Call us</a>
-  <a class="btn" data-book href="tel:+16029356424">Book a call</a>
+<nav id="tabs" aria-label="Slides">
+  <button data-to="pure-cv">Pure CV</button><button data-to="grow">Grow</button><button data-to="row">Row</button><button data-to="hydro">Hydro</button><button data-to="call">Book</button>
+  <button id="auto" hidden>Pause</button>
 </nav>
+</div>
+
+<footer>
+  <p>Fine Algae · <a href="tel:+16029356424">602-935-6424</a> · <a href="mailto:josh@finealgae.com">josh@finealgae.com</a></p>
+  <p>Pure CV™ is OMRI Listed® for use in organic production. Pure CV™ products are naturally derived, non-synthetic biostimulants. They are not fertilizers, plant regulators or pesticides. References to research describe independent third-party studies of microalgae and are not claims about the suitability or function of any product. The video and pictures are illustrations, not microscope footage, and are not to scale.</p>
+</footer>
+
+<dialog id="ask" aria-labelledby="ask-title">
+  <button class="x" id="close" aria-label="Close">×</button>
+  <div id="fill">
+    <h2 id="ask-title">Book a free call</h2>
+    <p id="ask-sub"></p>
+    <form id="lead" novalidate>
+      <label>Name<input id="f-name" name="name" autocomplete="name" maxlength="120"></label>
+      <div class="pair">
+        <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+        <label>Email<input id="f-email" name="email" type="email" autocomplete="email" maxlength="200"></label>
+      </div>
+      <label>You are a<select id="f-who" name="category"><option value="">Choose one</option><option value="farmer">Farmer or grower</option><option value="distributor">Distributor or dealer</option><option value="other">Something else</option></select></label>
+      <label><span>What do you grow? <small>(optional)</small></span><input id="f-crop" name="crop" maxlength="300" placeholder="Crop, and acres or system size"></label>
+      <label id="when"><span>Good times to call <small>(optional)</small></span><input id="f-when" name="when" maxlength="200"></label>
+      <label class="tick" id="consent" hidden><input id="f-consent" name="consent" type="checkbox"><span></span></label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p id="msg" role="alert"></p>
+      <button class="btn" id="send">Send</button>
+    </form>
+  </div>
+  <div id="done" hidden>
+    <h2 id="done-title" tabindex="-1">Thanks, we got it.</h2>
+    <p id="done-sub">Someone from Fine Algae will reach out to you. Need us sooner? Call 602-935-6424.</p>
+    <p><button class="btn" id="ok">Back to the site</button></p>
+  </div>
+</dialog>
 
 <script>
 {
   /* ===== SETTINGS ===== */
-  const BOOKING_URL = '';   // paste a booking calendar link here; until then "Book" opens the Tilfully lead form
-  const LEAD_FORM_URL = 'https://www.tilfully.com/l/b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';
+  const TILFULLY = 'https://www.tilfully.com';
+  const LINK = 'b3JnX3Bmdgo2ZWJhN2MyZGU2NmJhMWFlMjhmOTdmNjEKMTgyODY2MjQzMQ.06da69b2f57e9c85b7267f7d0c356b83';   // the lead form link made in Tilfully
   const VIDEO = {wide:'video/wide', tall:'video/tall'};   // each needs a .mp4 and a .webp cover picture
+  const SIZES = [['1gal','1 gal'],['2-5gal','2.5 gal'],['55gal','55 gal drum'],['275gal','275 gal tote'],['unsure','Not sure']];
+  const SECONDS = 7;   // how long each product stays up while the slides move by themselves
   /* ==================== */
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+  const LIVE = /(^|\.)finealgae\.com$/.test(location.hostname);   // anywhere else is a preview: the form works but sends nothing
 
-  /* The tag tells Tilfully which button, product and size a lead came from. ?for=NAME on a link you share replaces "site". Tilfully takes letters, digits and dashes, 40 at most. */
-  const from = (new URLSearchParams(location.search).get('for') || 'site').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'site';
-  const lead = what => LEAD_FORM_URL + '?src=' + from + '-' + what;
-  const out = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; };
+  document.querySelectorAll('.sizes').forEach(box => {
+    for (const [tag, name] of SIZES) {
+      const b = document.createElement('button');
+      b.textContent = name; b.dataset.ask = box.dataset.product + '-' + tag;
+      b.dataset.what = box.dataset.name + (tag === 'unsure' ? '' : ', ' + name);
+      box.append(b);
+    }
+  });
 
-  document.querySelectorAll('[data-book]').forEach(a => out(a, BOOKING_URL || lead('book')));
-  if (BOOKING_URL) $('hint').textContent = 'Pick a time that works for you.';
-
-  const sync = () => {
-    const p = document.querySelector('[name=product]:checked'), s = document.querySelector('[name=size]:checked');
-    $('ask').textContent = "I'm interested in " + p.dataset.name + (s.dataset.name ? ', ' + s.dataset.name : '');
-    out($('ask'), lead(p.value + '-' + s.value));
+  /* ---------- Slides ---------- */
+  const track = $('track'), slides = [...track.children], tabs = [...document.querySelectorAll('[data-to]')], film = $('film');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let now = -1, timer = 0, auto = !still;
+  const go = i => track.scrollTo({left: i * track.clientWidth});
+  const next = () => { if (auto && now < slides.length - 1) go(now + 1); };
+  const stop = () => { auto = false; clearTimeout(timer); $('auto').hidden = true; };
+  const show = i => {
+    if (i === now) return;
+    now = i; clearTimeout(timer);
+    slides.forEach((s, n) => s.inert = n !== i);
+    tabs.forEach((t, n) => n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+    if (i === 0) { if (!still) film.play().catch(() => {}); } else film.pause();
+    if (i === slides.length - 1) stop();
+    if (auto && i > 0) timer = setTimeout(next, SECONDS * 1000);
   };
-  $('pick').addEventListener('change', sync);
-  $('pick').addEventListener('submit', e => e.preventDefault());
-  sync();
+  track.addEventListener('scroll', () => show(Math.round(track.scrollLeft / track.clientWidth)), {passive:true});
+  addEventListener('resize', () => track.scrollTo({left: now * track.clientWidth, behavior:'instant'}));
+  tabs.forEach((t, i) => t.addEventListener('click', () => { stop(); go(i); }));
+  $('auto').addEventListener('click', stop);
+  track.addEventListener('pointerdown', stop); track.addEventListener('wheel', stop, {passive:true});
+  addEventListener('keydown', e => {
+    stop();
+    if ($('ask').open || /INPUT|SELECT|VIDEO/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') go(Math.min(now + 1, slides.length - 1));
+    if (e.key === 'ArrowLeft') go(Math.max(now - 1, 0));
+  });
+  film.addEventListener('ended', next);
 
-  const film = $('film'), phone = matchMedia('(max-width:600px)');
-  const load = () => {
-    const f = phone.matches ? VIDEO.tall : VIDEO.wide;
-    film.poster = f + '.webp'; film.src = f + '.mp4';
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) film.play().catch(() => {});
-  };
+  const phone = matchMedia('(max-width:600px)');
+  const load = () => { const f = phone.matches ? VIDEO.tall : VIDEO.wide; film.poster = f + '.webp'; film.src = f + '.mp4'; if (!still && now <= 0) film.play().catch(() => {}); };
   phone.addEventListener('change', load); load();
+  $('auto').hidden = !auto;
+  const first = Math.max(0, slides.findIndex(s => '#' + s.id === location.hash));   // finealgae.com/#row opens on CV Row
+  if (first) { stop(); track.scrollTo({left: first * track.clientWidth, behavior:'instant'}); }
+  show(first);
 
-  const seen = new IntersectionObserver(([e]) => $('bar').classList.toggle('on', !e.isIntersecting));
-  seen.observe($('go'));
+  /* ---------- The form: stays on this page, and Tilfully gets the details ---------- */
+  const form = $('lead'), box = $('ask'), F = form.elements;
+  const from = (new URLSearchParams(location.search).get('for') || 'site').replace(/[^A-Za-z0-9-]/g, '').slice(0, 20) || 'site';   // ?for=NAME on a link you share shows up on the lead
+  let want = {}, pass = null;
+
+  /* Tilfully hands out a pass per message. It drops anything sent within 3 seconds of the pass, as bots do, and a pass lasts 2 hours. */
+  const getPass = async () => {
+    const r = await fetch(TILFULLY + '/l/' + LINK, {credentials:'omit'});
+    if (!r.ok) throw Error('pass ' + r.status);
+    pass = Object.assign(await r.json(), {at: Date.now()});
+    $('consent').querySelector('span').textContent = pass.consent; $('consent').hidden = !pass.consent;
+  };
+  const freshPass = () => pass && Date.now() - pass.at < 90 * 60e3 ? Promise.resolve() : getPass();
+
+  const open = b => {
+    stop(); film.pause();
+    want = {tag: b.dataset.ask, what: b.dataset.what || ''};
+    const book = want.tag === 'book';
+    $('ask-title').textContent = book ? 'Book a free call' : want.what;
+    $('ask-sub').textContent = book ? "Leave a number or email and we'll set up a time." : "Leave a number or email and we'll follow up about pricing.";
+    $('when').hidden = !book; $('msg').textContent = '';
+    $('fill').hidden = false; $('done').hidden = true;
+    box.showModal();
+    if (LIVE) freshPass().catch(() => {});   // tried again on Send
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ask]'); if (b) open(b); });
+  $('close').addEventListener('click', () => box.close()); $('ok').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+  const deliver = async retry => {
+    await freshPass();
+    await wait(Math.max(0, pass.at + 4000 - Date.now()));
+    const about = [want.what && 'Interested in ' + want.what, want.tag === 'book' && 'Asked for a call', want.tag === 'book' && F.when.value.trim() && 'Good times to call: ' + F.when.value.trim()];
+    const who = F.category.value, crop = F.crop.value.trim();
+    if (crop && who !== 'farmer') about.push('Grows: ' + crop);
+    const r = await fetch(TILFULLY + '/api/lead-form/submit', {method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain'}, body: JSON.stringify({
+      l: LINK, key: pass.key, issued: pass.issued, ticket: pass.ticket, src: from + '-' + want.tag, category: who,
+      name: F.name.value.trim(), phone: F.phone.value.trim(), email: F.email.value.trim(), message: about.filter(Boolean).join('. '),
+      answers: who === 'farmer' && crop ? {crops: crop} : {}, consent: F.consent.checked, website: F.website.value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok) { pass = null; return ''; }
+    if (d.reload && !retry) { pass = null; return deliver(true); }
+    if (r.status === 400 && d.error) return d.error;
+    throw Error('send ' + r.status);
+  };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const say = (text, field) => { $('msg').textContent = text; field?.focus(); };
+    if (!F.name.value.trim()) return say('Please add your name.', F.name);
+    if (!F.phone.value.trim() && !F.email.value.trim()) return say('Please add a phone number or an email.', F.phone);
+    if (F.email.value.trim() && !F.email.checkValidity()) return say('Please check your email address.', F.email);
+    if (!F.category.value) return say('Please choose what describes you.', F.category);
+    say(''); $('send').disabled = true; $('send').textContent = 'Sending…';
+    try {
+      const problem = LIVE ? await deliver() : '';
+      if (problem) say(problem);
+      else {
+        if (!LIVE) { $('done-title').textContent = 'Preview only'; $('done-sub').textContent = 'Nothing was sent. On finealgae.com this goes to Tilfully.'; }
+        form.reset(); $('fill').hidden = true; $('done').hidden = false; $('done-title').focus();
+      }
+    } catch { say("That didn't go through. Please call 602-935-6424 or email josh@finealgae.com."); }
+    $('send').disabled = false; $('send').textContent = 'Send';
+  });
 }
 </script>
 </body>
